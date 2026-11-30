@@ -29,7 +29,7 @@ jobs:
       name: production
       url: https://trainbrain-game.web.app
     steps:
-      - uses: actions/checkout@v5 # firebase.json / .firebaserc
+      - uses: actions/checkout@v7 # firebase.json / .firebaserc
 
       - uses: actions/download-artifact@v5
         with:
