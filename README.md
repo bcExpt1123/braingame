@@ -55,7 +55,7 @@ Firebase project: `trainbrain-game`. Live site: https://trainbrain-game.web.app
 | [deploy.yml](.github/workflows/deploy.yml) | push to `master`, manual | runs CI, then deploys `dist/` to the **live** channel |
 | [preview.yml](.github/workflows/preview.yml) | pull request | runs CI, then deploys a **preview channel** (expires in 7 days) and comments its URL on the PR |
 
-Hosting config is in [firebase.json](firebase.json): long-term caching for hashed `/assets/**`, `no-cache` for HTML, and basic security headers. Dependabot opens monthly update PRs for npm packages and Actions.
+Hosting config is in [firebase.json](firebase.json): long-term caching for hashed `/assets/**`, `no-cache` for HTML, and security headers including a strict Content-Security-Policy (`'self'` only, no inline scripts or styles; keep it that way or update the policy). GitHub Actions are pinned to commit SHAs, and Dependabot opens monthly update PRs for npm packages and Actions (it updates the pins too).
 
 ### One-time setup: deploy credentials
 
