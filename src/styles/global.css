@@ -417,3 +417,5 @@ fieldset:disabled .segmented label { cursor: not-allowed; opacity: .6; }
 @keyframes hit-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @keyframes fade-found { from { opacity: 1; } to { opacity: .28; } }
 @keyframes reshuffle { from { opacity: 0; transform: scale(.85) rotate(-4deg); } to { opacity: 1; transform: none; } }
+
+.loading { padding: 24px 0; text-align: center; }

@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import type { ComponentType, FC } from 'react';
 import type { GameCategory } from './categories';
 import type { LogEvent } from '../logging/types';
 import type { ScoreBreakdown } from '../scoring/types';
@@ -61,7 +61,10 @@ export interface GameDefinition<S> {
   /** Plain-language scoring rules shown on the game page. */
   scoringRules: (settings: S) => string[];
   SettingsForm: FC<SettingsFormProps<S>>;
-  Game: FC<GameProps<S>>;
+  /** The board. Usually lazily loaded (see lazyWithPreload) so it is only downloaded when played. */
+  Game: ComponentType<GameProps<S>>;
+  /** Starts downloading the game's code early, e.g. when its card is hovered. */
+  preload?: () => Promise<unknown>;
   /** Optional readable text for a log event; return null to use the default. */
   formatEvent?: (event: LogEvent) => string | null;
 }

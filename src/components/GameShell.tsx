@@ -1,3 +1,4 @@
+import { Suspense, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../core/games/categories';
 import type { GameDefinition } from '../core/games/types';
@@ -7,6 +8,7 @@ import { formatDuration } from '../core/utils/format';
 import { BestScores } from './BestScores';
 import { Confetti } from './Confetti';
 import { ControlBar } from './ControlBar';
+import { Loading } from './Loading';
 import { LogPanel } from './LogPanel';
 import { ScoreCard } from './ScoreCard';
 
@@ -17,6 +19,11 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
   const locked = status === 'running' || status === 'paused';
   const { Game, SettingsForm } = game;
   const category = CATEGORIES[game.category];
+
+  // Fetch the board code right away rather than waiting for the first render to suspend.
+  useEffect(() => {
+    void game.preload?.().catch(() => {}); // a failure surfaces through the Suspense/error boundary
+  }, [game]);
 
   const changeSettings = (next: S) => {
     setSettings(next);
@@ -75,14 +82,16 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
 
           <div className="game-area">
             <div className={`board-wrap${status === 'paused' ? ' board-hidden' : ''}`}>
-              <Game
-                key={session.boardKey}
-                settings={settings}
-                status={status}
-                log={session.log}
-                setStats={session.setStats}
-                finish={session.finish}
-              />
+              <Suspense fallback={<Loading label="Loading board…" />}>
+                <Game
+                  key={session.boardKey}
+                  settings={settings}
+                  status={status}
+                  log={session.log}
+                  setStats={session.setStats}
+                  finish={session.finish}
+                />
+              </Suspense>
             </div>
             {(status === 'idle' || status === 'paused') && (
               <div className="board-overlay">

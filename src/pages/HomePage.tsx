@@ -4,6 +4,7 @@ import { GAMES } from '../core/games/registry';
 import { allTags, searchGames } from '../core/games/search';
 import { bestScores } from '../core/scoring/bestScores';
 import { useSessions } from '../core/logging/useSessions';
+import { GamePage } from '../routes';
 
 export function HomePage() {
   const [params, setParams] = useSearchParams();
@@ -26,6 +27,11 @@ export function HomePage() {
   const results = searchGames(GAMES, { q, category, tags });
   const tagList = allTags(GAMES);
   const anyFilter = q || category || tags.length > 0;
+  // Warm the game page and that game's board chunk when the user shows intent to open it.
+  const preload = (g: (typeof GAMES)[number]) => () => {
+    void GamePage.preload().catch(() => {});
+    void g.preload?.().catch(() => {});
+  };
 
   return (
     <div className="home">
@@ -79,7 +85,7 @@ export function HomePage() {
             const best = bestScores(sessions, g.id, 1)[0];
             const played = sessions.filter((s) => s.gameId === g.id).length;
             return (
-              <article key={g.id} className="game-card">
+              <article key={g.id} className="game-card" onPointerEnter={preload(g)} onFocus={preload(g)}>
                 <Link to={`/game/${g.id}`} className="game-card-main">
                   <span className="game-icon" aria-hidden>{g.icon}</span>
                   <h2>{g.name}</h2>

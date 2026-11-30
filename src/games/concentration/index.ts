@@ -1,8 +1,11 @@
 import { defineGame } from '../../core/games/types';
-import { ConcentrationGame } from './ConcentrationGame';
+import { lazyWithPreload } from '../../core/utils/lazyWithPreload';
 import { score, scoringRules } from './score';
 import { SettingsForm } from './SettingsForm';
 import { DEFAULT_SETTINGS, describeSettings, normalizeSettings } from './settings';
+
+// The board is code-split: it is only downloaded when the game is opened (or its card hovered).
+const Game = lazyWithPreload(() => import('./ConcentrationGame').then((m) => m.ConcentrationGame));
 
 export const concentration = defineGame({
   id: 'concentration',
@@ -17,7 +20,8 @@ export const concentration = defineGame({
   score,
   scoringRules,
   SettingsForm,
-  Game: ConcentrationGame,
+  Game,
+  preload: Game.preload,
   formatEvent: (e) => {
     const d = e.data ?? {};
     switch (e.type) {
