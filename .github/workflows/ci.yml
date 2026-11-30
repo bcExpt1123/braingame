@@ -1,23 +1,18 @@
 name: CI
 
 on:
-  pull_request:
   push:
     branches-ignore: [master]
-  # Reused by deploy.yml so the deployed build is exactly the verified build.
+  # Reused by deploy.yml and preview.yml so what gets deployed is exactly what was verified.
   workflow_call:
     inputs:
-      upload-pages-artifact:
-        description: Upload dist/ as a GitHub Pages artifact
+      upload-artifact:
+        description: Upload dist/ as the "dist" artifact
         type: boolean
         default: false
 
 permissions:
   contents: read
-
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   verify:
@@ -25,11 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: pnpm/action-setup@v4 # version comes from "packageManager" in package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -46,8 +41,10 @@ jobs:
       - name: Build
         run: pnpm exec vite build
 
-      - name: Upload Pages artifact
-        if: ${{ inputs.upload-pages-artifact }}
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload build
+        if: ${{ inputs.upload-artifact }}
+        uses: actions/upload-artifact@v5
         with:
+          name: dist
           path: dist
+          retention-days: 7

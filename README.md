@@ -45,9 +45,26 @@ src/games/<id>/      one folder per game
 
 The shell remounts the game component for every new board, so a game only manages the state of one round. Categories live in `src/core/games/categories.ts`; tags are free-form lowercase strings.
 
-## CI/CD
+## CI/CD and deployment (Firebase Hosting)
 
-- **CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs on every pull request and on pushes to any branch except `master`: install (frozen lockfile), typecheck, unit tests, build.
-- **Deploy** ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) runs on pushes to `master` (or manually). It reuses the CI workflow, uploads `dist/` and publishes it to GitHub Pages. Pages must be set to **Settings → Pages → Source: GitHub Actions**.
-- The Vite `base` is `./` and routing uses hashes, so the site works under `https://<user>.github.io/<repo>/` without extra config.
-- Dependabot opens monthly update PRs for npm packages and GitHub Actions.
+Firebase project: `ndmlr-bcexpt1123`. Live site: https://ndmlr-bcexpt1123.web.app
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| [ci.yml](.github/workflows/ci.yml) | push to any branch except `master` | install (frozen lockfile), typecheck, unit tests, build |
+| [deploy.yml](.github/workflows/deploy.yml) | push to `master`, manual | runs CI, then deploys `dist/` to the **live** channel |
+| [preview.yml](.github/workflows/preview.yml) | pull request | runs CI, then deploys a **preview channel** (expires in 7 days) and comments its URL on the PR |
+
+Hosting config is in [firebase.json](firebase.json): long-term caching for hashed `/assets/**`, `no-cache` for HTML, and basic security headers. Dependabot opens monthly update PRs for npm packages and Actions.
+
+### One-time setup: deploy credentials
+
+The deploy jobs need a service account key in the repo secret `FIREBASE_SERVICE_ACCOUNT`. Until it exists, they skip with a warning.
+
+1. Firebase console → Project settings → **Service accounts** → **Generate new private key** (downloads a JSON file).
+2. `gh secret set FIREBASE_SERVICE_ACCOUNT -R bcExpt1123/braingame < path/to/key.json`
+3. Delete the downloaded JSON file.
+
+Alternatively, `pnpm dlx firebase-tools init hosting:github` creates the service account and secret for you, but it uses a different secret name.
+
+Manual deploy from your machine: `pnpm dlx firebase-tools login`, then `pnpm firebase:deploy`.

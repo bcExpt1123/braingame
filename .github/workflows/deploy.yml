@@ -1,34 +1,58 @@
-name: Deploy to GitHub Pages
+name: Deploy to Firebase Hosting
 
 on:
   push:
     branches: [master]
   workflow_dispatch:
 
-# Only one deployment at a time; don't cancel one that is in progress.
+# One live deployment at a time; queue rather than cancel.
 concurrency:
-  group: pages
+  group: firebase-live
   cancel-in-progress: false
 
 jobs:
   build:
     uses: ./.github/workflows/ci.yml
     with:
-      upload-pages-artifact: true
+      upload-artifact: true
     permissions:
       contents: read
 
   deploy:
-    name: Deploy
+    name: Deploy live
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      pages: write
-      id-token: write
+      contents: read
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: production
+      url: https://ndmlr-bcexpt1123.web.app
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v5 # firebase.json / .firebaserc
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: dist
+
+      - name: Check credentials
+        id: creds
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT secret is not set; skipping deploy. See README → CI/CD."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy to live channel
+        if: steps.creds.outputs.ok == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ndmlr-bcexpt1123
+          channelId: live
