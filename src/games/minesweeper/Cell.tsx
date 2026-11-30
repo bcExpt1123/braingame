@@ -9,13 +9,15 @@ interface Props {
   exploded: boolean;
   /** Animation delay (ms) for the reveal ripple. */
   delay?: number;
+  /** Diagonal position (row + column), used to sweep the win light across the board. */
+  diag: number;
   onReveal: (index: number) => void;
   onFlag: (index: number) => void;
 }
 
 const LONG_PRESS_MS = 420;
 
-export const Cell = memo(function Cell({ cell, index, revealAll, exploded, delay, onReveal, onFlag }: Props) {
+export const Cell = memo(function Cell({ cell, index, revealAll, exploded, delay, diag, onReveal, onFlag }: Props) {
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressed = useRef(false);
   const lastPointer = useRef<string>('mouse');
@@ -52,7 +54,7 @@ export const Cell = memo(function Cell({ cell, index, revealAll, exploded, delay
     <button
       type="button"
       className={cls}
-      style={delay != null ? ({ '--delay': `${delay}ms` } as CSSProperties) : undefined}
+      style={{ '--d': diag, ...(delay != null && { '--delay': `${delay}ms` }) } as CSSProperties}
       aria-label={`Cell ${index + 1}${content ? `: ${content}` : ''}`}
       onPointerDown={(e) => {
         lastPointer.current = e.pointerType;
