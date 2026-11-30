@@ -27,7 +27,7 @@ jobs:
       contents: read
     environment:
       name: production
-      url: https://ndmlr-bcexpt1123.web.app
+      url: https://trainbrain-game.web.app
     steps:
       - uses: actions/checkout@v5 # firebase.json / .firebaserc
 
@@ -54,5 +54,5 @@ jobs:
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ndmlr-bcexpt1123
+          projectId: trainbrain-game
           channelId: live

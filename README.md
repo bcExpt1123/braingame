@@ -47,7 +47,7 @@ The shell remounts the game component for every new board, so a game only manage
 
 ## CI/CD and deployment (Firebase Hosting)
 
-Firebase project: `ndmlr-bcexpt1123`. Live site: https://ndmlr-bcexpt1123.web.app
+Firebase project: `trainbrain-game`. Live site: https://trainbrain-game.web.app
 
 | Workflow | Trigger | What it does |
 |---|---|---|
