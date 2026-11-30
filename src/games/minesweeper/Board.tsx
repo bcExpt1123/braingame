@@ -27,6 +27,7 @@ export function Board({ state, onReveal, onFlag, delays }: Props) {
             revealAll={lost}
             exploded={state.explodedIndex === i}
             delay={delays.get(i)}
+            diag={Math.floor(i / state.cols) + (i % state.cols)}
             onReveal={onReveal}
             onFlag={onFlag}
           />
