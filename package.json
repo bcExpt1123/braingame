@@ -1,7 +1,7 @@
 {
   "name": "braingame",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -28,5 +28,6 @@
   "packageManager": "pnpm@12.3.4",
   "engines": {
     "node": ">=20"
-  }
+  },
+  "description": "Client-only brain-training games: Concentration and Minesweeper, with scoring, detailed logs and Firebase Hosting deploys."
 }
