@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- **Schulte Table** (Attention): find numbers, letters or an alternating 1-A-2-B sequence in order on a 3×3 to 7×7 grid.
+  - Optional reshuffle after every hit, and optional dimming of cells already found.
+  - Reaction time for every hit in the log; mean and slowest target in the summary.
+  - Scored on cells found, speed against a 1.2 s per cell par, and wrong taps, with a difficulty multiplier.
+
+### Performance
+- Code splitting: the game page, the Logs page and each game's board are loaded on demand. The app's own startup JavaScript drops from 309 kB to 27 kB.
+- React and other libraries are in a separate, long-cached vendor file, so most updates don't make returning visitors download them again.
+- A game's code is prefetched when you hover or focus its card, so games still open instantly.
+- If part of the app fails to load (offline, or a tab left open across an update), a message offers a reload instead of a blank page.
+
+### Security
+- Strict Content-Security-Policy on the hosted site (same-origin only, no inline scripts, no framing), plus HSTS, Cross-Origin-Opener/Resource-Policy and Permissions-Policy headers.
+- GitHub Actions pinned to commit SHAs, and checkouts no longer keep the GitHub token on disk.
+
+### Dependencies
+- React 19, React Router 7, and updated dev tooling and GitHub Actions.
+
 ## [1.0.0] - 2026-11-30
 
 First release. Live at https://trainbrain-game.web.app
@@ -26,4 +47,5 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.1.0]: https://github.com/bcExpt1123/braingame/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/bcExpt1123/braingame/releases/tag/v1.0.0

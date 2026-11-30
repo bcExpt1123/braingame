@@ -15,6 +15,7 @@ pnpm build      # static site in dist/ (hash routing, works from any static host
 |---|---|---|---|
 | Concentration | Memory | **Time mode** (scored by how long you take) or **Count mode** (scored by how many cards you click). Board N×N (2–10, default 6×6 = 18 pairs). Content: numbers, letters, letter + number, symbols. | 100 per pair, plus or minus a speed or click-efficiency bonus against par, × content multiplier |
 | Minesweeper | Logic | Beginner, Intermediate, Expert or Custom. The first click is always safe. | Cells cleared + 10 × 3BV for a solve + speed bonus (3BV/s), × mine density |
+| Schulte Table | Attention | Find numbers, letters or an alternating 1-A-2-B sequence in order on a 3×3 to 7×7 grid. Optional reshuffle after every hit and dimming of found cells. | 20 per cell + speed bonus against a 1.2 s per cell par − 15 per wrong tap, × difficulty multiplier |
 
 Every game page has Start / Pause / Resume / Stop. Pause blurs the board, and hiding the tab pauses automatically. Each page also shows a live session log, the best scores, and a "How scoring works" panel.
 
