@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.12.0] - 2026-12-01
 
 ### Added
 - **Number Sequences** (Logic): spot the rule and type the next number in the pattern. It sits in Logic because the work is finding the rule; the arithmetic is light.
@@ -172,6 +172,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.12.0]: https://github.com/bcExpt1123/braingame/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/bcExpt1123/braingame/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/bcExpt1123/braingame/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/bcExpt1123/braingame/compare/v1.8.0...v1.9.0
