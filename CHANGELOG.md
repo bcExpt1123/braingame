@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **N-Back** (Memory): press Match when the item on screen is the same as the one N steps back.
+  - Items are squares lighting up on a 3×3 grid, or letters. A new item appears every 3, 2.5 or 2 seconds (slow, normal or fast pace) and stays visible for half a second.
+  - A round has 2, 3, 5 or 8 blocks. Each block has 20 + N items, and exactly 6 of them are matches. The other items never match by accident.
+  - Start at 1-back to 6-back. In adaptive mode (on by default) N goes up after a block with 2 or fewer errors and down after one with 6 or more, between 1 and 9. A short break before each block shows the new N and whether it went up or down. With adaptive mode off, N stays the same.
+  - Press Match with the on-screen button, Space, M or J. Only the first press on an item counts. The board shows "Match!", "Not a match" or "Missed a match" after each result.
+  - Every item is in the log once it is over, along with each block's result and the level change. The start of a block lists only how many items and matches it has, so the log on screen never gives the answers away. The summary shows hits, misses, false alarms, accuracy, average reaction time, and the highest and average N.
+  - Scored at 20 × N points per match caught, minus 20 × N per false alarm, so harder levels are worth more and pressing on every item never pays. Fast pace multiplies the score by 1.2, slow by 0.9.
+  - Win animation at the end: the stage glows green and light sweeps across the grid. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.6.0] - 2026-12-01
 
 ### Added
