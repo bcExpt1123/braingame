@@ -4,14 +4,16 @@ import type { Card as CardModel } from './engine';
 interface Props {
   card: CardModel;
   index: number;
+  /** Diagonal position (row + column), used to sweep the win light across the board. */
+  diag: number;
   fontScale: number;
   /** Part of a wrong pair that is about to flip back. */
   wrong: boolean;
   onFlip: (index: number) => void;
 }
 
-export const Card = memo(function Card({ card, index, fontScale, wrong, onFlip }: Props) {
-  const style = { '--i': index } as CSSProperties;
+export const Card = memo(function Card({ card, index, diag, fontScale, wrong, onFlip }: Props) {
+  const style = { '--i': index, '--d': diag } as CSSProperties;
   if (card.value == null) return <div className="mem-card mem-blank" style={style} aria-hidden />;
   const up = card.state !== 'hidden';
   return (
