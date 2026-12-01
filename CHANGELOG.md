@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Odd One Out** (Attention): one tile in the grid is slightly different. Find it fast; the difference gets smaller every round.
+  - The odd tile is a lighter or darker shade, a shape turned a little, or a shape a bit bigger or smaller. Pick one kind or mixed, where each round picks at random.
+  - 10, 15 or 20 rounds on a 4×4, 5×5 or 6×6 grid. The difference shrinks by the same factor every round, from easy to hard: 16 to 3 points of lightness, 40° to 6°, or 32% to 6% size. Each round gets a new color, angle and position for the odd tile.
+  - A wrong tap shakes the tile and costs points, and the round goes on until you find it. The grid stays hidden until Start.
+  - Every round is in the log with how big the difference was, where the odd tile was (logged once it is found, so the log never gives it away), the time and wrong taps. The summary shows rounds found on the first try, median time and the finest difference you spotted first time for each kind.
+  - Scored at 30 points for a find in round 1 and 10 more for each round after, a speed bonus or penalty against a median of 120 ms per tile (3 s on 5×5), and −20 per wrong tap, × a difficulty multiplier (4×4 ×0.9, 6×6 ×1.15, mixed ×1.1).
+  - Win animation at the end: the grid glows green, the last odd tile stays marked and light sweeps across the tiles. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.10.0] - 2026-12-01
 
 ### Added
