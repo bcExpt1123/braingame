@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-01
 
 ### Added
 - **Anagram Rush** (Language): unscramble as many words as you can before time runs out. It is the first game in the Language category.
@@ -102,6 +102,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.6.0]: https://github.com/bcExpt1123/braingame/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/bcExpt1123/braingame/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/bcExpt1123/braingame/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/bcExpt1123/braingame/compare/v1.2.0...v1.3.0
