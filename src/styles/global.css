@@ -899,4 +899,39 @@ fieldset:disabled .segmented label { cursor: not-allowed; opacity: .6; }
 .fg-board.is-won .fg-tile { border-color: var(--success); animation: win-light .7s ease both; animation-delay: calc(150ms + var(--d) * 70ms); }
 .fg-board.is-won .fg-status { color: var(--match-text); }
 
+/* ---------- Odd One Out ---------- */
+.odd-board { width: min(460px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.odd-top { width: 100%; display: flex; gap: 10px; align-items: center; }
+.odd-progress { flex: 1; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.odd-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.odd-hint { margin: 0; min-height: 1.5em; text-align: center; }
+.odd-grid {
+  width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(var(--g), 1fr); gap: clamp(4px, 1.5vw, 8px);
+  padding: clamp(8px, 2.5vw, 12px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.odd-tile {
+  display: grid; padding: 0; border: 1px solid var(--border); border-radius: clamp(6px, 2vw, 12px); background: var(--bg-sunk); cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: border-color .2s, transform .1s;
+}
+.odd-tile:disabled { cursor: default; }
+.odd-tile:not(:disabled):hover { border-color: var(--accent); }
+.odd-tile:not(:disabled):active { transform: scale(.94); }
+.odd-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.odd-tile.is-miss { border-color: var(--danger); }
+.odd-tile.is-hit { border-color: var(--success); box-shadow: 0 0 0 3px var(--success); }
+.odd-blank { cursor: default; opacity: .6; }
+.odd-inner { display: grid; place-items: center; animation: odd-in .22s ease both; animation-delay: calc(var(--d) * 12ms); }
+.odd-inner.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); border-radius: inherit; }
+.odd-art { width: 100%; height: 100%; }
+@keyframes odd-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+/* Win: the grid glows, the last odd tile stays marked and light sweeps across the tiles. */
+.odd-board.is-won .odd-grid { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.odd-board.is-won .odd-progress span { background: var(--success); }
+.odd-board.is-won .odd-tile { animation: win-light .7s ease both; animation-delay: calc(200ms + var(--d) * 70ms); }
+.odd-board.is-won .odd-hint { color: var(--match-text); font-weight: 700; }
+
 .loading { padding: 24px 0; text-align: center; }
