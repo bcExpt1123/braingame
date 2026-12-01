@@ -5,11 +5,12 @@ import { nback } from '../../games/nback';
 import { quickmath } from '../../games/quickmath';
 import { rotation } from '../../games/rotation';
 import { schulte } from '../../games/schulte';
+import { sequence } from '../../games/sequence';
 import { stroop } from '../../games/stroop';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);

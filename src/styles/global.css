@@ -741,4 +741,72 @@ fieldset:disabled .segmented label { cursor: not-allowed; opacity: .6; }
 }
 .nb-board.is-won .nb-match { opacity: 1; border-color: var(--success); animation: win-glow .7s ease both; animation-delay: 500ms; }
 
+/* ---------- Sequence Recall ---------- */
+.sq-board { width: min(420px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.sq-top { width: 100%; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.sq-lives { display: flex; gap: 4px; font-size: 1.15rem; line-height: 1; }
+.sq-lives .is-on { color: var(--danger); }
+.sq-lives .is-off { color: var(--muted); opacity: .3; transition: opacity .3s, color .3s; }
+.sq-status { margin: 0; min-height: 1.5em; font-weight: 700; text-align: center; }
+.sq-status.is-ok { color: var(--success); animation: fade .2s ease both; }
+.sq-status.is-bad { color: var(--danger); animation: fade .2s ease both; }
+.sq-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; min-height: 10px; }
+.sq-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .15s, transform .15s; }
+.sq-dots .is-filled { background: var(--accent); border-color: transparent; }
+.sq-dots .is-now { background: var(--accent-2); border-color: transparent; transform: scale(1.3); }
+.sq-dots .is-bad { background: var(--danger); }
+.sq-stage { width: 100%; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow); }
+.sq-stage.is-wrong { animation: shake .4s ease both; }
+.sq-grid { display: grid; grid-template-columns: repeat(var(--g), 1fr); gap: clamp(6px, 2vw, 10px); padding: clamp(10px, 3vw, 16px); aspect-ratio: 1; }
+.sq-cell {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg-sunk); padding: 0; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background .12s, transform .1s, border-color .2s;
+}
+.sq-board:not(.is-locked) .sq-cell:hover { border-color: var(--accent); }
+.sq-board:not(.is-locked) .sq-cell:active { transform: scale(.94); }
+.sq-board.is-locked .sq-cell { cursor: default; }
+.sq-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sq-cell.is-lit { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; animation: target-in .16s cubic-bezier(.3,1.6,.5,1) both; }
+.sq-cell.tap-ok { background: var(--accent-soft); border-color: var(--accent); animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.sq-cell.tap-bad { background: var(--wrong-bg); border-color: var(--danger); animation: shake .4s ease both; }
+.sq-cell.is-answer { border: 3px dashed var(--success); background: var(--match-bg); }
+.sq-display { min-height: clamp(110px, 28vw, 140px); display: grid; place-items: center; padding: 12px; }
+.sq-digit { font: 800 clamp(3.5rem, 18vw, 5rem) / 1 var(--font); color: var(--accent); animation: target-in .16s cubic-bezier(.3,1.6,.5,1) both; }
+.sq-fix { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); opacity: .6; }
+.sq-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.sq-done { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.sq-entry { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sq-entry span {
+  width: clamp(22px, 7vw, 32px); height: clamp(32px, 10vw, 44px); display: grid; place-items: center;
+  border-bottom: 3px solid var(--border); font: 800 clamp(1.3rem, 6vw, 1.8rem) / 1 var(--font);
+}
+.sq-entry .is-filled { border-color: var(--accent); animation: target-in .16s cubic-bezier(.3,1.6,.5,1) both; }
+.sq-answer { text-align: center; font-size: 1rem; animation: fade .25s ease both; }
+.sq-answer strong { display: block; font: 800 clamp(1.4rem, 7vw, 2rem) / 1.3 var(--font); color: var(--success); letter-spacing: .08em; }
+.sq-keypad { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sq-key {
+  padding: clamp(12px, 3.5vw, 16px) 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.5rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .1s, border-color .2s, opacity .2s;
+  animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 30ms);
+}
+.sq-key-zero { grid-column: 2; }
+.sq-board:not(.is-locked) .sq-key:hover { border-color: var(--accent); }
+.sq-board:not(.is-locked) .sq-key:active { transform: scale(.94); }
+.sq-board.is-locked .sq-key { opacity: .55; cursor: default; }
+.sq-key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sq-key.tap-ok { border-color: var(--accent); animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.sq-key.tap-bad { border-color: var(--danger); background: var(--wrong-bg); animation: shake .4s ease both; }
+/* Win: the stage glows and light sweeps across the squares (corner to corner) or the keypad. */
+.sq-board.is-won .sq-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.sq-board.is-won .sq-cell {
+  pointer-events: none; border-color: var(--success);
+  animation: win-light .7s ease both; animation-delay: calc(200ms + var(--d) * 90ms);
+}
+.sq-board.is-won .sq-key {
+  pointer-events: none; opacity: 1; border-color: var(--success);
+  animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 60ms);
+}
+
 .loading { padding: 24px 0; text-align: center; }
