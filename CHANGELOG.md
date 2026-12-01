@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Go / No-Go** (Speed): tap fast when the target appears, and hold back for everything else. Trains impulse control.
+  - Two item sets: colors (tap the green circle, hold back on the red one) or shapes (tap the star, hold back on circles, squares, triangles and diamonds, all the same color).
+  - 20, 40 or 60 trials, with 70% or 80% of them targets. More targets build a stronger habit to tap, so holding back gets harder. The first item is always a target, and there are never 4 non-targets in a row.
+  - Each item stays up for 1, 0.8 or 0.6 seconds. The blank gap before each one lasts a random 0.5 to 1.1 seconds, so the next item can't be timed. Taps in the gap are counted as "too early" but don't score.
+  - Tap anywhere on the board, or press Space or J. The board says "Hit", "Held back", "Should have held back", "Missed it" or "Too early", and a strip under it fills in with each trial's result.
+  - Every trial is in the log with its reaction time. The summary shows how often you held back and how often you hit the target, plus mean and median reaction time from the shared reaction-time stats.
+  - Scored at 30 per hit, a speed bonus or penalty against a 500 ms median, 50 per hold, −50 per false alarm and −10 per miss, × a difficulty multiplier (80% targets ×1.15, shapes ×1.1, fast ×1.2 or slow ×0.9). Never tapping or always tapping both score poorly.
+  - Win animation at the end: the board glows green and light sweeps along the results strip. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.8.0] - 2026-12-01
 
 ### Added
