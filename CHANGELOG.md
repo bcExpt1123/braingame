@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Flip Grid** (Logic): each tap flips a tile and its neighbours. Turn every tile dark in as few moves as you can.
+  - Boards from 3×3 to 7×7. With the plus pattern a tap flips the tile and the 4 beside it; with the square pattern, the tile and all 8 around it. Easy, medium or hard sets how scrambled the board starts.
+  - Every board can be solved: it is dealt by tapping random tiles on a dark board. The fewest possible moves is worked out exactly (Gaussian elimination over GF(2), then a search for the shortest of the equivalent solutions) and shown while you play. Tests check it against trying every combination on small boards.
+  - Hint marks a tile from a shortest solution of the board as it is now. Reset board puts the board back as dealt; moves already made still count. Tapping a tile twice undoes it.
+  - Tap the tiles, or use the arrow keys and Enter. Tiles stay dark until you press Start, so the board can't be planned ahead.
+  - Every move is in the log with the tiles still lit, along with hints, resets and the dealt board. The summary shows moves, the fewest possible, extra moves, hints and resets.
+  - Scored at 20 points per tile for solving, plus up to 30 per tile scaled by fewest ÷ your moves, minus 5 per tile for each hint, × a difficulty multiplier (square ×1.2, medium ×1.15, hard ×1.3).
+  - Win animation when the last tile goes dark: the board glows green and light sweeps across the tiles. Tiles flip as they change. Like every animation, these are reduced when "reduce motion" is on.
+
 ## [1.9.0] - 2026-12-01
 
 ### Added
