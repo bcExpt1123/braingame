@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.10.0] - 2026-12-01
 
 ### Added
 - **Flip Grid** (Logic): each tap flips a tile and its neighbours. Turn every tile dark in as few moves as you can.
@@ -150,6 +150,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.10.0]: https://github.com/bcExpt1123/braingame/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/bcExpt1123/braingame/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/bcExpt1123/braingame/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/bcExpt1123/braingame/compare/v1.6.0...v1.7.0
