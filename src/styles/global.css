@@ -809,4 +809,53 @@ fieldset:disabled .segmented label { cursor: not-allowed; opacity: .6; }
   animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 60ms);
 }
 
+/* ---------- Go / No-Go ---------- */
+[data-color='green'] { --shape: var(--stroop-green); }
+[data-color='red'] { --shape: var(--stroop-red); }
+[data-color='accent'] { --shape: var(--accent); }
+.gng-board { width: min(480px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.gng-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.gng-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.gng-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; font-size: .95rem; }
+.gng-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.gng-legend-go { font-weight: 700; }
+.gng-shape { fill: var(--shape); }
+.gng-mini { width: 1.35em; height: 1.35em; }
+.gng-stage {
+  position: relative; width: 100%; min-height: clamp(240px, 72vw, 320px); padding: 0; display: grid;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow); color: var(--text);
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.gng-stage:disabled { cursor: default; }
+.gng-stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gng-stage:not(:disabled):active { border-color: var(--accent); }
+.gng-inner { position: relative; display: grid; place-items: center; border-radius: inherit; }
+.gng-inner.flash-hit { animation: stage-hit .35s ease both; }
+.gng-inner.flash-false_alarm { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.gng-inner.flash-miss { animation: stage-miss .5s ease both; }
+.gng-inner.flash-early { animation: shake .3s ease both; }
+.gng-item { width: clamp(120px, 40vw, 170px); height: clamp(120px, 40vw, 170px); animation: target-in .12s cubic-bezier(.3,1.6,.5,1) both; }
+.gng-fix { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); opacity: .6; }
+.gng-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.gng-done { display: grid; justify-items: center; gap: 6px; }
+.gng-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.gng-feedback { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: .9rem; font-weight: 700; animation: fade .2s ease both; }
+.gng-feedback.is-hit, .gng-feedback.is-correct_rejection { color: var(--success); }
+.gng-feedback.is-false_alarm { color: var(--danger); }
+.gng-feedback.is-miss, .gng-feedback.is-early { color: var(--warning); }
+.gng-strip { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.gng-strip span { width: 8px; height: 14px; border-radius: 3px; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .2s; }
+.gng-strip .is-hit { background: var(--success); border-color: transparent; }
+.gng-strip .is-correct_rejection { background: color-mix(in srgb, var(--success) 35%, var(--bg-sunk)); border-color: transparent; }
+.gng-strip .is-false_alarm { background: var(--danger); border-color: transparent; }
+.gng-strip .is-miss { background: var(--warning); border-color: transparent; }
+.gng-hint { margin: 0; }
+/* Win: the stage glows and light sweeps along the strip of trial results. */
+.gng-board.is-won .gng-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.gng-board.is-won .gng-progress span { background: var(--success); }
+.gng-board.is-won .gng-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
+
 .loading { padding: 24px 0; text-align: center; }

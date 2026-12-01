@@ -1,5 +1,6 @@
 import { anagram } from '../../games/anagram';
 import { concentration } from '../../games/concentration';
+import { gonogo } from '../../games/gonogo';
 import { minesweeper } from '../../games/minesweeper';
 import { nback } from '../../games/nback';
 import { quickmath } from '../../games/quickmath';
@@ -10,7 +11,7 @@ import { stroop } from '../../games/stroop';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);
