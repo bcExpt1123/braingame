@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Number Sequences** (Logic): spot the rule and type the next number in the pattern. It sits in Logic because the work is finding the rule; the arithmetic is light.
+  - Basic patterns: the same step each time (up or down), multiplying, and two sequences woven together. All patterns adds steps that grow, each number being the sum of the two before it, square numbers (with or without an offset), and alternating operations such as +3 then ×2.
+  - 10, 15 or 20 puzzles. Puzzles go from level 1 to 4 over the game, with bigger numbers and steps. The same kind of pattern never comes twice in a row, and every number is a whole number from 1 to 9,999.
+  - Type on the on-screen keypad or the keyboard. A right answer is taken as soon as it is typed; press Enter to submit anything else. After every answer the rule is shown, for example "✗ 9 → it was 8: each number is the sum of the two before it".
+  - Every puzzle is in the log with its numbers, your answer, the right answer, the time and the rule. Before you answer, the log shows only the numbers. The summary shows accuracy, median time and your right answers per kind of pattern.
+  - Scored at 40 points plus 10 per level for each right answer, a speed bonus or penalty against an 8 s median, and −25 per wrong answer, × 1.2 for all patterns.
+  - Win animation at the end: the puzzle area glows green and light sweeps across the keypad. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.11.0] - 2026-12-01
 
 ### Added
