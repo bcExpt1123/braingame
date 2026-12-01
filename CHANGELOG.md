@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Quick Math** (Math): solve as many arithmetic problems as you can before the clock runs out. It is the first game in the Math category.
+  - Modes: addition, subtraction, multiplication, division, mixed, and missing number (`7 × ? = 42`). Rounds last 30, 60, 90 or 120 seconds, and you can start at level 1 to 5.
+  - Problems get one level harder after every 4 correct answers, up to level 10. Answers are always whole numbers and never negative.
+  - On-screen keypad, or the keyboard (digits, Backspace, Enter). A right answer is taken as soon as it is typed; press Enter to submit a different one.
+  - Every answer is in the log, with its time and level, plus level-ups. The summary shows correct answers per minute, accuracy, average time and best streak.
+  - Scored on correct answers weighted by level, a bonus for every 5 in a row, and a penalty for wrong answers. The total is scaled to a 60 s round so rounds of any length compare fairly, then multiplied by a mode multiplier.
+  - Win animation when time is up: the problem area glows green and light sweeps across the keypad. The clock pulses red in the last 10 seconds. Like every animation, these are reduced when "reduce motion" is on.
+
 ## [1.3.0] - 2026-12-01
 
 ### Added

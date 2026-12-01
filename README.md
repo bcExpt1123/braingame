@@ -17,6 +17,7 @@ pnpm build      # static site in dist/ (hash routing, works from any static host
 | Minesweeper | Logic | Beginner, Intermediate, Expert or Custom. The first click is always safe. | Cells cleared + 10 × 3BV for a solve + speed bonus (3BV/s), × mine density |
 | Schulte Table | Attention | Find numbers, letters or an alternating 1-A-2-B sequence in order on a 3×3 to 7×7 grid. Optional reshuffle after every hit and dimming of found cells. | 20 per cell + speed bonus against a 1.2 s per cell par − 15 per wrong tap, × difficulty multiplier |
 | Color–Word Clash | Speed | A color word is printed in a different ink; tap the ink color (Stroop test). 12–48 trials, 3–6 colors, 50% or 75% of trials with word and ink differing. Number keys work as answers. | 50 per correct answer + speed bonus against a 1 s average + focus bonus for little extra time on mismatches − 25 per wrong answer, × difficulty multiplier |
+| Quick Math | Math | Arithmetic against the clock (30, 60, 90 or 120 s): +, −, ×, ÷, mixed, or missing number (`7 × ? = 42`). Starting level 1–5; problems get harder every 4 correct answers. On-screen keypad or keyboard; a right answer is taken as soon as it is typed. | 10 × level per correct answer + 25 per 5 in a row − 20 per wrong answer, scaled to a minute, × mode multiplier |
 
 Every game page has Start / Pause / Resume / Stop. Pause blurs the board, and hiding the tab pauses automatically. Each page also shows a live session log, the best scores, and a "How scoring works" panel.
 
