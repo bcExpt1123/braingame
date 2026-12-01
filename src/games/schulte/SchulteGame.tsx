@@ -5,6 +5,7 @@ import { mean, round } from '../../core/trials/stats';
 import { Board } from './Board';
 import { createGame, tap, target } from './engine';
 import type { SchulteSettings } from './settings';
+import './schulte.css';
 
 export function SchulteGame({ settings, status, log, setStats, finish }: GameProps<SchulteSettings>) {
   const [state, setState] = useState(() => createGame(settings));

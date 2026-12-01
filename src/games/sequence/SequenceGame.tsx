@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Feedback, type Phase, type Tap } from './Board';
 import { createGame, enter, MAX_LENGTH, sequenceText, summarize, type SequenceState } from './engine';
 import { LIT_SHARE, speedOf, type SequenceSettings } from './settings';
+import './sequence.css';
 
 /** "Watch" pause before each playback. */
 const LEAD_MS = 700;

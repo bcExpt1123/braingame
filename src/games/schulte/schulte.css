@@ -1,0 +1,46 @@
+/* ---------- Schulte Table ---------- */
+.sch-wrap { display: grid; gap: 12px; justify-items: center; }
+.sch-prompt { font-size: 1.1rem; color: var(--muted); min-height: 2.4rem; display: flex; align-items: center; gap: 8px; }
+.sch-prompt strong {
+  font-size: 1.8rem; color: var(--text); min-width: 2.4ch; text-align: center;
+  padding: 0 .4em; border-radius: 10px; background: var(--accent-soft);
+  animation: target-in .3s cubic-bezier(.3,1.6,.5,1) both;
+}
+.sch-board {
+  --board: min(560px, calc(100vw - 32px));
+  --gap: 6px;
+  --cell: calc((var(--board) - var(--gap) * (var(--n) - 1)) / var(--n));
+  width: var(--board); display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--gap);
+  position: relative;
+}
+.sch-board::after {
+  /* fixation dot: keep your eyes here */
+  content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: var(--accent); opacity: .5; pointer-events: none;
+}
+.sch-board.reshuffled .sch-cell { animation: reshuffle .28s ease both; }
+.sch-cell {
+  aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+  background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 calc(var(--cell) * var(--font-scale)) / 1 var(--font); font-variant-numeric: tabular-nums;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: background .2s, color .2s, opacity .25s, transform .1s;
+  animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 12ms);
+}
+.sch-cell:hover { border-color: var(--accent); }
+.sch-cell:active { transform: scale(.94); }
+.sch-cell.found { opacity: .28; background: var(--bg-sunk); box-shadow: none; }
+.sch-cell.flash-hit { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; background: var(--match-bg); color: var(--match-text); }
+.sch-cell.flash-hit.found { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both, fade-found .5s ease .3s both; }
+.sch-cell.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); color: var(--danger); }
+@keyframes fade-found { from { opacity: 1; } to { opacity: .28; } }
+/* Win: light sweeps diagonally, and every cell settles bright green so the solved grid reads as done. */
+.sch-board.is-won .sch-cell {
+  opacity: 1; background: var(--match-bg); color: var(--match-text); border-color: var(--success);
+  pointer-events: none;
+  transition: background .35s, color .35s, opacity .35s, border-color .35s;
+  transition-delay: calc(var(--d) * 45ms);
+  animation: win-light .7s ease both; animation-delay: calc(var(--d) * 45ms);
+}
+.sch-board.is-won::after { opacity: 0; transition: opacity .3s; }
+@keyframes reshuffle { from { opacity: 0; transform: scale(.85) rotate(-4deg); } to { opacity: 1; transform: none; } }

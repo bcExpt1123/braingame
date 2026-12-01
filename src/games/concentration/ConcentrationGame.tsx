@@ -3,6 +3,7 @@ import type { GameProps } from '../../core/games/types';
 import { Board } from './Board';
 import { accuracy, createGame, flip, isComplete, resolveMismatch } from './engine';
 import type { ConcentrationSettings } from './settings';
+import './concentration.css';
 
 export function ConcentrationGame({ settings, status, log, setStats, finish }: GameProps<ConcentrationSettings>) {
   const [state, setState] = useState(() => createGame(settings));

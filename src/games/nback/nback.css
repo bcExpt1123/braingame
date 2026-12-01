@@ -1,0 +1,68 @@
+/* ---------- N-Back ---------- */
+.nb-board { width: min(440px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.nb-top { width: 100%; display: flex; gap: 10px; align-items: center; }
+.nb-progress { flex: 1; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.nb-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.nb-count { white-space: nowrap; }
+.nb-hint { margin: 0; text-align: center; }
+.nb-stage {
+  position: relative; width: 100%; min-height: clamp(220px, 70vw, 300px); display: grid; place-items: center; padding: 14px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.nb-stage.flash-hit { animation: stage-hit .35s ease both; }
+.nb-stage.flash-false_alarm { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.nb-stage.flash-miss { animation: stage-miss .5s ease both; }
+.nb-grid { width: min(240px, 62vw); aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nb-cell { border-radius: 10px; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .12s; }
+.nb-center { display: grid; place-items: center; background: transparent; border-color: transparent; }
+.nb-center::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: .6; }
+.nb-cell.is-lit {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent;
+  animation: target-in .18s cubic-bezier(.3,1.6,.5,1) both;
+}
+.nb-letter {
+  font: 800 clamp(4rem, 22vw, 6.5rem) / 1 var(--font); color: var(--accent); user-select: none; -webkit-user-select: none;
+  animation: target-in .18s cubic-bezier(.3,1.6,.5,1) both;
+}
+.nb-fix { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); opacity: .6; }
+.nb-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.nb-intro { display: grid; justify-items: center; gap: 6px; animation: fade .3s ease both; }
+.nb-intro-n { font: 800 clamp(2.6rem, 12vw, 3.6rem) / 1 var(--font); animation: target-in .35s cubic-bezier(.3,1.6,.5,1) both; }
+.nb-intro-change { font-weight: 700; font-size: .95rem; }
+.nb-intro-change.is-up { color: var(--success); }
+.nb-intro-change.is-down { color: var(--danger); }
+.nb-intro-change.is-same { color: var(--muted); }
+.nb-feedback {
+  position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: .85rem; font-weight: 700;
+  animation: fade .2s ease both;
+}
+.nb-feedback.is-hit { color: var(--success); }
+.nb-feedback.is-false_alarm { color: var(--danger); }
+.nb-feedback.is-miss { color: var(--warning); }
+.nb-done { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.nb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nb-match {
+  width: 100%; display: grid; justify-items: center; gap: 2px; padding: 16px 8px 12px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev); box-shadow: var(--shadow);
+  color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .1s, border-color .2s, background .2s;
+}
+.nb-match:hover:not(:disabled) { border-color: var(--accent); }
+.nb-match:active:not(:disabled) { transform: scale(.97); }
+.nb-match:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nb-match:disabled { cursor: default; opacity: .6; }
+.nb-match.is-pressed { background: var(--accent-soft); border-color: var(--accent); }
+.nb-match-label { font: 800 1.3rem var(--font); }
+.nb-match kbd { font: 600 .7rem var(--mono); color: var(--muted); opacity: .8; }
+/* Win: the stage glows and light sweeps across the grid, corner to corner. */
+.nb-board.is-won .nb-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.nb-board.is-won .nb-progress span { background: var(--success); }
+.nb-win { display: grid; justify-items: center; gap: 12px; }
+.nb-win .nb-grid { width: min(170px, 46vw); }
+.nb-board.is-won .nb-cell:not(.nb-center) {
+  border-color: var(--success); animation: win-light .7s ease both; animation-delay: calc(200ms + var(--d) * 110ms);
+}
+.nb-board.is-won .nb-match { opacity: 1; border-color: var(--success); animation: win-glow .7s ease both; animation-delay: 500ms; }

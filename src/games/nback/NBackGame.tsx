@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Flash, type Intro } from './Board';
 import { blockErrors, createGame, currentTrial, endTrial, isDone, itemLabel, press, summarize, trialIndex, type NBackState } from './engine';
 import { paceOf, SHOW_MS, type NBackSettings } from './settings';
+import './nback.css';
 
 /** Pause before each block that shows its N. */
 const INTRO_MS = 2000;

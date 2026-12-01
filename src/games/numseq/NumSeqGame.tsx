@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type KeyId, type LastResult } from './Board';
 import { createGame, currentPuzzle, isSolved, submit, summarize, type NumSeqState } from './engine';
 import type { NumSeqSettings } from './settings';
+import './numseq.css';
 
 /** Longest answer that can be typed (answers stay under 10 000). */
 const MAX_DIGITS = 5;

@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Flash } from './Board';
 import { createGame, currentRound, diffText, pick, summarize } from './engine';
 import type { OddOneSettings } from './settings';
+import './oddone.css';
 
 export function OddOneGame({ settings, status, log, setStats, finish }: GameProps<OddOneSettings>) {
   const [state, setState] = useState(() => createGame(settings));

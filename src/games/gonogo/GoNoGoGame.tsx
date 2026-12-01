@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Flash } from './Board';
 import { createGame, currentTrial, earlyTap, stimulusName, summarize, tap, timeout, type GoNoGoState, type Response } from './engine';
 import { windowOf, type GoNoGoSettings } from './settings';
+import './gonogo.css';
 
 /** Extra wait before the very first item. */
 const LEAD_MS = 600;

@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Flash } from './Board';
 import { answer, createGame, summarize, type ColorId } from './engine';
 import type { StroopSettings } from './settings';
+import './stroop.css';
 
 export function StroopGame({ settings, status, log, setStats, finish }: GameProps<StroopSettings>) {
   const [state, setState] = useState(() => createGame(settings));

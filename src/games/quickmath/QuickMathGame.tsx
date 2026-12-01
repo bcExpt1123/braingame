@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Flash, type KeyId } from './Board';
 import { createGame, currentLevel, currentStreak, isSolved, problemText, submit, summarize } from './engine';
 import type { QuickMathSettings } from './settings';
+import './quickmath.css';
 
 /** Longest answer that can be typed. */
 const MAX_DIGITS = 6;

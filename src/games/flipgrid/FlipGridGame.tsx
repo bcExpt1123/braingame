@@ -3,6 +3,7 @@ import type { GameProps } from '../../core/games/types';
 import { Board, type FlipCounts } from './Board';
 import { createGame, hint, litCount, reset, tap, type FlipGridState } from './engine';
 import type { FlipGridSettings } from './settings';
+import './flipgrid.css';
 
 /** The board as rows of # (lit) and . (dark), for the log. */
 function boardText(s: FlipGridState): string {
