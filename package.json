@@ -29,5 +29,5 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Client-only brain-training games: Concentration, Minesweeper, Schulte Table, Color–Word Clash and Quick Math, with scoring, detailed logs and Firebase Hosting deploys."
+  "description": "Client-only brain-training games: Concentration, Minesweeper, Schulte Table, Color–Word Clash, Quick Math and Mental Rotation, with scoring, detailed logs and Firebase Hosting deploys."
 }

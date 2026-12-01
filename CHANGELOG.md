@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Mental Rotation** (Spatial): two block shapes are shown side by side, and you say whether the right one is the left one turned, or its mirror image. It is the first game in the Spatial category.
+  - 12, 20 or 32 trials, 5 to 8 squares per shape, and turns of right angles only (90°, 180°, 270°) or any angle in 30° steps. Exactly half the pairs are mirror images, in random order.
+  - Shapes are drawn as SVG in code. Each one is a new random shape with no mirror symmetry, so "turned" and "mirrored" never look the same.
+  - Answer with the on-screen buttons, the arrow keys (← same, → mirror) or 1 and 2.
+  - Every answer is in the log, with the turn angle and time. The summary shows accuracy, average time, and the extra time each 90° of turn costs you.
+  - Scored on correct answers, a speed bonus or penalty against a 2.5 s average, and a penalty for wrong answers that equals a correct answer so guessing does not pay, × a difficulty multiplier for shape size and angles.
+  - Win animation at the end: the stage glows green and light sweeps across the answer buttons. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.4.0] - 2026-12-01
 
 ### Added
