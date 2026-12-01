@@ -513,4 +513,63 @@ fieldset:disabled .segmented label { cursor: not-allowed; opacity: .6; }
   animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 90ms);
 }
 
+/* ---------- Quick Math ---------- */
+.qm-board { width: min(420px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.qm-top { width: 100%; display: flex; gap: 8px; align-items: center; }
+.qm-chip {
+  padding: 4px 10px; border-radius: 99px; background: var(--bg-sunk); font-size: .85rem; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.qm-chip.is-hot { background: var(--accent-soft); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.qm-clock { margin-left: auto; min-width: 4ch; text-align: center; }
+.qm-timebar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.qm-timebar span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .1s linear;
+}
+.qm-board.is-low .qm-timebar span { background: var(--danger); }
+.qm-board.is-low .qm-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.qm-stage {
+  width: 100%; min-height: clamp(100px, 24vw, 140px); display: grid; place-items: center; padding: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.qm-stage.flash-hit { animation: stage-hit .35s ease both; }
+.qm-stage.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.qm-problem {
+  font: 800 clamp(1.8rem, 9vw, 2.8rem) / 1 var(--font); font-variant-numeric: tabular-nums;
+  user-select: none; -webkit-user-select: none; white-space: nowrap;
+  animation: target-in .22s cubic-bezier(.3,1.6,.5,1) both;
+}
+.qm-op { color: var(--muted); font-weight: 600; }
+.qm-slot {
+  display: inline-block; min-width: 2ch; padding: 0 .2em; text-align: center;
+  border-bottom: 3px solid var(--accent); color: var(--accent);
+}
+.qm-slot.is-empty { color: var(--muted); opacity: .6; }
+.qm-ready { color: var(--muted); opacity: .5; animation: none; }
+.qm-done {
+  display: grid; justify-items: center; gap: 4px; font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text);
+  animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both;
+}
+.qm-done small { font-size: 1rem; font-weight: 600; }
+.qm-keypad { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.qm-key {
+  padding: 14px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.4rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none; transition: transform .1s, border-color .2s;
+  animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 40ms);
+}
+.qm-key:hover { border-color: var(--accent); }
+.qm-key:active { transform: scale(.94); }
+.qm-key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qm-key-back { color: var(--muted); }
+.qm-key-enter { background: var(--accent-soft); }
+/* Win (time is up): the stage glows and light sweeps diagonally across the keypad. */
+.qm-board.is-won .qm-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.qm-board.is-won .qm-timebar span { background: var(--success); }
+.qm-board.is-won .qm-key {
+  pointer-events: none; border-color: var(--success);
+  animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 90ms);
+}
+
 .loading { padding: 24px 0; text-align: center; }
