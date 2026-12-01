@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Color–Word Clash** (Speed): a color word is shown in a different ink, and you tap the ink color, not the word (a Stroop test).
+  - 12 to 48 trials, 3 to 6 colors, and word and ink differing on 50% or 75% of trials. Number keys 1–6 pick the answers.
+  - Reaction time for every answer in the log; correct answers, accuracy, average reaction time, and the extra time taken on mismatched trials (interference) in the summary.
+  - Scored on correct answers, speed against a 1 s average, how little the mismatches slow you down, and wrong answers, with a difficulty multiplier.
+  - Win animation: the word area glows green and a wave of light passes over the answer buttons. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.2.0] - 2026-12-01
 
 ### Added
