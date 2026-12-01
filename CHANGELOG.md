@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Sequence Recall** (Memory): watch a sequence, then repeat it. Each time you get it right, the next one is an item longer.
+  - Play with squares lighting up on a 3×3 or 4×4 grid (tap them back), or with digits shown one at a time (type them on the keypad or the keyboard).
+  - Repeat forward, or backward from last to first. Start at 2 to 5 items; sequences grow up to 15. Playback is slow, normal or fast (1, 0.8 or 0.6 seconds per item). The same item never shows twice in a row.
+  - Each item is checked as soon as you enter it. A mistake costs a life (1 to 3) and gives you a new sequence of the same length. The board marks the square you should have tapped, or shows the digits you should have typed.
+  - Built for phones: large tap targets that react on touch, a phone-style keypad, and no horizontal scrolling at 390 px.
+  - Every attempt is in the log once it is over, with the sequence, what you entered and how long you took. The start of an attempt logs only its length, so the log on screen never shows the sequence early. The summary shows your best span, sequences recalled, mistakes and time per item.
+  - Scored at 10 points per item of every sequence you recall, plus a head start for the shorter lengths you skipped by starting higher, × a difficulty multiplier (backward ×1.3, 4×4 grid ×1.1, 1 life ×1.2 or 3 lives ×0.85, fast ×1.15 or slow ×0.9).
+  - Win animation at the end: the board glows green and light sweeps across the squares or the keypad. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.7.0] - 2026-12-01
 
 ### Added
