@@ -1,0 +1,53 @@
+/* ---------- Color–Word Clash (Stroop) ---------- */
+[data-ink='red'] { --ink: var(--stroop-red); }
+[data-ink='blue'] { --ink: var(--stroop-blue); }
+[data-ink='green'] { --ink: var(--stroop-green); }
+[data-ink='yellow'] { --ink: var(--stroop-yellow); }
+[data-ink='purple'] { --ink: var(--stroop-purple); }
+[data-ink='orange'] { --ink: var(--stroop-orange); }
+.stroop-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.stroop-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.stroop-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.stroop-hint { margin: 0; }
+.stroop-stage {
+  width: 100%; min-height: clamp(110px, 26vw, 160px); display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.stroop-stage.flash-hit { animation: stage-hit .35s ease both; }
+.stroop-stage.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.stroop-word {
+  font: 800 clamp(2.4rem, 11vw, 4rem) / 1 var(--font); letter-spacing: .04em; color: var(--ink);
+  user-select: none; -webkit-user-select: none;
+  animation: target-in .22s cubic-bezier(.3,1.6,.5,1) both;
+}
+.stroop-ready { color: var(--muted); opacity: .5; animation: none; }
+.stroop-done { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.stroop-answers { width: 100%; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; }
+@media (max-width: 520px) { .stroop-answers { grid-template-columns: repeat(3, 1fr); } }
+.stroop-btn {
+  position: relative; display: grid; justify-items: center; gap: 6px; padding: 12px 6px 10px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .1s, border-color .2s;
+  animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 40ms);
+}
+.stroop-btn:hover { border-color: var(--ink); }
+.stroop-btn:active { transform: scale(.94); }
+.stroop-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.stroop-swatch { width: 100%; max-width: 64px; aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+.stroop-btn-label { font-size: .85rem; font-weight: 600; }
+.stroop-btn kbd {
+  position: absolute; top: 4px; right: 6px; font: 600 .7rem var(--mono); color: var(--muted); opacity: .7;
+}
+.stroop-btn.flash-hit { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; border-color: var(--success); }
+.stroop-btn.flash-miss { animation: shake .4s ease both; border-color: var(--danger); }
+/* Win: the stage glows and light sweeps across the answer buttons, left to right. */
+.stroop-board.is-won .stroop-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.stroop-board.is-won .stroop-progress span { background: var(--success); }
+.stroop-board.is-won .stroop-btn {
+  pointer-events: none; border-color: var(--success);
+  animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 90ms);
+}

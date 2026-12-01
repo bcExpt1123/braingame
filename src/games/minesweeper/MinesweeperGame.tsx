@@ -4,6 +4,7 @@ import { Board } from './Board';
 import { chord, correctFlags, createBoard, mineIndices, reveal, toggleFlag, type MinesweeperState, type MoveResult } from './engine';
 import { board3BV } from './score';
 import type { MinesweeperSettings } from './settings';
+import './minesweeper.css';
 
 export function MinesweeperGame({ settings, status, log, setStats, finish }: GameProps<MinesweeperSettings>) {
   const [state, setState] = useState(() => createBoard(settings.rows, settings.cols, settings.mines));

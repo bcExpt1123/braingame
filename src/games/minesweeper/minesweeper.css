@@ -1,0 +1,43 @@
+/* ---------- Minesweeper ---------- */
+.ms-scroll { overflow: auto; max-width: 100%; padding: 6px; -webkit-overflow-scrolling: touch; }
+.ms-board {
+  --size: clamp(24px, calc((min(100vw, 820px) - 48px) / var(--cols)), 34px);
+  display: grid; grid-template-columns: repeat(var(--cols), var(--size)); gap: 2px;
+  width: max-content; margin: 0 auto; padding: 8px; border-radius: 12px;
+  background: var(--bg-sunk); border: 1px solid var(--border);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.ms-board.is-lost { animation: board-shake .5s ease both; }
+.ms-board.is-won { animation: glow-board 1.4s ease 2; }
+/* Win: a wave of light sweeps diagonally across the cells (after the last reveal ripple). */
+.ms-board.is-won .ms-cell { animation: win-light .7s ease both; animation-delay: calc(250ms + var(--d) * 35ms); }
+.ms-board.is-won .ms-cell.revealed {
+  animation: reveal .35s cubic-bezier(.3,1.5,.5,1) both, win-light .7s ease both;
+  animation-delay: var(--delay, 0ms), calc(250ms + var(--d) * 35ms);
+}
+.ms-cell {
+  width: var(--size); height: var(--size); padding: 0; border: 0; border-radius: 6px; cursor: pointer;
+  font: 700 calc(var(--size) * .55) / 1 var(--font); display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--ms-hidden-hi), var(--ms-hidden));
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .12), inset 0 1px 0 rgb(255 255 255 / .35);
+  transition: transform .1s, filter .15s;
+}
+.ms-cell:not(.revealed):hover { filter: brightness(1.07); transform: translateY(-1px); }
+.ms-cell:not(.revealed):active { transform: scale(.9); }
+.ms-cell.revealed {
+  background: var(--ms-revealed); box-shadow: none; cursor: default;
+  animation: reveal .35s cubic-bezier(.3,1.5,.5,1) both; animation-delay: var(--delay, 0ms);
+}
+.ms-cell.flagged { color: var(--danger); animation: flag-drop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.ms-cell.wrong-flag { color: var(--muted); background: var(--wrong-bg); }
+.ms-cell.mine { color: var(--text); background: var(--wrong-bg); }
+.ms-cell.exploded { color: #fff; background: var(--danger); position: relative; z-index: 1; animation: explode .6s ease-out both; }
+.ms-cell.exploded::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--danger); animation: ring .8s ease-out .05s both; pointer-events: none; }
+.ms-cell.n1 { color: var(--n1); } .ms-cell.n2 { color: var(--n2); } .ms-cell.n3 { color: var(--n3); } .ms-cell.n4 { color: var(--n4); }
+.ms-cell.n5 { color: var(--n5); } .ms-cell.n6 { color: var(--n6); } .ms-cell.n7 { color: var(--n7); } .ms-cell.n8 { color: var(--n8); }
+
+@keyframes reveal { from { transform: scale(.4); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes flag-drop { from { transform: translateY(-10px) scale(1.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes explode { 0% { transform: scale(1); } 30% { transform: scale(1.5); } 100% { transform: scale(1); } }
+@keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes board-shake { 0%, 100% { transform: none; } 15% { transform: translate(-6px, 2px); } 30% { transform: translate(5px, -3px); } 45% { transform: translate(-4px, 3px); } 60% { transform: translate(3px, -1px); } 75% { transform: translate(-2px, 1px); } }

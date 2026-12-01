@@ -19,6 +19,7 @@ import {
   type PlaceResult,
 } from './engine';
 import type { AnagramSettings } from './settings';
+import './anagram.css';
 
 export function AnagramGame({ settings, status, log, setStats, finish }: GameProps<AnagramSettings>) {
   const [state, setState] = useState(() => createGame(settings));

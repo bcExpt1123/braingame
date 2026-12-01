@@ -1,0 +1,53 @@
+/* ---------- Anagram Rush ---------- */
+.ana-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.ana-board.is-low .qm-timebar span { background: var(--danger); }
+.ana-board.is-low .qm-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.ana-stage {
+  width: 100%; min-height: clamp(100px, 24vw, 130px); display: grid; place-items: center; align-content: center; gap: 6px; padding: 10px 8px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.ana-stage.flash-hit { animation: stage-hit .35s ease both; }
+.ana-stage.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.ana-slots { display: flex; gap: clamp(3px, 1.2vw, 6px); justify-content: center; }
+.ana-slot {
+  --s: min(48px, calc((100vw - 96px) / 8));
+  width: var(--s); height: calc(var(--s) * 1.15); display: grid; place-items: center;
+  border-bottom: 3px solid var(--border); font: 800 calc(var(--s) * .62) / 1 var(--font); text-transform: uppercase;
+  user-select: none; -webkit-user-select: none;
+}
+.ana-slot.is-filled { border-color: var(--accent); animation: target-in .18s cubic-bezier(.3,1.6,.5,1) both; }
+.ana-slot.is-hint { color: var(--accent); border-color: var(--accent-2); }
+.ana-note { font-size: .85rem; color: var(--muted); animation: fade .3s ease both; }
+.ana-tiles { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ana-tile {
+  --s: min(54px, calc((100vw - 96px) / 8));
+  width: var(--s); height: var(--s); display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 800 calc(var(--s) * .5) var(--font); text-transform: uppercase; color: var(--text); cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .1s, opacity .15s, border-color .2s;
+  animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 35ms);
+}
+.ana-tile:hover:not(:disabled) { border-color: var(--accent); }
+.ana-tile:active:not(:disabled) { transform: scale(.92); }
+.ana-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ana-tile.is-used { opacity: .25; cursor: default; box-shadow: none; }
+.ana-tile.is-blank { color: var(--muted); opacity: .4; cursor: default; }
+.ana-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; }
+.ana-action {
+  position: relative; padding: 10px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev);
+  font: 600 .95rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .1s, border-color .2s;
+}
+.ana-action:hover:not(:disabled) { border-color: var(--accent); }
+.ana-action:active:not(:disabled) { transform: scale(.95); }
+.ana-action:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ana-action:disabled { opacity: .45; cursor: default; }
+.ana-action-back { padding-inline: 16px; color: var(--muted); }
+.ana-action kbd { display: block; margin-top: 2px; font: 600 .65rem var(--mono); color: var(--muted); opacity: .8; }
+/* Win (time is up): the stage glows and light sweeps across the tiles. */
+.ana-board.is-won .ana-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.ana-board.is-won .qm-timebar span { background: var(--success); }
+.ana-board.is-won .ana-tile {
+  pointer-events: none; opacity: 1; border-color: var(--success);
+  animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 90ms);
+}

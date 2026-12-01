@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Flash } from './Board';
 import { answer, createGame, summarize, type Choice } from './engine';
 import type { RotationSettings } from './settings';
+import './rotation.css';
 
 const KEY_CHOICE: Record<string, Choice> = { ArrowLeft: 'same', '1': 'same', ArrowRight: 'mirror', '2': 'mirror' };
 
