@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Anagram Rush** (Language): unscramble as many words as you can before time runs out. It is the first game in the Language category.
+  - Rounds last 60, 90, 120 or 180 seconds. The first word has 4, 5 or 6 letters, and words get one letter longer after every 3 you solve, up to 8.
+  - About 1,600 common English words ship inside the game's own lazily loaded file (about 6 kB compressed), so the rest of the site does not get bigger. Any word from the list made of the same letters counts, so STOP, POTS, TOPS and SPOT are all right for the same tiles.
+  - Tap the tiles or type the letters; a full word is checked straight away. Backspace removes a letter, Esc clears, Space reshuffles the tiles, 1 gives a hint and 2 skips.
+  - A hint reveals the next letter of the word and locks it in place. A skipped word shows its answer.
+  - Every word is in the log: the scrambled letters, wrong tries, hints, and the answer with its time. The summary shows words solved and skipped, hints, the longest word, average time per word and words per minute.
+  - Scored on solved words by length (4 letters 40, 5 → 60, 6 → 90, 7 → 130, 8 → 180), minus 10 per hint, scaled to a 60 s round so rounds of any length compare fairly. Skips and wrong tries cost only time.
+  - Win animation when time is up: the word area glows green and light sweeps across the tiles. The clock pulses red in the last 10 seconds. Like every animation, these are reduced when "reduce motion" is on.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added
