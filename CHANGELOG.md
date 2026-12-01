@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-01
+
+### Added
+- Win animation in every game: a wave of green light sweeps diagonally across the board when you win.
+  - **Schulte Table**: every cell then stays bright green, so the solved grid is easy to see. Before, nothing happened and found cells stayed dimmed.
+  - **Minesweeper**: the wave follows the last cells opening, alongside the existing glow around the board.
+  - **Concentration**: the cards lift in a diagonal wave, with a light passing over each one.
+
+### Fixed
+- **Concentration**: matched cards disappeared instead of staying face-up, so the board emptied as you found pairs (present since 1.0.0).
+- With "reduce motion" turned on, delayed transitions now also happen instantly.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
@@ -47,5 +59,6 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.2.0]: https://github.com/bcExpt1123/braingame/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/bcExpt1123/braingame/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/bcExpt1123/braingame/releases/tag/v1.0.0
