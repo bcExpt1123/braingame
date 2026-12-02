@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../core/games/categories';
 import type { GameDefinition } from '../core/games/types';
@@ -24,6 +24,31 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
   useEffect(() => {
     void game.preload?.().catch(() => {}); // a failure surfaces through the Suspense/error boundary
   }, [game]);
+
+  // Starting a game collapses the settings panel above the board and drops the result banner,
+  // which moves the board (partly off screen, or on phones to a page that got much shorter)
+  // while the clock is already running. Keep the board where it was on screen, and then make
+  // sure all of it is visible, so play can start without scrolling.
+  const gameAreaRef = useRef<HTMLDivElement>(null);
+  const anchorTop = useRef<number | null>(null);
+  const { start: sessionStart } = session;
+  const start = useCallback(() => {
+    anchorTop.current = gameAreaRef.current?.getBoundingClientRect().top ?? null;
+    sessionStart();
+  }, [sessionStart]);
+  useLayoutEffect(() => {
+    const before = anchorTop.current;
+    anchorTop.current = null;
+    const el = gameAreaRef.current;
+    if (before == null || !el) return;
+    const shift = el.getBoundingClientRect().top - before;
+    if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'instant' });
+    const margin = 8;
+    const { top, bottom } = el.getBoundingClientRect();
+    // Scroll down to show the bottom, but never so far that the top goes out of view.
+    const delta = top < margin ? top - margin : bottom > window.innerHeight - margin ? Math.min(bottom - window.innerHeight + margin, top - margin) : 0;
+    if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+  }, [status, session.boardKey]);
 
   const changeSettings = (next: S) => {
     setSettings(next);
@@ -74,13 +99,13 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
             status={status}
             stats={session.stats}
             getElapsed={session.getElapsed}
-            onStart={session.start}
+            onStart={start}
             onPause={session.pause}
             onResume={session.resume}
             onStop={session.stop}
           />
 
-          <div className="game-area">
+          <div className="game-area" ref={gameAreaRef}>
             <div className={`board-wrap${status === 'paused' ? ' board-hidden' : ''}`}>
               <Suspense fallback={<Loading label="Loading board…" />}>
                 <Game
@@ -96,7 +121,7 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
             {(status === 'idle' || status === 'paused') && (
               <div className="board-overlay">
                 {status === 'idle' ? (
-                  <button className="btn primary big" onClick={session.start}>Start</button>
+                  <button className="btn primary big" onClick={start}>Start</button>
                 ) : (
                   <>
                     <p>Paused</p>
