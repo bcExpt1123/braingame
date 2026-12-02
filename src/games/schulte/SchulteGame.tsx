@@ -44,7 +44,10 @@ export function SchulteGame({ settings, status, log, setStats, finish }: GamePro
       if (r.outcome === 'ignored') return;
       stateRef.current = r.state;
       setState(r.state);
-      setFlash({ index, kind: r.outcome === 'miss' ? 'miss' : 'hit', key: performance.now() });
+      // After a reshuffle the tapped cell holds a different value, so a hit flash there would
+      // light up the wrong item; the reshuffle animation is the feedback instead.
+      const reshuffled = r.state.cells !== prev.cells;
+      setFlash(reshuffled ? null : { index, kind: r.outcome === 'miss' ? 'miss' : 'hit', key: performance.now() });
       const pos = { row: Math.floor(index / prev.size) + 1, col: (index % prev.size) + 1 };
 
       if (r.outcome === 'miss') {

@@ -19,25 +19,31 @@
   border-radius: 50%; background: var(--accent); opacity: .5; pointer-events: none;
 }
 .sch-board.reshuffled .sch-cell { animation: reshuffle .28s ease both; }
+/* Outer button: layout + entry animation only. */
 .sch-cell {
-  aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
-  background: var(--bg-elev); box-shadow: var(--shadow);
+  aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; display: grid;
   font: 700 calc(var(--cell) * var(--font-scale)) / 1 var(--font); font-variant-numeric: tabular-nums;
   touch-action: manipulation; user-select: none; -webkit-user-select: none;
-  transition: background .2s, color .2s, opacity .25s, transform .1s;
   animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 12ms);
 }
-.sch-cell:hover { border-color: var(--accent); }
-.sch-cell:active { transform: scale(.94); }
-.sch-cell.found { opacity: .28; background: var(--bg-sunk); box-shadow: none; }
-.sch-cell.flash-hit { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; background: var(--match-bg); color: var(--match-text); }
-.sch-cell.flash-hit.found { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both, fade-found .5s ease .3s both; }
-.sch-cell.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); color: var(--danger); }
+/* Inner face: the look, found dimming, flashes and the win state. */
+.sch-face {
+  display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-elev); box-shadow: var(--shadow); color: var(--text);
+  transition: background .2s, color .2s, opacity .25s, transform .1s;
+}
+.sch-cell:hover .sch-face { border-color: var(--accent); }
+.sch-cell:active .sch-face { transform: scale(.94); }
+.sch-face.found { opacity: .28; background: var(--bg-sunk); box-shadow: none; }
+.sch-face.flash-hit { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; background: var(--match-bg); color: var(--match-text); }
+.sch-face.flash-hit.found { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both, fade-found .5s ease .3s both; }
+.sch-face.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); color: var(--danger); }
 @keyframes fade-found { from { opacity: 1; } to { opacity: .28; } }
 /* Win: light sweeps diagonally, and every cell settles bright green so the solved grid reads as done. */
-.sch-board.is-won .sch-cell {
+.sch-board.is-won .sch-cell { pointer-events: none; }
+.sch-board.is-won .sch-face {
   opacity: 1; background: var(--match-bg); color: var(--match-text); border-color: var(--success);
-  pointer-events: none;
   transition: background .35s, color .35s, opacity .35s, border-color .35s;
   transition-delay: calc(var(--d) * 45ms);
   animation: win-light .7s ease both; animation-delay: calc(var(--d) * 45ms);
