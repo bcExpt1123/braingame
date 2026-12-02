@@ -13,10 +13,12 @@ const Cell = memo(function Cell({
   value, index, diag, found, flash, flashKey, onTap,
 }: { value: string; index: number; diag: number; found: boolean; flash?: 'hit' | 'miss'; flashKey?: number; onTap: (i: number) => void }) {
   return (
+    // The button carries only the entry animation (deal / reshuffle); the face carries the
+    // look (found, flash, win), so the two never fight over opacity/transform. Only the face
+    // is re-keyed to replay a flash, so the button's entry animation doesn't restart.
     <button
       type="button"
-      data-flash={flashKey}
-      className={`sch-cell${found ? ' found' : ''}${flash ? ` flash-${flash}` : ''}`}
+      className="sch-cell"
       style={{ '--i': index, '--d': diag } as CSSProperties}
       onPointerDown={(e) => {
         // Pointer-down feels faster than click for a speed game.
@@ -24,7 +26,9 @@ const Cell = memo(function Cell({
         onTap(index);
       }}
     >
-      {value}
+      <span key={flashKey ?? 0} className={`sch-face${found ? ' found' : ''}${flash ? ` flash-${flash}` : ''}`}>
+        {value}
+      </span>
     </button>
   );
 });
@@ -40,8 +44,7 @@ export function Board({ state, markFound, flash, onTap }: Props) {
     >
       {state.cells.map((value, i) => (
         <Cell
-          // A new key replays the flash animation even on the same cell.
-          key={`${i}-${flash?.index === i ? flash.key : 0}`}
+          key={i}
           value={value}
           index={i}
           // Diagonal position, so the win light sweeps from the top-left corner.
