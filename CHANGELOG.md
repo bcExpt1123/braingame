@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.12.2] - 2026-12-03
+
+### Fixed
+- Pressing **New game**, Start or Restart no longer moves the board out of view. Closing the settings panel and removing the result banner used to shift the board while the clock was already running: on desktop it jumped up and could go partly off screen, and on phones it ended up low with its bottom cut off. Now the board stays where it was on screen, and the page scrolls just enough to show all of it. This applies to every game.
+
 ## [1.12.1] - 2026-12-02
 
 ### Fixed
@@ -181,6 +186,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.12.2]: https://github.com/bcExpt1123/braingame/compare/v1.12.1...v1.12.2
 [1.12.1]: https://github.com/bcExpt1123/braingame/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/bcExpt1123/braingame/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/bcExpt1123/braingame/compare/v1.10.0...v1.11.0
