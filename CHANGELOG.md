@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.12.1] - 2026-12-02
+
+### Fixed
+- **Schulte Table**: with "Shuffle the grid after every correct tap" on, cells lit up wrong. The green hit flash landed on whatever number had moved into the tapped spot, and found numbers were no longer dimmed after each reshuffle. Found numbers now stay dimmed, and the reshuffle animation alone shows a correct tap. Without shuffle, a found cell also no longer brightens again when the next flash plays.
+
+### Changed
+- Each game's styles now live next to the game and load with it, rather than in one global stylesheet.
+- CI: `actions/upload-artifact` 7.0.2 and `actions/download-artifact` 8.0.2.
+
 ## [1.12.0] - 2026-12-01
 
 ### Added
@@ -172,6 +181,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.12.1]: https://github.com/bcExpt1123/braingame/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/bcExpt1123/braingame/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/bcExpt1123/braingame/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/bcExpt1123/braingame/compare/v1.9.0...v1.10.0
