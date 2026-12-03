@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.13.0] - 2026-12-03
+
+### Added
+- **Score history** on every game page: a graph of your scores, so you can see how you improve.
+  - One graph per settings combination. Each combination scores differently, so they are never mixed on one line. The graph follows the settings you have chosen, and you can pick any other combination you have played.
+  - Two views: **Each game** (every finished game) and **By day** (each day's average score, with the change from your first day to your latest). Days without games are skipped.
+  - Tiles above the graph: games played, best, average of the last 10 and latest; or, by day, days played, first and latest day average and the change.
+  - Hover, tap or use the arrow keys for each point's score, date, time and duration (by day: that day's best and number of games). Lost games are hollow dots, and the game you just finished is ringed. "Show as table" lists the same numbers.
+  - "Clear" deletes the history for the selected settings only.
+  - Scores are kept in this browser in their own store, up to 500 games per game, separate from the session logs, so clearing the logs no longer loses them. On first load it picks up the finished games already in your logs.
+
 ## [1.12.2] - 2026-12-03
 
 ### Fixed
@@ -186,6 +197,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.13.0]: https://github.com/bcExpt1123/braingame/compare/v1.12.2...v1.13.0
 [1.12.2]: https://github.com/bcExpt1123/braingame/compare/v1.12.1...v1.12.2
 [1.12.1]: https://github.com/bcExpt1123/braingame/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/bcExpt1123/braingame/compare/v1.11.0...v1.12.0
