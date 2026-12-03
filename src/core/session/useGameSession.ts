@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { appendEvent, createSession, endSession } from '../logging/logStore';
 import type { SessionSummary } from '../logging/types';
 import type { FinishResult, GameOutcome, GameStatus, Stat } from '../games/types';
+import { addScore } from '../scoring/scoreHistory';
 import type { ScoreBreakdown } from '../scoring/types';
 import { Stopwatch } from './stopwatch';
 
@@ -126,11 +127,20 @@ export function useGameSession(
       const summary = { ...buildSummary(fin), score: score.total, scoreBreakdown: score };
       log('finish', { result: fin.result, durationMs, score: score.total, stats: fin.stats });
       endSession(id, 'finished', summary);
+      addScore({
+        id,
+        gameId,
+        at: Date.now(),
+        score: score.total,
+        durationMs,
+        ...(fin.result ? { result: fin.result } : {}),
+        settings: settingsRef.current,
+      });
       sessionRef.current = null;
       setResult({ ...fin, durationMs, score });
       changeStatus('finished');
     },
-    [buildSummary, changeStatus, log, stopwatch],
+    [buildSummary, changeStatus, gameId, log, stopwatch],
   );
 
   /** Rebuild the preview board (e.g. after a settings change while idle). */

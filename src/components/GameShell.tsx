@@ -11,6 +11,7 @@ import { ControlBar } from './ControlBar';
 import { Loading } from './Loading';
 import { LogPanel } from './LogPanel';
 import { ScoreCard } from './ScoreCard';
+import { ScoreHistory } from './ScoreHistory';
 
 export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
   const [settings, setSettings, resetSettings] = useGameSettings(game);
@@ -142,6 +143,7 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
             </div>
           )}
           {status === 'stopped' && <div className="result-banner neutral">Game stopped. Press New game to play again.</div>}
+          <ScoreHistory game={game} settings={settings} highlightId={status === 'finished' ? session.sessionId : null} />
 
         </main>
 
