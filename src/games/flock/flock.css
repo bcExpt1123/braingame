@@ -1,0 +1,71 @@
+/* ---------- Flock Arrows ---------- */
+.fa-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.fa-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.fa-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.fa-legend { margin: 0; text-align: center; }
+.fa-stage {
+  position: relative; width: 100%; min-height: clamp(200px, 56vw, 260px); display: grid; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.fa-inner { position: relative; display: grid; place-items: center; border-radius: inherit; }
+.fa-inner.flash-correct { animation: stage-hit .35s ease both; }
+.fa-inner.flash-wrong { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.fa-inner.flash-miss { animation: stage-miss .5s ease both; }
+.fa-flock { display: flex; gap: clamp(2px, 1vw, 6px); animation: target-in .12s cubic-bezier(.3,1.6,.5,1) both; }
+.fa-arrow { width: clamp(44px, 13vw, 64px); height: clamp(44px, 13vw, 64px); fill: var(--accent); }
+.fa-arrow[data-dir='down'] { transform: rotate(90deg); }
+.fa-arrow[data-dir='left'] { transform: rotate(180deg); }
+.fa-arrow[data-dir='up'] { transform: rotate(-90deg); }
+/* Moving: the group drifts across the stage for the whole answer window, passing through the middle. */
+.fa-flock[class*='drift-'] { animation: var(--drift-name) var(--drift-ms) linear both; }
+.fa-flock.drift-left { --drift-name: fa-drift-left; }
+.fa-flock.drift-right { --drift-name: fa-drift-right; }
+.fa-flock.drift-up { --drift-name: fa-drift-up; }
+.fa-flock.drift-down { --drift-name: fa-drift-down; }
+@keyframes fa-drift-left { from { transform: translateX(14%); } to { transform: translateX(-14%); } }
+@keyframes fa-drift-right { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
+@keyframes fa-drift-up { from { transform: translateY(55%); } to { transform: translateY(-55%); } }
+@keyframes fa-drift-down { from { transform: translateY(-55%); } to { transform: translateY(55%); } }
+.fa-fix { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); opacity: .6; }
+.fa-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.fa-done { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 0 12px; }
+.fa-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.fa-feedback { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: .9rem; font-weight: 700; animation: fade .2s ease both; }
+.fa-feedback.is-correct { color: var(--success); }
+.fa-feedback.is-wrong { color: var(--danger); }
+.fa-feedback.is-miss { color: var(--warning); }
+.fa-answers { width: 100%; display: grid; gap: 8px; }
+.fa-answers.dirs-2 { grid-template-columns: 1fr 1fr; }
+/* Four directions: a cross-shaped pad, like the arrow keys. */
+.fa-answers.dirs-4 { grid-template-columns: repeat(3, 1fr); grid-template-areas: '. up .' 'left down right'; }
+.fa-answers.dirs-4 .is-up { grid-area: up; }
+.fa-answers.dirs-4 .is-down { grid-area: down; }
+.fa-answers.dirs-4 .is-left { grid-area: left; }
+.fa-answers.dirs-4 .is-right { grid-area: right; }
+.fa-answer {
+  padding: clamp(10px, 3vw, 14px) 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.6rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, opacity .2s;
+}
+.fa-answer:hover:not(:disabled) { border-color: var(--accent); }
+.fa-answer:active:not(:disabled) { transform: scale(.94); }
+.fa-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fa-answer:disabled { opacity: .55; cursor: default; }
+.fa-strip { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.fa-strip span { width: 8px; height: 14px; border-radius: 3px; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .2s; }
+.fa-strip .is-correct { background: var(--success); border-color: transparent; }
+.fa-strip .is-correct.is-mixed { background: color-mix(in srgb, var(--success) 60%, var(--accent)); }
+.fa-strip .is-wrong { background: var(--danger); border-color: transparent; }
+.fa-strip .is-miss { background: var(--warning); border-color: transparent; }
+.fa-hint { margin: 0; text-align: center; }
+/* Reduced motion: the group stays still rather than jumping to the end of its drift. */
+@media (prefers-reduced-motion: reduce) {
+  .fa-flock[class*='drift-'] { animation: none; }
+}
+/* Win: the stage glows and light sweeps along the strip of trial results. */
+.fa-board.is-won .fa-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.fa-board.is-won .fa-progress span { background: var(--success); }
+.fa-board.is-won .fa-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }

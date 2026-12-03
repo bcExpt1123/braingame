@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Flock Arrows** (Attention): five arrows in a row. Answer the way the middle one points and ignore the others (a flanker task).
+  - 20, 40 or 60 trials. In 30%, 50% or 70% of them the outer arrows point another way (exactly that share, never more than 4 of one kind in a row).
+  - Left/right, or all four directions. With four, the outer arrows can point any other way.
+  - Arrows still, or moving: the whole group drifts across the screen while you answer, in a direction unrelated to the answer. With "reduce motion" on, moving arrows stay still.
+  - 2.5 s to answer each trial, with a random gap before the next one so it can't be timed. Keys pressed during the gap are ignored.
+  - Arrow keys or the on-screen buttons (a cross-shaped pad for four directions).
+  - The log shows every trial as arrows (for example →→←→→), the drift, your answer and your time. The summary shows accuracy, median time and the interference cost: how much slower you are when the arrows disagree, with accuracy for each kind.
+  - Scored at 30 per right answer, a speed bonus or penalty against a 650 ms median, −30 per wrong answer and −15 per timeout, × 1.15 for 70% mixed (× 0.9 for 30%), × 1.2 for moving and × 1.15 for four directions.
+  - Win animation at the end: the stage glows green and light sweeps along the strip of results.
+
 ## [1.14.0] - 2026-12-03
 
 ### Added
