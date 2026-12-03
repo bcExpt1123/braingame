@@ -1,0 +1,58 @@
+/* ---------- Falling Sums ---------- */
+.fs-board { width: min(440px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.fs-lives { margin-left: auto; display: flex; gap: 4px; font-size: 1.15rem; line-height: 1; }
+.fs-lives .is-on { color: var(--danger); }
+.fs-lives .is-off { color: var(--muted); opacity: .3; transition: opacity .3s, color .3s; }
+.fs-field {
+  --drop-h: 44px;
+  position: relative; width: 100%; height: clamp(260px, 44vh, 420px); overflow: hidden; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  background: linear-gradient(180deg, var(--bg-elev), color-mix(in srgb, var(--accent-soft) 60%, var(--bg-elev)));
+}
+.fs-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--danger) 55%, transparent); }
+.fs-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+/* Each drop sits in its lane; --y (0 top – 1 ground) is set every frame from the game clock. */
+.fs-drop {
+  position: absolute; box-sizing: border-box; height: var(--drop-h);
+  width: calc(100% / var(--lanes) - 8px); left: calc(100% / var(--lanes) * var(--lane) + 4px);
+  top: calc(var(--y) * (100% - var(--drop-h) - 4px));
+  display: grid; place-items: center; padding: 0 4px; white-space: nowrap;
+  border-radius: 22px 22px 22px 6px; font: 700 clamp(.9rem, 3.8vw, 1.1rem) / 1 var(--font); font-variant-numeric: tabular-nums;
+  color: var(--accent-text); background: linear-gradient(160deg, var(--accent), var(--accent-2));
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+/* The lowest drop: the one to answer first. */
+.fs-drop.is-urgent { background: linear-gradient(160deg, var(--warning), var(--danger)); box-shadow: 0 0 0 2px var(--bg-elev), 0 0 0 4px var(--warning); }
+.fs-burst { pointer-events: none; }
+.fs-burst.is-cleared { background: var(--success); animation: fs-pop .45s ease-out both; }
+.fs-burst.is-landed { background: var(--danger); animation: fs-splash .45s ease-out both; }
+@keyframes fs-pop { from { transform: scale(1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes fs-splash { 0% { transform: none; opacity: 1; } 100% { transform: scaleX(1.6) scaleY(.2); opacity: 0; } }
+.fs-done { display: grid; justify-items: center; gap: 6px; z-index: 1; padding: 12px 18px; border-radius: var(--radius); background: color-mix(in srgb, var(--bg-elev) 85%, transparent); }
+.fs-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.fs-entry { min-height: 2.6rem; display: grid; place-items: center; }
+.fs-slot {
+  display: inline-block; min-width: 3ch; padding: 0 .3em; text-align: center; border-bottom: 3px solid var(--accent);
+  font: 800 clamp(1.6rem, 7vw, 2.1rem) / 1.2 var(--font); color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.fs-slot.is-empty { color: var(--muted); opacity: .6; }
+.fs-slot.is-wrong { animation: shake .4s ease both; }
+.fs-keypad { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fs-key {
+  padding: clamp(10px, 3vw, 14px) 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.4rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s;
+  animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 40ms);
+}
+.fs-key:hover { border-color: var(--accent); }
+.fs-key:active { transform: scale(.94); }
+.fs-key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fs-key-back { color: var(--muted); }
+.fs-key-enter { background: var(--accent-soft); }
+/* Win (the round is over): the field glows and light sweeps diagonally across the keypad. */
+.fs-board.is-won .fs-field { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.fs-board.is-won .fs-drop:not(.fs-burst) { opacity: .35; transition: opacity .4s; }
+.fs-board.is-won .fs-key {
+  pointer-events: none; border-color: var(--success);
+  animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 90ms);
+}

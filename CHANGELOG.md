@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Falling Sums** (Math): problems fall down the screen in drops. Type the answer to clear a drop before it lands.
+  - Several drops fall at once, in four lanes. The lowest one is highlighted, and an answer clears the lowest drop it matches. Answers on screen are always different from each other.
+  - Every 4 drops cleared the level goes up: drops fall 8% faster (down to 3.5 s), come more often (from two on screen to four or five) and the numbers grow every other level.
+  - A drop that lands costs a life, and the game ends when they run out (1, 3 or 5 lives).
+  - Operations: + only, + and −, × and ÷, or all four (whole numbers, never negative). Starting speed: slow, normal or fast (12, 9 or 7 s to fall).
+  - Keypad or keyboard. A right answer is taken as soon as it is typed, unless it could be the start of another drop's longer answer; then press Enter.
+  - The log shows each drop cleared with how far down it was and your time, each answer that matched nothing, each drop that landed, and each level up.
+  - Scored at 10 × level per drop, plus up to the same again for clearing it high up, − 10 per answer that matches no drop. × 1.2 for all four operations (× 1.15 for × ÷, × 0.9 for + only), × 1.25 fast (× 0.8 slow), × 1.3 with 1 life (× 0.8 with 5).
+  - Drops move with the game clock, so they freeze on pause. They keep moving with "reduce motion" on, since the fall is the game; the pop and splash effects are reduced.
+  - Win animation at the end: the field glows green and light sweeps across the keypad.
+
 ## [1.15.0] - 2026-12-03
 
 ### Added
