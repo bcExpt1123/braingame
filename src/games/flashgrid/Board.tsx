@@ -1,4 +1,4 @@
-import { memo, useRef, type CSSProperties, type KeyboardEvent } from 'react';
+import { memo, useCallback, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
 import { nextTiles, summarize, tapsUsed, type BoardRecord, type FlashGridState } from './engine';
 
 export type Phase = 'lead' | 'show' | 'input' | 'feedback' | 'done';
@@ -46,6 +46,8 @@ const Cell = memo(function Cell({
       aria-disabled={locked}
       aria-label={`Row ${r + 1}, column ${c + 1}${mark ? `, ${MARK_TEXT[mark]}` : ''}`}
       onPointerDown={(e) => {
+        // Every tap is final, so only the main button counts (a right-click must not use one up).
+        if (e.button !== 0) return;
         e.preventDefault();
         onPick(cell);
       }}
@@ -100,14 +102,31 @@ export function Board(props: Props) {
   };
 
   // Arrow keys move focus between tiles.
-  const onArrow = (cell: number, e: KeyboardEvent) => {
-    const step = ARROWS[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const r = Math.min(grid - 1, Math.max(0, Math.floor(cell / grid) + step[0]));
-    const c = Math.min(grid - 1, Math.max(0, (cell % grid) + step[1]));
-    gridRef.current?.querySelector<HTMLButtonElement>(`[data-cell="${r * grid + c}"]`)?.focus();
-  };
+  const onArrow = useCallback(
+    (cell: number, e: KeyboardEvent) => {
+      const step = ARROWS[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const r = Math.min(grid - 1, Math.max(0, Math.floor(cell / grid) + step[0]));
+      const c = Math.min(grid - 1, Math.max(0, (cell % grid) + step[1]));
+      gridRef.current?.querySelector<HTMLButtonElement>(`[data-cell="${r * grid + c}"]`)?.focus();
+    },
+    [grid],
+  );
+
+  // When the grid grows, keep keyboard focus on the same row and column rather than the same index.
+  const prevGrid = useRef(grid);
+  useLayoutEffect(() => {
+    const before = prevGrid.current;
+    prevGrid.current = grid;
+    if (before === grid) return;
+    const focused = document.activeElement as HTMLElement | null;
+    if (!focused || !gridRef.current?.contains(focused) || focused.dataset.cell == null) return;
+    const old = Number(focused.dataset.cell);
+    const r = Math.min(grid - 1, Math.floor(old / before));
+    const c = Math.min(grid - 1, old % before);
+    gridRef.current.querySelector<HTMLButtonElement>(`[data-cell="${r * grid + c}"]`)?.focus();
+  }, [grid]);
 
   const boardNo = shown ? shown.board : Math.min(state.records.length + 1, state.boards);
   const tiles = shown ? shown.tiles : state.tiles;
@@ -133,8 +152,6 @@ export function Board(props: Props) {
         className={`fl-grid${bad && !won ? ' is-wrong' : ''}`}
         role="group"
         aria-label={`Tiles, ${grid} by ${grid}`}
-        // Only a new grid size deals the tiles in again; otherwise the tiles stay put so keyboard focus is kept.
-        key={grid}
       >
         {Array.from({ length: grid * grid }, (_, i) => (
           <Cell
