@@ -41,7 +41,7 @@ export function score(settings: FallingSettings, outcome: GameOutcome): ScoreBre
 
 export function scoringRules(s: FallingSettings): string[] {
   return [
-    `Each drop you clear is worth ${POINTS_PER_LEVEL} × its level. Clear it high up for up to the same again: a level-3 drop earns 30 at the ground, 60 at the very top.`,
+    `Each drop you clear is worth ${POINTS_PER_LEVEL} × its level. Clear it high up for up to the same again: a level-3 drop earns 60 at the very top and just over 30 right before it lands.`,
     `The level goes up every 4 drops cleared: drops fall faster, more fall at once and the numbers grow.`,
     `A drop that lands costs a life; the game ends when they run out. −${WRONG_PENALTY} for an answer that matches no drop.`,
     `Difficulty multiplier: all four operations ×${OPS_MULTIPLIER.mixed}, × ÷ ×${OPS_MULTIPLIER.muldiv}, + only ×${OPS_MULTIPLIER.add}; fast ×${SPEED_MULTIPLIER.fast}, slow ×${SPEED_MULTIPLIER.slow}; 1 life ×${LIVES_MULTIPLIER[1]}, 5 lives ×${LIVES_MULTIPLIER[5]} (this game: ×${difficultyMultiplier(s)}).`,

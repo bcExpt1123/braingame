@@ -32,6 +32,7 @@ export interface Drop {
 }
 
 export interface ClearRecord {
+  dropId: number;
   text: string;
   answer: number;
   level: number;
@@ -46,6 +47,7 @@ export interface ClearRecord {
 }
 
 export interface MissRecord {
+  dropId: number;
   text: string;
   answer: number;
   level: number;
@@ -107,7 +109,7 @@ export function createGame(settings: FallingSettings): FallingState {
   };
 }
 
-/** A new drop whose answer differs from every drop on screen, in a lane whose last drop has moved well down. */
+/** A new drop, in a lane whose last drop has moved well down. Its answer differs from every drop on screen (after 30 tries a repeat is allowed; drops are always told apart by id). */
 export function spawnDrop(state: FallingState, t: number, rng: Rng = Math.random): Drop {
   const level = currentLevel(state);
   const ops = OPS_FOR[state.ops];
@@ -132,7 +134,7 @@ export function step(state: FallingState, t: number, rng: Rng = Math.random): { 
   let s = state;
   const landed: MissRecord[] = [];
   for (const d of landedDrops) {
-    const rec = { text: `${dropText(d.problem)} = ${d.answer}`, answer: d.answer, level: d.level };
+    const rec = { dropId: d.id, text: `${dropText(d.problem)} = ${d.answer}`, answer: d.answer, level: d.level };
     landed.push(rec);
     const livesLeft = s.livesLeft - 1;
     s = { ...s, drops: s.drops.filter((x) => x.id !== d.id), missed: [...s.missed, rec], livesLeft, over: livesLeft <= 0 };
@@ -160,6 +162,7 @@ export function submit(state: FallingState, value: number, t: number): { state: 
   const depth = depthOf(match, t);
   const base = POINTS_PER_LEVEL * match.level;
   const record: ClearRecord = {
+    dropId: match.id,
     text: `${dropText(match.problem)} = ${match.answer}`,
     answer: match.answer,
     level: match.level,

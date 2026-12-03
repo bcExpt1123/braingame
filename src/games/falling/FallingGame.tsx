@@ -87,7 +87,7 @@ export function FallingGame({ settings, status, log, setStats, finish }: GamePro
         commit(r.state);
         r.landed.forEach((m, i) => {
           log('landed', { text: m.text, level: m.level, livesLeft: prev.livesLeft - i - 1 });
-          const drop = prev.drops.find((d) => d.answer === m.answer);
+          const drop = prev.drops.find((d) => d.id === m.dropId);
           if (drop) addBurst({ kind: 'landed', lane: drop.lane, depth: 1, text: dropText(drop.problem) });
         });
         if (r.state.over) {
@@ -127,8 +127,7 @@ export function FallingGame({ settings, status, log, setStats, finish }: GamePro
         return;
       }
       const rec = r.record!;
-      // Answers on screen are kept distinct, so the answer finds the drop that was cleared.
-      const drop = prev.drops.find((d) => d.answer === rec.answer);
+      const drop = prev.drops.find((d) => d.id === rec.dropId);
       log('cleared', { text: rec.text, level: rec.level, depth: rec.depth, timeMs: rec.timeMs });
       if (drop) addBurst({ kind: 'cleared', lane: drop.lane, depth: rec.depth, text: dropText(drop.problem) });
       const before = currentLevel(prev);
@@ -155,6 +154,11 @@ export function FallingGame({ settings, status, log, setStats, finish }: GamePro
     },
     [send],
   );
+
+  // An entry held back as the start of a longer answer goes once that longer drop has gone (landed or cleared).
+  useEffect(() => {
+    if (status === 'running' && !over.current && canAutoSubmit(state, entryRef.current)) send(entryRef.current);
+  }, [status, state, send]);
 
   // Keyboard: digits (top row or numpad), Backspace, Enter.
   useEffect(() => {
