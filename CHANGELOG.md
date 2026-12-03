@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Flash Grid** (Memory): some tiles light up together for a moment, then go dark. Tap the same tiles, in any order.
+  - Each board gives you one tap per lit tile. A perfect board adds a tile to the next pattern; a mistake takes one away (never below 3, at most 19).
+  - The grid grows as patterns get bigger, so no more than 40% of it is ever lit: from the starting grid up to 7×7.
+  - Settings: starting tiles (3–6), starting grid (4×4 to 7×7), show time (long 1.8 s, normal 1.2 s, short 0.8 s) and 8, 10, 12 or 15 boards.
+  - After each board, right tiles stay marked, wrong tiles turn red and the tiles you missed are outlined.
+  - The log shows each board's size before you play it, and the pattern, wrong and missed tiles and your time after. The summary shows perfect boards, your best pattern and the share of right taps.
+  - Scored at 5 × the pattern size for each right tile (20 per tile on a 4-tile board, 40 on an 8-tile one) − 20 per wrong tile, × 1.2 for a short show or × 0.85 for a long one, and up to × 1.3 for a bigger starting grid.
+  - Arrow keys move between tiles; Enter or Space taps.
+  - Win animation at the end: the grid glows green and light sweeps across the tiles. Like every animation, it is reduced when "reduce motion" is on.
+
 ## [1.13.0] - 2026-12-03
 
 ### Added
