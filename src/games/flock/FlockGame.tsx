@@ -106,7 +106,8 @@ export function FlockGame({ settings, status, log, setStats, finish }: GameProps
       if (phaseRef.current === 'gap') {
         if (elapsed >= gapMs.current) {
           setFlash(null);
-          goTo('stim', phaseStart.current + gapMs.current);
+          // Time the answer from when the arrows actually go up (this tick), not from when the gap was due to end.
+          goTo('stim', now());
         }
         return;
       }
@@ -126,7 +127,8 @@ export function FlockGame({ settings, status, log, setStats, finish }: GameProps
     setStats([
       { key: 'trial', label: 'Trial', value: `${Math.min(state.responses.length + 1, state.trials.length)}/${state.trials.length}` },
       { key: 'correct', label: 'Correct', value: s.correct },
-      { key: 'wrong', label: 'Wrong', value: s.wrong + s.misses },
+      // Not 'wrong': that key holds wrong answers alone in the finish stats.
+      { key: 'errors', label: 'Wrong', value: s.wrong + s.misses },
       { key: 'medianRtMs', label: 'Median', value: s.correct ? `${s.medianRtMs} ms` : '—' },
     ]);
   }, [state, setStats]);
@@ -137,7 +139,9 @@ export function FlockGame({ settings, status, log, setStats, finish }: GameProps
       if (statusRef.current !== 'running' || over.current || phaseStart.current == null || phaseRef.current !== 'stim') return;
       const t = now();
       const prev = stateRef.current;
-      const r = answer(prev, dir, t - phaseStart.current);
+      // The tick may be late (a busy main thread): an answer after the window is still a timeout.
+      const late = t - phaseStart.current >= RESPONSE_MS;
+      const r = late ? timeout(prev) : answer(prev, dir, t - phaseStart.current);
       if (r.response) afterTrial(prev, r.state, r.response, r.done, t);
     },
     [afterTrial, now],
@@ -165,7 +169,8 @@ export function FlockGame({ settings, status, log, setStats, finish }: GameProps
     <Board
       state={state}
       dirs={allowed}
-      started={status !== 'idle'}
+      // A stopped board is a fresh one that will never run: show it like before Start.
+      started={status !== 'idle' && status !== 'stopped'}
       paused={status === 'paused'}
       won={status === 'finished'}
       trial={phase === 'stim' && trial ? trial : null}

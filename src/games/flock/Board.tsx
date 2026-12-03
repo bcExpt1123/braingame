@@ -93,6 +93,8 @@ export function Board({ state, dirs, started, paused, won, trial, flash, onAnswe
               onAnswer(d);
             }}
             onKeyDown={(e) => {
+              // A held key must not answer every trial on its own.
+              if (e.repeat) return;
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 onAnswer(d);

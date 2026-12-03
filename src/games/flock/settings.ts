@@ -6,7 +6,7 @@ export type IncongruentShare = (typeof INCONGRUENT_SHARES)[number];
 
 export const MOTIONS = [
   { id: 'still', label: 'Still', hint: 'The arrows stay in place' },
-  { id: 'moving', label: 'Moving', hint: 'The whole group drifts while you answer, often against the middle arrow' },
+  { id: 'moving', label: 'Moving', hint: 'The whole group drifts across the screen while you answer, in any direction' },
 ] as const;
 export type Motion = (typeof MOTIONS)[number]['id'];
 
