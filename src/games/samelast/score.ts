@@ -54,7 +54,7 @@ export function scoringRules(s: SameLastSettings): string[] {
     `${POINTS_PER_CORRECT} points for each right answer, times your streak multiplier.`,
     `Streak multiplier: ×1 for the first ${STREAK_STEP} right answers in a row, ×2 for the next ${STREAK_STEP}, and so on up to ×${MAX_MULTIPLIER}. A wrong answer sets it back to ×1.`,
     `−${WRONG_PENALTY} for each wrong answer.`,
-    `Per minute: the total is scaled to a 60 s round, so every round length compares fairly (this round ×${Math.round(perMinuteFactor(s) * 100) / 100}).`,
+    `Per minute: the total is scaled to a 60 s round (this round ×${Math.round(perMinuteFactor(s) * 100) / 100}). Longer rounds still leave more time to build the streak multiplier.`,
     `Symbols: 6 ×${SYMBOLS_MULTIPLIER[6]}, 3 ×${SYMBOLS_MULTIPLIER[3]} (this round: ×${roundMultiplier(s)} in all).`,
   ];
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answer, createGame, currentPair, currentStreak, MAX_RUN, multiplierFor, nextSymbol, summarize, type Answer } from './engine';
+import { answer, createGame, drawChance, currentPair, currentStreak, MAX_RUN, multiplierFor, nextSymbol, summarize, type Answer } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 /** Deterministic RNG (mulberry32) so runs are reproducible. */
@@ -31,10 +31,10 @@ describe('nextSymbol', () => {
   });
   it('repeats about as often as chosen, never more than 4 of one kind in a row', () => {
     for (const pct of [33, 50, 67]) {
-      const s = run(3000, 4, pct, pct);
+      const s = run(20000, 4, pct, pct);
       const kinds = s.slice(1).map((x, i) => x === s[i]);
       const share = (kinds.filter(Boolean).length / kinds.length) * 100;
-      expect(Math.abs(share - pct)).toBeLessThan(6);
+      expect(Math.abs(share - pct)).toBeLessThan(1.5);
       let longest = 0;
       let len = 0;
       kinds.forEach((k, i) => {
@@ -43,6 +43,15 @@ describe('nextSymbol', () => {
       });
       expect(longest).toBeLessThanOrEqual(MAX_RUN);
     }
+  });
+});
+
+describe('drawChance', () => {
+  it('is even at 50% and leans further than the target to make up for the run cap', () => {
+    expect(drawChance(50)).toBeCloseTo(0.5, 6);
+    expect(drawChance(67)).toBeGreaterThan(0.67);
+    expect(drawChance(33)).toBeLessThan(0.33);
+    expect(drawChance(33) + drawChance(67)).toBeCloseTo(1, 6);
   });
 });
 

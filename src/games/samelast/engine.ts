@@ -53,15 +53,45 @@ function trailingRun(symbols: readonly number[]): { same: boolean; length: numbe
   return { same: last, length };
 }
 
+/** Long-run share of repeats when each draw repeats with chance `p` and runs are capped at {@link MAX_RUN}. */
+function cappedShare(p: number): number {
+  // Runs of repeats and of changes alternate; each run's mean length is 1 + x + … + x^(MAX_RUN−1).
+  const meanRun = (x: number) => (x >= 1 ? MAX_RUN : (1 - x ** MAX_RUN) / (1 - x));
+  const same = meanRun(p);
+  return same / (same + meanRun(1 - p));
+}
+
+const drawChanceCache = new Map<number, number>();
+
 /**
- * The symbol after `symbols`: the same as the last one with the chosen chance, otherwise a
- * different one. After {@link MAX_RUN} of one kind in a row, the other kind is forced.
+ * The chance per draw that gives `matchPct` repeats overall once runs are capped (the cap alone
+ * would pull 33% / 67% towards 50%). Found by bisection; cappedShare rises with p.
+ */
+export function drawChance(matchPct: number): number {
+  const cached = drawChanceCache.get(matchPct);
+  if (cached != null) return cached;
+  const target = Math.min(1, Math.max(0, matchPct / 100));
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (cappedShare(mid) < target) lo = mid;
+    else hi = mid;
+  }
+  const p = (lo + hi) / 2;
+  drawChanceCache.set(matchPct, p);
+  return p;
+}
+
+/**
+ * The symbol after `symbols`: the same as the last one or a different one, so that about
+ * `matchPct`% repeat overall. After {@link MAX_RUN} of one kind in a row, the other kind is forced.
  */
 export function nextSymbol(symbols: readonly number[], symbolCount: number, matchPct: number, rng: Rng = Math.random): number {
   const prev = symbols[symbols.length - 1];
   if (prev == null) return randomInt(symbolCount, rng);
   const run = trailingRun(symbols);
-  let same = rng() * 100 < matchPct;
+  let same = rng() < drawChance(matchPct);
   if (run && run.length >= MAX_RUN) same = !run.same;
   if (same) return prev;
   const other = randomInt(symbolCount - 1, rng);

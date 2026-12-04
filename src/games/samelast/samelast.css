@@ -20,7 +20,9 @@
 }
 .sl-inner { display: grid; place-items: center; border-radius: inherit; }
 .sl-inner.flash-correct { animation: stage-hit .3s ease both; }
-.sl-inner.flash-wrong { animation: shake .35s ease both; background: var(--wrong-bg); transition: background .35s; }
+.sl-inner.flash-wrong { animation: shake .35s ease, sl-wrong .5s ease both; }
+/* The red fades out, so it never stays on the next symbol. */
+@keyframes sl-wrong { from { background: var(--wrong-bg); } to { background: transparent; } }
 .sl-symbol { width: clamp(110px, 34vw, 150px); height: clamp(110px, 34vw, 150px); animation: deal .14s ease-out both; }
 .sl-card-wrap { display: grid; justify-items: center; gap: 8px; }
 .sl-caption { font-size: .9rem; color: var(--muted); font-weight: 600; }

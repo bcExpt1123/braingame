@@ -47,6 +47,8 @@ export function SameLastGame({ settings, status, log, setStats, finish }: GamePr
   const endRound = useCallback(() => {
     if (over.current) return;
     over.current = true;
+    // Time can run out on an answer between ticks: show the clock at zero, not the last tick's rounded-up second.
+    setRemainingMs(0);
     const s = summarize(stateRef.current.answers, settings.durationSec);
     log('time_up', { answered: s.answered, correct: s.correct, wrong: s.wrong });
     finish({
@@ -75,10 +77,8 @@ export function SameLastGame({ settings, status, log, setStats, finish }: GamePr
       if (left <= 0) return endRound();
       const elapsed = t - phaseStart.current;
       if (phaseRef.current === 'first' && elapsed >= FIRST_MS) goTo('gap', t);
-      else if (phaseRef.current === 'gap' && elapsed >= GAP_MS) {
-        setFlash(null);
-        goTo('stim', t);
-      }
+      // The flash is left alone: it plays out over the next symbol rather than being cut off after the short gap.
+      else if (phaseRef.current === 'gap' && elapsed >= GAP_MS) goTo('stim', t);
     };
     tick();
     const id = window.setInterval(tick, TICK_MS);
