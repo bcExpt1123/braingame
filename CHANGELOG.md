@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.17.0] - 2026-12-04
 
 ### Added
 - **Same as Last?** (Speed): symbols appear one at a time. Answer as fast as you can: is each one the same as the one just before?
@@ -249,6 +249,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.17.0]: https://github.com/bcExpt1123/braingame/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/bcExpt1123/braingame/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/bcExpt1123/braingame/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/bcExpt1123/braingame/compare/v1.13.0...v1.14.0
