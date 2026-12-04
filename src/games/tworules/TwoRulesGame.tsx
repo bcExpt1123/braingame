@@ -159,7 +159,8 @@ export function TwoRulesGame({ settings, status, log, setStats, finish }: GamePr
       // The tick may be late (a busy main thread): an answer after the window is still a timeout.
       const late = t - phaseStart.current >= RESPONSE_MS;
       const r = late ? timeout(prev) : answer(prev, said, t - phaseStart.current);
-      if (r.response) afterTrial(prev, r.state, r.response, r.done, t);
+      // A late answer is the timeout the tick should have made: start the next gap where it would have.
+      if (r.response) afterTrial(prev, r.state, r.response, r.done, late ? phaseStart.current + RESPONSE_MS : t);
     },
     [afterTrial, durationMs, end, now, timed],
   );

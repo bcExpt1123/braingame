@@ -15,6 +15,19 @@ export const SWITCH_MULTIPLIER: Record<SwitchRate, number> = { 25: 0.9, 50: 1, 7
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
+/** Accuracy from which the full speed bonus is paid; at 50% (coin flips) there is none. */
+export const FULL_BONUS_ACCURACY = 0.9;
+
+/**
+ * Share of the speed bonus that is paid: 0 at chance (50%) rising to 1 at 90% right, so pressing at
+ * random the moment each card appears earns nothing for speed. Slow penalties are always paid in full.
+ */
+export function bonusShare(correct: number, answered: number): number {
+  if (answered <= 0) return 0;
+  // Whole percent, so 70% right is exactly half and not 49.999…%.
+  return Math.round(clamp((correct / answered - 0.5) / (FULL_BONUS_ACCURACY - 0.5), 0, 1) * 100) / 100;
+}
+
 export interface TwoRulesScoreInput {
   correct: number;
   wrong: number;
@@ -51,8 +64,11 @@ export function computeScore(settings: TwoRulesSettings, input: TwoRulesScoreInp
   const parts: ScorePart[] = [{ label: 'Right answers', detail: `${input.correct} × ${POINTS_PER_CORRECT}`, points: base }];
   if (input.streakBonuses > 0) parts.push({ label: 'Streak bonus', detail: `${input.streakBonuses} × ${STREAK_STEP} in a row`, points: input.streakBonuses * STREAK_BONUS });
   if (!isTimed(settings) && input.won && input.correct > 0) {
-    const ratio = clamp((PAR_RT_MS - input.medianRtMs) / PAR_RT_MS, -0.5, 1);
-    parts.push({ label: ratio >= 0 ? 'Speed bonus' : 'Slow penalty', detail: `median ${input.medianRtMs} ms vs par ${PAR_RT_MS} ms`, points: Math.round(base * ratio) });
+    const raw = clamp((PAR_RT_MS - input.medianRtMs) / PAR_RT_MS, -0.5, 1);
+    const share = bonusShare(input.correct, input.correct + input.wrong + input.misses);
+    const ratio = raw > 0 ? raw * share : raw;
+    const detail = `median ${input.medianRtMs} ms vs par ${PAR_RT_MS} ms${raw > 0 && share < 1 ? ` · ${Math.round(share * 100)}% for accuracy` : ''}`;
+    if (ratio !== 0 || raw <= 0) parts.push({ label: raw >= 0 ? 'Speed bonus' : 'Slow penalty', detail, points: Math.round(base * ratio) });
   }
   if (input.wrong > 0) parts.push({ label: 'Wrong answers', detail: `${input.wrong} × −${WRONG_PENALTY}`, points: -input.wrong * WRONG_PENALTY });
   if (input.misses > 0) parts.push({ label: 'Too slow', detail: `${input.misses} × −${MISS_PENALTY}`, points: -input.misses * MISS_PENALTY });
@@ -80,7 +96,9 @@ export function scoringRules(s: TwoRulesSettings): string[] {
   if (isTimed(s)) {
     rules.push(`Timed round: speed shows in how many cards you answer. The total is scaled to a 60 s round (this round ×${Math.round(perMinuteFactor(s) * 100) / 100}).`);
   } else {
-    rules.push(`Speed: par is a median of ${PAR_RT_MS} ms per right answer. Faster earns up to +100% of those points; slower costs up to −50%.`);
+    rules.push(
+      `Speed: par is a median of ${PAR_RT_MS} ms per right answer. Faster earns up to +100% of those points; slower costs up to −50%. The bonus is paid in full from ${FULL_BONUS_ACCURACY * 100}% right and shrinks to nothing at 50%, so guessing fast doesn't pay.`,
+    );
   }
   rules.push(
     `−${WRONG_PENALTY} for each wrong answer, and −${MISS_PENALTY} when a card's time runs out with no answer.`,

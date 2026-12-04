@@ -13,8 +13,12 @@ export const ODDS = [3, 5, 7, 9] as const;
 
 /** A streak bonus is earned every time the streak reaches a multiple of this. */
 export const STREAK_STEP = 5;
-/** Never more than this many switches (or repeats) in a row. */
-export const MAX_RUN = 4;
+/**
+ * Never more than this many switches (or repeats) in a row. Only a guard against freak streaks:
+ * a tighter cap makes the next switch predictable (with 4, at 75% switches a repeat was followed by
+ * a switch 95% of the time, against 67% after a switch, and the first card switched 90% of the time).
+ */
+export const MAX_RUN = 8;
 
 export interface Trial {
   half: Half;
@@ -61,53 +65,49 @@ export function hasRun(flags: readonly boolean[], length: number): boolean {
   return false;
 }
 
-/** `total` split into `parts` random sizes, each 1 … `max` (the caller makes sure that is possible). */
-function splitInto(total: number, parts: number, max: number, rng: Rng): number[] {
-  const sizes = Array.from({ length: parts }, () => 1);
-  for (let left = total - parts; left > 0; left--) {
-    const open = sizes.map((v, i) => (v < max ? i : -1)).filter((i) => i >= 0);
-    sizes[open[randomInt(open.length, rng)]]++;
-  }
-  return sizes;
+/** Length of the run of equal values that contains index i. */
+function runAt(flags: readonly boolean[], i: number): number {
+  let lo = i;
+  let hi = i;
+  while (lo > 0 && flags[lo - 1] === flags[i]) lo--;
+  while (hi < flags.length - 1 && flags[hi + 1] === flags[i]) hi++;
+  return hi - lo + 1;
 }
 
 /**
  * `steps` flags with exactly `trueCount` true, in random order, never more than {@link MAX_RUN} of
- * one value in a row. Built as alternating runs: each value is split into runs of 1 … MAX_RUN
- * (a shuffle almost never passes the cap for long decks at 25% or 75%).
+ * one value in a row. A plain shuffle (so each step is as unpredictable as possible), then any run
+ * over the cap is broken by swapping one of its flags with a random flag of the other value
+ * elsewhere that doesn't make a new long run. Rejecting whole shuffles instead almost never
+ * succeeds for the 300-card timed deck at 25% or 75%.
  */
 export function arrangeFlags(steps: number, trueCount: number, rng: Rng = Math.random): boolean[] {
-  const counts = { true: trueCount, false: steps - trueCount };
-  const major = counts.true >= counts.false;
-  const m = counts[String(major) as 'true' | 'false'];
-  const k = steps - m;
-  // Runs of the more common value: enough to keep each within the cap, but no more than the others can separate.
-  const minRuns = Math.ceil(m / MAX_RUN);
-  const maxRuns = Math.min(m, k + 1);
-  if (steps === 0) return [];
-  if (minRuns > maxRuns) {
-    // Can't be done (e.g. 9 of one value and none of the other): fall back to a plain shuffle.
-    return shuffle(
-      Array.from({ length: steps }, (_, i) => i < trueCount),
-      rng,
-    );
+  const flags = shuffle(
+    Array.from({ length: steps }, (_, i) => i < trueCount),
+    rng,
+  );
+  for (let guard = 0; guard < steps * 20; guard++) {
+    // The first flag that ends a run over the cap.
+    let p = -1;
+    for (let i = 0, run = 0; i < steps; i++) {
+      run = i > 0 && flags[i] === flags[i - 1] ? run + 1 : 1;
+      if (run > MAX_RUN) {
+        // Pick a random flag inside the long run, so the fix doesn't always land at its end.
+        p = i - randomInt(MAX_RUN + 1, rng);
+        break;
+      }
+    }
+    if (p < 0) return flags;
+    const others = flags.map((f, j) => (f !== flags[p] ? j : -1)).filter((j) => j >= 0);
+    // Can't be done (e.g. 9 of one value and none of the other): give up and keep the shuffle.
+    if (others.length === 0) return flags;
+    for (const j of shuffle(others, rng)) {
+      [flags[p], flags[j]] = [flags[j], flags[p]];
+      if (runAt(flags, p) <= MAX_RUN && runAt(flags, j) <= MAX_RUN) break;
+      [flags[p], flags[j]] = [flags[j], flags[p]];
+    }
   }
-  const runsM = minRuns + randomInt(maxRuns - minRuns + 1, rng);
-  // The other value's runs sit between (and maybe around) these: one fewer, the same, or one more.
-  const options = [runsM - 1, runsM, runsM + 1].filter((r) => r >= Math.ceil(k / MAX_RUN) && r <= k && r >= 0);
-  const runsK = options[randomInt(options.length, rng)];
-  const sizesM = splitInto(m, runsM, MAX_RUN, rng);
-  const sizesK = splitInto(k, runsK, MAX_RUN, rng);
-  // Start with the value that has more runs; with the same number, either may start.
-  const startMajor = runsM > runsK || (runsM === runsK && rng() < 0.5);
-  const out: boolean[] = [];
-  for (let i = 0; out.length < steps; i++) {
-    const [first, second] = startMajor ? [sizesM, sizesK] : [sizesK, sizesM];
-    const [v1, v2] = startMajor ? [major, !major] : [!major, major];
-    if (i < first.length) for (let j = 0; j < first[i]; j++) out.push(v1);
-    if (i < second.length) for (let j = 0; j < second[i]; j++) out.push(v2);
-  }
-  return out;
+  return flags;
 }
 
 /**

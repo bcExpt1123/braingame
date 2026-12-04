@@ -7,10 +7,18 @@ const timed = normalizeSettings({ length: '90s' });
 
 describe('two rules score', () => {
   it('gives 30 per right answer, a streak bonus and a speed bonus on card rounds', () => {
-    // 40 × 30 = 1200; 4 streak bonuses = 80; median 800 → +20% = +240; 3 wrong −90; 2 misses −30.
-    const r = computeScore(cards, { correct: 40, wrong: 3, misses: 2, streakBonuses: 4, medianRtMs: 800, won: true });
-    expect(r.parts.map((p) => p.points)).toEqual([1200, 80, 240, -90, -30]);
-    expect(r.total).toBe(1400);
+    // 45 × 30 = 1350; 4 streak bonuses = 80; median 800 → +20% = +270 (45/48 right, over 90%); 2 wrong −60; 1 miss −15.
+    const r = computeScore(cards, { correct: 45, wrong: 2, misses: 1, streakBonuses: 4, medianRtMs: 800, won: true });
+    expect(r.parts.map((p) => p.points)).toEqual([1350, 80, 270, -60, -15]);
+    expect(r.total).toBe(1625);
+  });
+  it('pays the speed bonus only for accuracy above chance', () => {
+    // Guessing: 12 right, 12 wrong at 100 ms. No speed bonus, so the total can't go above 0.
+    expect(computeScore(cards, { correct: 12, wrong: 12, misses: 0, streakBonuses: 0, medianRtMs: 100, won: true }).total).toBe(0);
+    // 70% right → half the bonus: 7 × 30 = 210, +50% raw → +52.5 → 53; 3 wrong −90.
+    const r = computeScore(cards, { correct: 7, wrong: 3, misses: 0, streakBonuses: 0, medianRtMs: 500, won: true });
+    expect(r.parts.map((p) => p.points)).toEqual([210, 53, -90]);
+    expect(r.parts[1].detail).toContain('50% for accuracy');
   });
   it('caps the slow penalty and gives no speed part on a stopped round', () => {
     expect(computeScore(cards, { correct: 10, wrong: 0, misses: 0, streakBonuses: 0, medianRtMs: 5000, won: true }).total).toBe(150);

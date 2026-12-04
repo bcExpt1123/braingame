@@ -7,11 +7,11 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 - **Two Rules** (Attention): a card with a letter and a number appears in the top or bottom half. Top: is the number even? Bottom: is the letter a vowel? A task-switching game.
   - 24 or 48 cards, or as many as you can answer in 60 or 90 s.
-  - 25%, 50% or 75% of cards land in the other half from the one before, so the rule changes. Exactly that share, never more than 4 switches or repeats in a row.
+  - 25%, 50% or 75% of cards land in the other half from the one before, so the rule changes. Exactly that share, in random order, so a switch is about as likely after a switch as after a repeat; never more than 8 switches or repeats in a row.
   - Letters are A, E, U (vowels) and G, K, M, R; numbers are 2–9. Each question's answer is yes half the time, independent of the other.
   - 3 s per card, with a short blank between cards. ← / → or the No / Yes buttons; keys pressed during the blank are ignored.
   - The log shows every card, whether the rule switched, your answer and your time. The summary shows accuracy, median time and the switch cost: how much slower you are just after the rule changes, with accuracy for switch and repeat cards.
-  - Scored at 30 per right answer, + 20 every 5 in a row, − 30 per wrong answer and − 15 per timeout. Card rounds add a speed bonus or penalty against a 1 s median; timed rounds are scaled to a minute instead. × 1.15 for 75% switches (× 0.9 for 25%).
+  - Scored at 30 per right answer, + 20 every 5 in a row, − 30 per wrong answer and − 15 per timeout. Card rounds add a speed bonus or penalty against a 1 s median (the bonus is paid in full from 90% right and shrinks to nothing at 50%, so guessing fast doesn't pay); timed rounds are scaled to a minute instead. × 1.15 for 75% switches (× 0.9 for 25%).
   - Cards and the countdown run on the game clock, so they freeze on pause.
   - Win animation at the end: the stage glows green and light sweeps along the strip of results.
 

@@ -29,6 +29,32 @@ describe('arrangeFlags', () => {
   });
 });
 
+describe('switch order', () => {
+  it('does not make a switch easier to predict from the step before', () => {
+    for (const pct of [25, 50, 75]) {
+      const after = { s: [0, 0], r: [0, 0] };
+      const second = [0, 0];
+      for (let seed = 0; seed < 2000; seed++) {
+        const f = arrangeFlags(47, Math.round((47 * pct) / 100), seeded(seed + pct * 10000));
+        for (let i = 1; i < f.length; i++) {
+          const k = f[i - 1] ? after.s : after.r;
+          k[0] += f[i] ? 1 : 0;
+          k[1]++;
+        }
+        second[0] += f[0] ? 1 : 0;
+        second[1]++;
+      }
+      const pS = after.s[0] / after.s[1];
+      const pR = after.r[0] / after.r[1];
+      // A shuffle of a fixed count is itself slightly anti-correlated, and the run cap adds a little
+      // at 25% and 75%. With alternating runs of 1–4 the gap was 0.25 at 50% and 0.28 at 75%.
+      expect(Math.abs(pS - pR)).toBeLessThan(pct === 50 ? 0.05 : 0.1);
+      // The first step is no more likely to switch than any other.
+      expect(Math.abs(second[0] / second[1] - pct / 100)).toBeLessThan(0.05);
+    }
+  });
+});
+
 describe('buildTrials', () => {
   it('switches halves exactly where marked, and every answer matches its half', () => {
     const t = buildTrials(48, 50, seeded(1));
