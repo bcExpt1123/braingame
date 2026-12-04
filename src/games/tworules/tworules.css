@@ -1,0 +1,66 @@
+/* ---------- Two Rules ---------- */
+.tr-board { width: min(440px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.tr-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.tr-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.tr-chip.is-hot { color: var(--accent); border-color: var(--accent); animation: hit-pop .3s ease both; }
+.tr-bar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.tr-bar span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .15s linear;
+}
+.tr-board.is-low .tr-bar span { background: var(--danger); }
+.tr-board.is-low .tr-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.tr-stage {
+  position: relative; width: 100%; display: grid; grid-template-rows: 1fr 1fr; min-height: clamp(260px, 72vw, 320px); overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.tr-half { position: relative; display: grid; place-items: center; transition: background .2s; }
+.tr-half.is-top { border-bottom: 2px dashed var(--border); background: color-mix(in srgb, var(--n1) 6%, transparent); }
+.tr-half.is-bottom { background: color-mix(in srgb, var(--n4) 6%, transparent); }
+.tr-question { position: absolute; top: 8px; left: 12px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.tr-half.is-top .tr-question { color: var(--n1); }
+.tr-half.is-bottom .tr-question { color: var(--n4); }
+.tr-card {
+  display: inline-flex; gap: 2px; padding: 8px 18px; border-radius: 12px; border: 2px solid var(--border); background: var(--card-front); box-shadow: var(--shadow);
+  font: 800 clamp(2rem, 10vw, 2.8rem) / 1 var(--mono); animation: target-in .12s cubic-bezier(.3,1.6,.5,1) both;
+}
+.tr-letter { color: var(--n4); }
+.tr-number { color: var(--n1); }
+.tr-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.tr-done { grid-row: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 0 12px; }
+.tr-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+/* Feedback is an overlay replayed by its key, so nothing that holds focus is remounted. */
+.tr-flash { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.tr-flash.is-correct { animation: stage-hit .3s ease both; }
+.tr-flash.is-wrong { animation: tr-wrong .5s ease both; }
+.tr-flash.is-miss { animation: stage-miss .5s ease both; }
+@keyframes tr-wrong { from { background: color-mix(in srgb, var(--danger) 22%, transparent); } to { background: transparent; } }
+.tr-feedback { position: absolute; bottom: 8px; right: 12px; font-size: .85rem; font-weight: 700; animation: fade .2s ease both; pointer-events: none; }
+.tr-feedback.is-correct { color: var(--success); }
+.tr-feedback.is-wrong { color: var(--danger); }
+.tr-feedback.is-miss { color: var(--warning); }
+.tr-answers { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tr-answer {
+  padding: clamp(12px, 3.5vw, 16px) 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.25rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, opacity .2s;
+}
+.tr-answer.is-no:hover:not(:disabled) { border-color: var(--danger); }
+.tr-answer.is-yes:hover:not(:disabled) { border-color: var(--success); }
+.tr-answer:active:not(:disabled) { transform: scale(.95); }
+.tr-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tr-answer:disabled { opacity: .55; cursor: default; }
+.tr-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.tr-strip span { width: 8px; height: 14px; border-radius: 3px; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .2s; }
+.tr-strip .is-correct { background: var(--success); border-color: transparent; }
+.tr-strip .is-correct.is-switch { background: color-mix(in srgb, var(--success) 60%, var(--accent)); }
+.tr-strip .is-wrong { background: var(--danger); border-color: transparent; }
+.tr-strip .is-miss { background: var(--warning); border-color: transparent; }
+.tr-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps along the strip of results. */
+.tr-board.is-won .tr-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.tr-board.is-won .tr-bar span { background: var(--success); }
+.tr-board.is-won .tr-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
