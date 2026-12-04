@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Feedback } from './Board';
-import { allFound, createGame, findPath, isAdjacent, missedWords, submit, summarize, type LetterGrabState } from './engine';
+import { allFound, createGame, findPath, isAdjacent, missedWords, recordMiss, submit, summarize, type LetterGrabState } from './engine';
 import type { LetterGrabSettings } from './settings';
 import './lettergrab.css';
 
@@ -25,8 +25,13 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
   const now = usePausableClock(status);
   const startedAt = useRef<number | null>(null);
   const over = useRef(false);
-  /** A drag is in progress, and whether it has moved past its first cell. */
-  const drag = useRef<{ moved: boolean } | null>(null);
+  /**
+   * The press in progress, if any: which pointer, the cell pressed, the tapped letters before it,
+   * and whether it has turned into a drag. Only this pointer is listened to until it ends.
+   */
+  const press = useRef<{ pointerId: number; cell: number; base: number[]; dragging: boolean } | null>(null);
+  /** The picked letters were built by taps (not typed): only then does a tap add to them. */
+  const tapBuilt = useRef(false);
 
   const setPathBoth = useCallback((p: number[]) => {
     pathRef.current = p;
@@ -49,13 +54,13 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
     (reason: 'time_up' | 'all_found') => {
       if (over.current) return;
       over.current = true;
-      drag.current = null;
+      press.current = null;
       setPathBoth([]);
       setTypedBoth('');
       const s = stateRef.current;
       const sum = summarize(s);
       if (reason === 'time_up') setRemainingMs(0);
-      log(reason, { found: sum.found, total: sum.total, points: sum.points, missed: missedWords(s).slice(0, 30).join(' ') });
+      log(reason, { found: sum.found, total: sum.total, points: sum.points, missed: missedWords(s).join(' ') });
       finish({
         result: 'won',
         stats: {
@@ -84,10 +89,12 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
     return () => window.clearInterval(id);
   }, [status, now, durationMs, endRound]);
 
-  // A drag is dropped when the game pauses; the letters stay picked.
+  // Pausing cancels a press in progress: the letters tapped before it stay picked, a half-drawn drag goes.
   useEffect(() => {
-    if (status !== 'running') drag.current = null;
-  }, [status]);
+    if (status === 'running' || !press.current) return;
+    setPathBoth(press.current.base);
+    press.current = null;
+  }, [status, setPathBoth]);
 
   useEffect(() => {
     const s = summarize(state);
@@ -110,6 +117,7 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
       setState(r.state);
       setPathBoth([]);
       setTypedBoth('');
+      tapBuilt.current = false;
       if (r.result === 'invalid') return;
       // One- and two-letter swipes are slips: no message, no log line.
       if (r.word.length >= 3 || r.result === 'found') {
@@ -121,48 +129,71 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
     [durationMs, endRound, log, now, setPathBoth, setTypedBoth],
   );
 
-  const onCellDown = useCallback(
-    (cell: number) => {
-      if (!canPlay()) return;
-      setTypedBoth('');
-      const p = pathRef.current;
-      const last = p[p.length - 1];
-      if (p.length > 0 && cell === last && !drag.current) {
-        // Tapping the last letter again sends the word built by taps.
-        send(p);
-        return;
+  const onPressStart = useCallback(
+    (pointerId: number, cell: number): boolean => {
+      if (!canPlay() || press.current) return false;
+      const base = tapBuilt.current ? pathRef.current : [];
+      if (!tapBuilt.current) setTypedBoth('');
+      press.current = { pointerId, cell, base, dragging: false };
+      // Show the letter right away. Whether this press is a tap or the start of a drag is known on the first move or on release.
+      const last = base[base.length - 1];
+      if (!(base.length && cell === last)) {
+        setPathBoth(base.length && !base.includes(cell) && isAdjacent(last, cell, state.grid.size) ? [...base, cell] : [cell]);
       }
-      if (p.length > 0 && !p.includes(cell) && isAdjacent(last, cell, state.grid.size)) setPathBoth([...p, cell]);
-      else setPathBoth([cell]);
-      drag.current = { moved: false };
+      return true;
     },
-    [send, setPathBoth, setTypedBoth, state.grid.size],
+    [setPathBoth, setTypedBoth, state.grid.size],
   );
 
-  const onCellEnter = useCallback(
-    (cell: number) => {
-      if (!drag.current || !canPlay()) return;
+  const onPressMove = useCallback(
+    (pointerId: number, cell: number) => {
+      const pr = press.current;
+      if (!pr || pr.pointerId !== pointerId || !canPlay()) return;
+      if (!pr.dragging) {
+        if (cell === pr.cell) return;
+        // The press became a drag: it spells a new word from the pressed letter, whatever was tapped before.
+        pr.dragging = true;
+        tapBuilt.current = false;
+        setPathBoth([pr.cell]);
+      }
       const p = pathRef.current;
       const last = p[p.length - 1];
       if (cell === last) return;
-      if (p.length >= 2 && cell === p[p.length - 2]) {
-        // Sliding back onto the letter before takes the last one off.
-        setPathBoth(p.slice(0, -1));
-        drag.current.moved = true;
-      } else if (!p.includes(cell) && isAdjacent(last, cell, state.grid.size)) {
-        setPathBoth([...p, cell]);
-        drag.current.moved = true;
-      }
+      if (p.length >= 2 && cell === p[p.length - 2]) setPathBoth(p.slice(0, -1)); // sliding back takes the last letter off
+      else if (!p.includes(cell) && isAdjacent(last, cell, state.grid.size)) setPathBoth([...p, cell]);
     },
     [setPathBoth, state.grid.size],
   );
 
-  const onDragEnd = useCallback(() => {
-    const d = drag.current;
-    drag.current = null;
-    // A drag sends its word on release. A tap leaves the letter picked, to build a word tap by tap.
-    if (d?.moved && pathRef.current.length > 0) send(pathRef.current);
-  }, [send]);
+  const onPressEnd = useCallback(
+    (pointerId: number, cancelled: boolean) => {
+      const pr = press.current;
+      if (!pr || pr.pointerId !== pointerId) return;
+      press.current = null;
+      if (cancelled) {
+        // A cancelled pointer (a system gesture, say) sends nothing; the tapped letters before it stay.
+        setPathBoth(pr.base);
+        tapBuilt.current = pr.base.length > 0;
+        return;
+      }
+      if (pr.dragging) {
+        send(pathRef.current);
+        return;
+      }
+      const last = pr.base[pr.base.length - 1];
+      if (pr.base.length && pr.cell === last) {
+        // Tapping the last letter again sends a tapped word, or un-picks a single letter.
+        if (pr.base.length >= 2) send(pr.base);
+        else {
+          setPathBoth([]);
+          tapBuilt.current = false;
+        }
+        return;
+      }
+      tapBuilt.current = true;
+    },
+    [send, setPathBoth],
+  );
 
   // Typing: letters pick the first path that spells them, Enter sends, Backspace and Escape edit.
   useEffect(() => {
@@ -174,6 +205,8 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
       const grid = stateRef.current.grid;
       if (/^[a-zA-Z]$/.test(e.key)) {
         e.preventDefault();
+        if (e.repeat || press.current) return;
+        tapBuilt.current = false;
         const t = (typedRef.current + e.key.toLowerCase()).slice(0, MAX_TYPED);
         setTypedBoth(t);
         setPathBoth(findPath(grid, t) ?? []);
@@ -183,16 +216,25 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
           const t = typedRef.current.slice(0, -1);
           setTypedBoth(t);
           setPathBoth(t ? (findPath(grid, t) ?? []) : []);
-        } else setPathBoth(pathRef.current.slice(0, -1));
+        } else if (!press.current) setPathBoth(pathRef.current.slice(0, -1));
       } else if (e.key === 'Escape') {
+        if (press.current) return;
+        tapBuilt.current = false;
         setTypedBoth('');
         setPathBoth([]);
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        if (pathRef.current.length > 0 && (!typedRef.current || pathRef.current.length === typedRef.current.length)) send(pathRef.current);
-        else if (typedRef.current) {
-          log('word', { word: typedRef.current.toUpperCase(), result: 'not_in_grid', points: 0 });
-          setFeedback({ result: 'not_in_grid', word: typedRef.current, points: 0, path: [], key: performance.now() });
+        if (e.repeat || press.current) return;
+        const t = typedRef.current;
+        if (pathRef.current.length > 0 && (!t || pathRef.current.length === t.length)) send(pathRef.current);
+        else if (t) {
+          // Same rule as a swipe: one or two letters are a slip; longer counts as a miss.
+          if (t.length >= 3 && canPlay()) {
+            stateRef.current = recordMiss(stateRef.current, t);
+            setState(stateRef.current);
+            log('word', { word: t.toUpperCase(), result: 'not_in_grid', points: 0 });
+            setFeedback({ result: 'not_in_grid', word: t, points: 0, path: [], key: performance.now() });
+          }
           setTypedBoth('');
           setPathBoth([]);
         }
@@ -214,11 +256,12 @@ export function LetterGrabGame({ settings, status, log, setStats, finish }: Game
       feedback={feedback}
       timeLeft={remainingMs / durationMs}
       secondsLeft={Math.ceil(remainingMs / 1000)}
-      onCellDown={onCellDown}
-      onCellEnter={onCellEnter}
-      onDragEnd={onDragEnd}
+      onPressStart={onPressStart}
+      onPressMove={onPressMove}
+      onPressEnd={onPressEnd}
       onSend={() => send(pathRef.current)}
       onClear={() => {
+        tapBuilt.current = false;
         setTypedBoth('');
         setPathBoth([]);
       }}

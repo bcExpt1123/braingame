@@ -19,9 +19,10 @@ interface Props {
   feedback: Feedback | null;
   timeLeft: number;
   secondsLeft: number;
-  onCellDown: (cell: number) => void;
-  onCellEnter: (cell: number) => void;
-  onDragEnd: () => void;
+  /** False when the press is ignored (another pointer is already pressing, or the game isn't running). */
+  onPressStart: (pointerId: number, cell: number) => boolean;
+  onPressMove: (pointerId: number, cell: number) => void;
+  onPressEnd: (pointerId: number, cancelled: boolean) => void;
   onSend: () => void;
   onClear: () => void;
 }
@@ -47,7 +48,7 @@ function message(f: Feedback, minLength: number): string {
   }
 }
 
-export function Board({ state, path, typed, started, won, feedback, timeLeft, secondsLeft, onCellDown, onCellEnter, onDragEnd, onSend, onClear }: Props) {
+export function Board({ state, path, typed, started, won, feedback, timeLeft, secondsLeft, onPressStart, onPressMove, onPressEnd, onSend, onClear }: Props) {
   const { size, letters } = state.grid;
   const tiles = useRef<(HTMLSpanElement | null)[]>([]);
   const playing = started && !won;
@@ -108,16 +109,15 @@ export function Board({ state, path, typed, started, won, feedback, timeLeft, se
           const cell = hit(e, false);
           if (cell == null) return;
           e.preventDefault();
-          e.currentTarget.setPointerCapture(e.pointerId);
-          onCellDown(cell);
+          if (onPressStart(e.pointerId, cell)) e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
           if (!playing) return;
           const cell = hit(e, true);
-          if (cell != null) onCellEnter(cell);
+          if (cell != null) onPressMove(e.pointerId, cell);
         }}
-        onPointerUp={onDragEnd}
-        onPointerCancel={onDragEnd}
+        onPointerUp={(e) => onPressEnd(e.pointerId, false)}
+        onPointerCancel={(e) => onPressEnd(e.pointerId, true)}
       >
         {Array.from({ length: size }, (_, r) => (
           <div key={r} role="row" className="lg-row">

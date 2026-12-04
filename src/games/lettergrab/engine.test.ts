@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DICTIONARY } from '../anagram/words';
 import {
-  allFound, createGame, findPath, generateGrid, isAdjacent, isValidPath, missedWords, neighbors, pathWord, solve, submit, summarize, TARGET_WORDS, type Grid, type LetterGrabState,
+  allFound, createGame, findPath, recordMiss, generateGrid, isAdjacent, isValidPath, missedWords, neighbors, pathWord, solve, submit, summarize, TARGET_WORDS, type Grid, type LetterGrabState,
 } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
@@ -94,6 +94,10 @@ describe('submit', () => {
     expect(submit(a.state, [0, 2], 2000)).toMatchObject({ result: 'invalid', state: a.state });
     // A one- or two-letter slip is not counted as a miss.
     expect(submit(a.state, [0, 1], 2000).state.misses).toBe(0);
+  });
+  it('counts typed words that are not in the grid as misses, except one- and two-letter slips', () => {
+    expect(recordMiss(state(), 'zzz').misses).toBe(1);
+    expect(recordMiss(state(), 'zz').misses).toBe(0);
   });
   it('knows when every word is found, and lists the missed ones', () => {
     let s = state();

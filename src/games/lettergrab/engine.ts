@@ -218,6 +218,11 @@ export function submit(state: LetterGrabState, path: readonly number[], atMs: nu
   return { state: { ...state, found: [...state.found, { word, points, atMs: Math.max(0, Math.round(atMs)) }] }, result, word, points };
 }
 
+/** Counts a typed word that can't be traced in the grid as a miss (3+ letters; shorter is a slip). */
+export function recordMiss(state: LetterGrabState, word: string): LetterGrabState {
+  return word.length >= 3 ? { ...state, misses: state.misses + 1 } : state;
+}
+
 export const allFound = (state: LetterGrabState) => state.found.length >= state.words.length;
 
 export function missedWords(state: LetterGrabState): string[] {
