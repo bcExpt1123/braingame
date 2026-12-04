@@ -1,0 +1,52 @@
+/* ---------- Ball Tracker ---------- */
+.bt-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.bt-top { width: 100%; display: flex; align-items: center; gap: 10px; }
+.bt-chip {
+  flex: none; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.bt-prompt { font-weight: 600; }
+.bt-bar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.bt-bar span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+/* The arena is square: ball positions are fractions of its side. */
+.bt-arena {
+  position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; touch-action: manipulation;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+  background-image: radial-gradient(circle at 50% 50%, var(--bg-sunk) 1px, transparent 1.5px); background-size: 8% 8%;
+}
+.bt-ball {
+  /* Centred with the translate property, not transform, so the shared transform keyframes (hit-pop, shake, win-light) don't move it. */
+  position: absolute; width: var(--ball); height: var(--ball); translate: -50% -50%; padding: 0; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 70%, black); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 45%, white), var(--accent) 70%);
+  cursor: default; -webkit-tap-highlight-color: transparent; transition: box-shadow .15s, background .2s, border-color .2s;
+}
+.bt-ball:not(:disabled) { cursor: pointer; }
+.bt-ball:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+/* Before Start, balls rest at half strength. */
+.bt-arena.phase-idle .bt-ball { opacity: .55; }
+/* Targets: a different color and a ring (so color is not the only cue), blinking. Reduced motion keeps the color and ring. */
+.bt-ball.is-target {
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--warning) 40%, white), var(--warning) 70%);
+  border-color: color-mix(in srgb, var(--warning) 70%, black); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warning) 45%, transparent);
+  animation: bt-blink .5s ease-in-out infinite alternate;
+}
+@keyframes bt-blink { to { box-shadow: 0 0 0 9px color-mix(in srgb, var(--warning) 15%, transparent); filter: brightness(1.15); } }
+.bt-ball.is-picked { box-shadow: 0 0 0 4px var(--text); }
+.bt-ball.is-picked::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; color: white; font: 800 .9rem var(--font); }
+.bt-ball.is-found { background: var(--success); border-color: color-mix(in srgb, var(--success) 70%, black); box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 40%, transparent); animation: hit-pop .3s ease both; }
+.bt-ball.is-found::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; color: white; font: 800 .9rem var(--font); }
+.bt-ball.is-missed { background: var(--bg-elev); border: 3px dashed var(--warning); }
+.bt-ball.is-wrong { background: var(--danger); border-color: color-mix(in srgb, var(--danger) 70%, black); animation: shake .35s ease both; }
+.bt-ball.is-wrong::after { content: '✗'; position: absolute; inset: 0; display: grid; place-items: center; color: white; font: 800 .9rem var(--font); }
+.bt-done {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 0 12px;
+  background: color-mix(in srgb, var(--match-bg) 80%, transparent); pointer-events: none;
+}
+.bt-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.bt-hint { margin: 0; text-align: center; }
+/* Win: the arena glows and light sweeps across the balls. */
+.bt-board.is-won .bt-arena { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.bt-board.is-won .bt-ball { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 60ms); }

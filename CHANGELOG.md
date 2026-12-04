@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Ball Tracker** (Attention): some identical balls light up, then all of them move around. When they stop, tap the ones that lit up. A multiple-object tracking game.
+  - 8 rounds. 6, 8, 10, 12 or 14 balls; 2 to 6 targets, always leaving at least 2 balls that are not targets.
+  - Targets light up for 2 s (a different color, a ring and a blink, so color is not the only cue). Then the balls move for 5, 8 or 12 s at slow, normal or fast speed. They bounce off the walls and off each other and turn a little now and then, so paths can't be guessed from a straight line.
+  - Tap as many balls as there are targets; tap a picked ball again to take it back. The answer shows found targets in green, missed ones dashed and wrong picks in red.
+  - Adaptive targets (on by default): one more after a perfect round, one fewer after missing two or more.
+  - Movement is a time-stepped simulation on the game clock, so Pause freezes the balls where they are. With "reduce motion" on, they still move (the movement is the game) but the blink and other effects are reduced.
+  - The log shows each round's targets, how many you found and the next round's target count.
+  - Scored at 5 × targets per target found and 10 × targets per perfect round, so tracking more is worth more. × 1.3 fast (× 0.8 slow), × 0.85 to × 1.3 for 6 to 14 balls, × 1.15 moving 12 s (× 0.9 for 5 s).
+  - Win animation at the end: the arena glows green and light sweeps across the balls.
+
 ## [1.20.0] - 2026-12-04
 
 ### Added
