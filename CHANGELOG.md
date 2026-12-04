@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Same as Last?** (Speed): symbols appear one at a time. Answer as fast as you can: is each one the same as the one just before?
+  - Timed round of 45, 60 or 90 s. The first symbol stays up for a moment on its own, since there is nothing before it to compare.
+  - 3, 4 or 6 symbols, each with its own shape and color. 33%, 50% or 67% of symbols repeat the one before, never more than 4 repeats (or changes) in a row.
+  - ← or the No button for different, → or the Yes button for the same. A short blank between symbols makes a repeat show as a new card.
+  - The log shows every answer with the two symbols, your time and your streak multiplier. The summary shows right and wrong answers, accuracy, right answers per minute, median time and best streak.
+  - Scored at 10 per right answer × a streak multiplier (×1 for the first 5 in a row, ×2 for the next 5, up to ×5), − 20 per wrong answer, scaled to a minute, × 1.1 for 6 symbols (× 0.9 for 3).
+  - The countdown runs on the game clock, so it freezes on pause.
+  - Win animation at the end: the stage glows green and light sweeps along the strip of results.
+
 ## [1.16.0] - 2026-12-03
 
 ### Added

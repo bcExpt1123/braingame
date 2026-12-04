@@ -1,0 +1,49 @@
+/* ---------- Same as Last? ---------- */
+.sl-board { width: min(460px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.sl-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.sl-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.sl-chip.is-hot { color: var(--accent); border-color: var(--accent); animation: hit-pop .3s ease both; }
+.sl-timebar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.sl-timebar span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .1s linear;
+}
+.sl-board.is-low .sl-timebar span { background: var(--danger); }
+.sl-board.is-low .sl-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.sl-legend { margin: 0; text-align: center; }
+.sl-stage {
+  position: relative; width: 100%; min-height: clamp(190px, 52vw, 240px); display: grid; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.sl-inner { display: grid; place-items: center; border-radius: inherit; }
+.sl-inner.flash-correct { animation: stage-hit .3s ease both; }
+.sl-inner.flash-wrong { animation: shake .35s ease both; background: var(--wrong-bg); transition: background .35s; }
+.sl-symbol { width: clamp(110px, 34vw, 150px); height: clamp(110px, 34vw, 150px); animation: deal .14s ease-out both; }
+.sl-card-wrap { display: grid; justify-items: center; gap: 8px; }
+.sl-caption { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.sl-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.sl-done { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 0 12px; }
+.sl-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.sl-answers { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sl-answer {
+  padding: clamp(12px, 3.5vw, 16px) 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.25rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, opacity .2s;
+}
+.sl-answer.is-no:hover:not(:disabled) { border-color: var(--danger); }
+.sl-answer.is-yes:hover:not(:disabled) { border-color: var(--success); }
+.sl-answer:active:not(:disabled) { transform: scale(.95); }
+.sl-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sl-answer:disabled { opacity: .55; cursor: default; }
+.sl-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.sl-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.sl-strip .is-correct { background: var(--success); }
+.sl-strip .is-wrong { background: var(--danger); }
+.sl-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps along the strip of results. */
+.sl-board.is-won .sl-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.sl-board.is-won .sl-timebar span { background: var(--success); }
+.sl-board.is-won .sl-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
