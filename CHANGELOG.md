@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.26.0] - 2026-12-05
 
 ### Added
 - **Fish Feeding** (Memory): fish swim around a pond. Feed each one exactly once, though fed fish look just like hungry ones. Trains working memory and divided attention while things move.
@@ -360,6 +360,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.26.0]: https://github.com/bcExpt1123/braingame/compare/v1.25.0...v1.26.0
 [1.25.0]: https://github.com/bcExpt1123/braingame/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/bcExpt1123/braingame/compare/v1.23.0...v1.24.0
 [1.23.0]: https://github.com/bcExpt1123/braingame/compare/v1.22.0...v1.23.0
