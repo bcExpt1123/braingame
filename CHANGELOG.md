@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Hidden Rule** (Logic): sort each card under one of four key cards. You are only told right or wrong; work out whether the rule is color, shape or count. The rule changes without warning.
+  - Key cards: 1 red triangle, 2 green stars, 3 amber crosses, 4 blue circles. Every card dealt points to a different key under each rule, so right or wrong always tells the rules apart.
+  - The rule changes to another one after about 5, 8 or 10 right sorts in a row: give or take one, drawn for each rule, so counting can't tell you exactly when. 32, 48 or 64 cards. Rules in play: color and shape (one symbol per card), or color, shape and count (1–4 symbols).
+  - Tap a key card or press 1–4. The sorted card drops onto its key card with right or wrong.
+  - Nothing on screen gives the rule or its changes away while you play: the session log shows each card, the key you chose and right or wrong, and rules worked out are only counted at the end. At the end the log shows the rules in order with the cards each covered, and the strip marks sorts by the old rule in amber.
+  - The summary shows rules worked out, accuracy, sorts by the old rule (perseverative errors) and how many cards the first rule took. The first wrong sort after a change is how you find out, so it is never counted as perseverative; going on with the old rule after that is.
+  - Scored at 20 per right sort, + 40 per rule worked out, − 30 per sort by the old rule after a "wrong" has shown it changed, − 10 per other wrong sort. × 1.2 when the rule changes after about 5 (× 0.9 after about 10), × 0.85 with color and shape only.
+  - Win animation at the end: the draw area glows green and light sweeps along the strip of results.
+
 ## [1.19.0] - 2026-12-04
 
 ### Added

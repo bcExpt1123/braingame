@@ -29,5 +29,5 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Client-only brain-training games: Concentration, Minesweeper, Schulte Table, Color–Word Clash, Quick Math, Mental Rotation, Anagram Rush, N-Back, Sequence Recall, Go / No-Go, Flip Grid, Odd One Out, Number Sequences, Flash Grid, Flock Arrows, Falling Sums, Same as Last?, Which Is Bigger and Two Rules, with scoring, detailed logs and Firebase Hosting deploys."
+  "description": "Client-only brain-training games: Concentration, Minesweeper, Schulte Table, Color–Word Clash, Quick Math, Mental Rotation, Anagram Rush, N-Back, Sequence Recall, Go / No-Go, Flip Grid, Odd One Out, Number Sequences, Flash Grid, Flock Arrows, Falling Sums, Same as Last?, Which Is Bigger, Two Rules and Hidden Rule, with scoring, detailed logs and Firebase Hosting deploys."
 }
