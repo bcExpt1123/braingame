@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.21.0] - 2026-12-04
 
 ### Added
 - **Ball Tracker** (Attention): some identical balls light up, then all of them move around. When they stop, tap the ones that lit up. A multiple-object tracking game.
@@ -300,6 +300,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.21.0]: https://github.com/bcExpt1123/braingame/compare/v1.20.0...v1.21.0
 [1.20.0]: https://github.com/bcExpt1123/braingame/compare/v1.19.0...v1.20.0
 [1.19.0]: https://github.com/bcExpt1123/braingame/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/bcExpt1123/braingame/compare/v1.17.0...v1.18.0
