@@ -51,13 +51,25 @@ export function buildDeck(count: number, attributes: AttributeCount, rng: Rng = 
   return deck;
 }
 
+/** The run a rule needs varies by up to this much around the setting, so counting can't tell exactly when it changes. */
+export const RUN_SPREAD = 1;
+
+/** Right sorts in a row the next rule needs: the setting, give or take {@link RUN_SPREAD}. */
+export function drawTarget(switchAfter: number, rng: Rng = Math.random): number {
+  return switchAfter - RUN_SPREAD + randomInt(RUN_SPREAD * 2 + 1, rng);
+}
+
 export interface Sort {
   /** Key card chosen, 0–3. */
   key: number;
   /** The rule in force for this card. */
   rule: Attribute;
   correct: boolean;
-  /** Wrong, and the card went where the previous rule would have put it. */
+  /**
+   * Wrong, and the card went where the previous rule would have put it, after already being told
+   * "wrong" under the new rule. The first wrong sort after a change can't be avoided (it is how you
+   * find out), so it never counts.
+   */
   perseverative: boolean;
   /** This sort completed a run of right answers, so the rule changes after it. */
   categoryDone: boolean;
@@ -74,6 +86,10 @@ export interface HiddenRuleState {
   prevRule: Attribute | null;
   /** Right sorts in a row under the current rule. */
   run: number;
+  /** Right sorts in a row this rule needs before it changes. */
+  target: number;
+  /** Wrong sorts since the rule last changed. */
+  wrongSinceChange: number;
 }
 
 export function createGame(settings: HiddenRuleSettings, rng: Rng = Math.random): HiddenRuleState {
@@ -86,6 +102,8 @@ export function createGame(settings: HiddenRuleSettings, rng: Rng = Math.random)
     rule: attrs[randomInt(attrs.length, rng)],
     prevRule: null,
     run: 0,
+    target: drawTarget(settings.switchAfter, rng),
+    wrongSinceChange: 0,
   };
 }
 
@@ -98,21 +116,21 @@ export function isDone(state: HiddenRuleState): boolean {
 }
 
 /**
- * Puts the current card under a key card. After `switchAfter` right sorts in a row the rule
- * changes, without warning, to another rule in play.
+ * Puts the current card under a key card. After `target` right sorts in a row (about
+ * `switchAfter`) the rule changes, without warning, to another rule in play.
  */
 export function sortCard(state: HiddenRuleState, key: number, rtMs: number, rng: Rng = Math.random): { state: HiddenRuleState; sort?: Sort; ruleChanged?: boolean } {
   const card = currentCard(state);
   if (!card || key < 0 || key > 3) return { state };
   const correct = keyFor(card, state.rule) === key;
-  const perseverative = !correct && state.prevRule != null && keyFor(card, state.prevRule) === key;
+  const perseverative = !correct && state.prevRule != null && state.wrongSinceChange > 0 && keyFor(card, state.prevRule) === key;
   const run = correct ? state.run + 1 : 0;
-  const categoryDone = run >= state.switchAfter;
+  const categoryDone = run >= state.target;
   const sort: Sort = { key, rule: state.rule, correct, perseverative, categoryDone, rtMs: Math.max(0, Math.round(rtMs)) };
-  let next: HiddenRuleState = { ...state, sorts: [...state.sorts, sort], run };
+  let next: HiddenRuleState = { ...state, sorts: [...state.sorts, sort], run, wrongSinceChange: state.wrongSinceChange + (correct ? 0 : 1) };
   if (categoryDone) {
     const others = attributesIn(state.attributes).filter((a) => a !== state.rule);
-    next = { ...next, prevRule: state.rule, rule: others[randomInt(others.length, rng)], run: 0 };
+    next = { ...next, prevRule: state.rule, rule: others[randomInt(others.length, rng)], run: 0, target: drawTarget(state.switchAfter, rng), wrongSinceChange: 0 };
   }
   return { state: next, sort, ruleChanged: categoryDone };
 }

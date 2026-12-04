@@ -48,7 +48,7 @@ export function HiddenRuleGame({ settings, status, log, setStats, finish }: Game
         medianRtMs: s.sorted ? s.medianRtMs : '—',
       },
     });
-  }, [finish]);
+  }, [finish, log]);
 
   // After the feedback has been up long enough: the next card, or the end. Pausing freezes it.
   useEffect(() => {
@@ -73,7 +73,7 @@ export function HiddenRuleGame({ settings, status, log, setStats, finish }: Game
       { key: 'card', label: 'Card', value: `${Math.min(state.sorts.length + 1, state.deck.length)}/${state.deck.length}` },
       { key: 'correct', label: 'Right', value: s.correct },
       { key: 'wrong', label: 'Wrong', value: s.wrong },
-      { key: 'categories', label: 'Rules found', value: s.categories },
+      // No live count of rules found: it would go up on the very sort that changes the rule.
     ]);
   }, [state, setStats]);
 

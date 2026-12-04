@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attributesIn, buildDeck, cardText, createGame, currentCard, isDone, keyCards, keyFor, ruleTimeline, sortCard, summarize, type Attribute, type HiddenRuleState } from './engine';
+import { attributesIn, buildDeck, cardText, createGame, currentCard, drawTarget, isDone, keyCards, keyFor, ruleTimeline, sortCard, summarize, type Attribute, type HiddenRuleState } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 /** Deterministic RNG (mulberry32) so decks are reproducible. */
@@ -49,16 +49,25 @@ describe('cards', () => {
 });
 
 describe('sortCard', () => {
-  it('changes the rule after the set number of right sorts in a row, to a different rule', () => {
+  it('needs a run of the setting give or take one, drawn afresh for each rule', () => {
+    const rng = seeded(11);
+    const seen = new Set<number>();
+    for (let i = 0; i < 300; i++) seen.add(drawTarget(8, rng));
+    expect([...seen].sort()).toEqual([7, 8, 9]);
+  });
+  it('changes the rule after its run of right sorts in a row, to a different rule', () => {
     let s = createGame(normalizeSettings({ cards: 64, switchAfter: 5, attributes: 3 }), seeded(1));
     const first = s.rule;
-    for (let i = 0; i < 4; i++) {
+    const target = s.target;
+    expect(target).toBeGreaterThanOrEqual(4);
+    expect(target).toBeLessThanOrEqual(6);
+    for (let i = 0; i < target - 1; i++) {
       const r = by(s, s.rule);
       expect(r.sort?.correct).toBe(true);
       expect(r.ruleChanged).toBe(false);
       s = r.state;
     }
-    expect(s.run).toBe(4);
+    expect(s.run).toBe(target - 1);
     const fifth = by(s, s.rule);
     expect(fifth.ruleChanged).toBe(true);
     expect(fifth.sort?.categoryDone).toBe(true);
@@ -67,15 +76,19 @@ describe('sortCard', () => {
     expect(s.prevRule).toBe(first);
     expect(s.run).toBe(0);
   });
-  it('marks sorting by the old rule as perseverative, and a wrong sort restarts the run', () => {
+  it('marks going on with the old rule after a "wrong" as perseverative, but not the first wrong after a change', () => {
     let s = createGame(normalizeSettings({ cards: 48, switchAfter: 5, attributes: 3 }), seeded(2));
     // A wrong sort before any change is never perseverative.
     const other = attributesIn(3).find((a) => a !== s.rule)!;
     const early = by(s, other);
     expect(early.sort).toMatchObject({ correct: false, perseverative: false });
     s = early.state;
-    for (let i = 0; i < 5; i++) s = by(s, s.rule).state;
+    while (s.prevRule == null) s = by(s, s.rule).state;
     const old = s.prevRule!;
+    // The first wrong after the change is how you find out: not perseverative.
+    const discovery = by(s, old);
+    expect(discovery.sort).toMatchObject({ correct: false, perseverative: false });
+    s = discovery.state;
     const persev = by(s, old);
     expect(persev.sort).toMatchObject({ correct: false, perseverative: true });
     s = persev.state;
@@ -93,7 +106,9 @@ describe('sortCard', () => {
       if (rules.at(-1) !== s.rule) rules.push(s.rule);
       s = by(s, s.rule).state;
     }
-    expect(rules).toHaveLength(7); // 32 cards, a change after every 5
+    // 32 cards, a change after every 4–6.
+    expect(rules.length).toBeGreaterThanOrEqual(6);
+    expect(rules.length).toBeLessThanOrEqual(9);
     rules.forEach((r, i) => i > 0 && expect(r).not.toBe(rules[i - 1]));
     expect(sortCard(s, 0, 1).sort).toBeUndefined();
     expect(sortCard(createGame(normalizeSettings({}), seeded(4)), 4, 1).sort).toBeUndefined();
@@ -105,15 +120,27 @@ describe('summarize and timeline', () => {
     let s = createGame(normalizeSettings({ cards: 32, switchAfter: 5, attributes: 3 }), seeded(5));
     const firstRule = s.rule;
     const wrongRule = attributesIn(3).find((a) => a !== s.rule)!;
+    const target = s.target;
     s = by(s, wrongRule).state; // 1 wrong
-    for (let i = 0; i < 5; i++) s = by(s, s.rule).state; // rule 1 found at card 6
+    for (let i = 0; i < target; i++) s = by(s, s.rule).state; // rule 1 found at card target + 1
     const second = s.rule;
+    s = by(s, s.prevRule!).state; // the first wrong after the change: not perseverative
     s = by(s, s.prevRule!).state; // perseverative
     s = by(s, s.prevRule!).state; // perseverative
-    for (let i = 0; i < 3; i++) s = by(s, s.rule).state;
+    for (let i = 0; i < 2; i++) s = by(s, s.rule).state;
+    const n = target + 6;
     s.sorts = s.sorts.map((x, i) => ({ ...x, rtMs: 400 + i * 10 }));
-    expect(summarize(s)).toEqual({ sorted: 11, correct: 8, wrong: 3, perseverative: 2, categories: 1, accuracy: 73, toFirstCategory: 6, medianRtMs: 450 });
-    expect(ruleTimeline(s)).toBe(`${firstRule} (1–6 ✓) → ${second} (7–11)`);
+    expect(summarize(s)).toEqual({
+      sorted: n,
+      correct: target + 2,
+      wrong: 4,
+      perseverative: 2,
+      categories: 1,
+      accuracy: Math.round(((target + 2) / n) * 100),
+      toFirstCategory: target + 1,
+      medianRtMs: 400 + ((n - 1) / 2) * 10,
+    });
+    expect(ruleTimeline(s)).toBe(`${firstRule} (1–${target + 1} ✓) → ${second} (${target + 2}–${n})`);
   });
   it('is empty before any sort', () => {
     const s = createGame(normalizeSettings({}), seeded(6));
@@ -126,6 +153,6 @@ describe('settings', () => {
   it('normalizes bad input', () => {
     expect(normalizeSettings({ cards: 10, switchAfter: 3, attributes: 4 })).toEqual({ cards: 48, switchAfter: 8, attributes: 3 });
     expect(normalizeSettings({ cards: '64', switchAfter: '5', attributes: '2' })).toEqual({ cards: 64, switchAfter: 5, attributes: 2 });
-    expect(describeSettings(normalizeSettings(null))).toBe('48 cards · switch after 8 · color, shape, count');
+    expect(describeSettings(normalizeSettings(null))).toBe('48 cards · switch after ~8 · color, shape, count');
   });
 });

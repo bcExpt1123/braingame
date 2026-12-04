@@ -26,7 +26,7 @@ export const hiddenrule = defineGame({
     const d = e.data ?? {};
     switch (e.type) {
       case 'game_started':
-        return `${d.cards} cards · rule changes after ${d.switchAfter} right · ${d.attributes === 3 ? 'color, shape or count' : 'color or shape'}`;
+        return `${d.cards} cards · rule changes after about ${d.switchAfter} right · ${d.attributes === 3 ? 'color, shape or count' : 'color or shape'}`;
       // Sorts don't say which rule was in force: the log is on screen during play.
       case 'sort':
         return `${d.correct ? '✓' : '✗'} #${d.n} ${d.card} → key ${d.key} · ${d.rtMs} ms`;

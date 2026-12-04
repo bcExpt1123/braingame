@@ -48,8 +48,8 @@ export function score(settings: HiddenRuleSettings, outcome: GameOutcome): Score
 export function scoringRules(s: HiddenRuleSettings): string[] {
   return [
     `${POINTS_PER_CORRECT} points for each card sorted by the hidden rule.`,
-    `+${CATEGORY_BONUS} each time you work out a rule: ${s.switchAfter} right in a row, after which the rule changes.`,
-    `−${PERSEVERATIVE_PENALTY} for sorting by the old rule after it changed, −${WRONG_PENALTY} for any other wrong sort.`,
-    `Difficulty: color and shape only ×${ATTRIBUTES_MULTIPLIER[2]}; rule changes after 5 ×${SWITCH_MULTIPLIER[5]}, after 10 ×${SWITCH_MULTIPLIER[10]} (this game: ×${difficultyMultiplier(s)}).`,
+    `+${CATEGORY_BONUS} each time you work out a rule: ${s.switchAfter - 1}–${s.switchAfter + 1} right in a row, after which the rule changes.`,
+    `−${PERSEVERATIVE_PENALTY} for going on sorting by the old rule after a "wrong" has told you it changed, −${WRONG_PENALTY} for any other wrong sort (including the first one after a change, which can't be avoided).`,
+    `Difficulty: color and shape only ×${ATTRIBUTES_MULTIPLIER[2]}; rule changes after about 5 ×${SWITCH_MULTIPLIER[5]}, about 10 ×${SWITCH_MULTIPLIER[10]} (this game: ×${difficultyMultiplier(s)}).`,
   ];
 }

@@ -1,6 +1,6 @@
 /** Cards to sort in a game. */
 export const CARD_COUNTS = [32, 48, 64] as const;
-/** The rule changes after this many right sorts in a row. */
+/** The rule changes after about this many right sorts in a row (give or take one, drawn for each rule). */
 export const SWITCH_AFTER = [5, 8, 10] as const;
 export type SwitchAfter = (typeof SWITCH_AFTER)[number];
 
@@ -38,5 +38,5 @@ export function normalizeSettings(raw: unknown): HiddenRuleSettings {
 }
 
 export function describeSettings(s: HiddenRuleSettings): string {
-  return `${s.cards} cards · switch after ${s.switchAfter} · ${s.attributes === 3 ? 'color, shape, count' : 'color, shape'}`;
+  return `${s.cards} cards · switch after ~${s.switchAfter} · ${s.attributes === 3 ? 'color, shape, count' : 'color, shape'}`;
 }
