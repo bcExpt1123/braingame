@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Letter Grab** (Language): a grid of letters. Drag through neighboring letters to spell as many words as you can before time runs out. Trains word finding.
+  - 4×4 or 5×5 grid; 60, 90, 120 or 180 s; shortest word 4 or 5 letters. Diagonals count, and each letter can be used once per word.
+  - Every grid holds plenty of words: a few words from the Anagram Rush list are laid along random paths, the rest is filled by English letter frequency, and the grid is solved and rebuilt until it holds at least 20 words on 4×4 (9 with 5+ letters) or 40 on 5×5 (20 with 5+ letters).
+  - Three ways to enter a word: drag through the letters and let go; tap letters one by one and tap the last one again; or type it and press Enter (the grid shows the path it found). Sliding back onto the letter before takes the last one off. Clear and Send buttons, Esc and Backspace too.
+  - Says what happened to each word: points, already found, too short, not in the word list, or can't be traced in the grid. Mistakes cost nothing.
+  - Finding every word ends the round early. At the end you see every word you found and every word you missed, and the log lists the missed ones.
+  - Scored by word length (4 letters 40, 5 letters 60, 6 letters 90, 7 letters 130, 8 letters 180) plus 5 points per percent of the grid's words found. × 1.3 for 60 s down to × 0.85 for 180 s, × 0.9 for 5×5, × 1.1 for 5+ letters.
+  - Win animation at the end: the grid glows and light sweeps across the letters, then over the words you found.
+
 ## [1.23.0] - 2026-12-04
 
 ### Added
