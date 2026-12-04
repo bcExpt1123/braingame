@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Fish Feeding** (Memory): fish swim around a pond. Feed each one exactly once, though fed fish look just like hungry ones. Trains working memory and divided attention while things move.
+  - Start with 3–8 fish; slow, normal or fast swimming; 5, 8, 10 or 12 rounds.
+  - Fish swim in lazy curves at slightly different paces, crossing over and under each other, and turn back at the edges. They move on the game clock, so Pause freezes them.
+  - Adaptive (on by default): a round with no double feeds adds a fish, a round with 2 or more takes one away. Turned off, every round adds a fish. Past 12 fish, the fish swim 10% faster per step instead.
+  - Tapping a fish drops a little food where it was; a double feed shows a ✗. The session log only counts fed fish, so it never tells you which ones have eaten.
+  - Scored at 5 × the number of fish in the round for each fish fed (a round of 4 earns 80, a round of 8 earns 320) − 20 per double feed. × 0.85 slow, × 1.2 fast.
+  - Win animation at the end: the pond glows and light sweeps across the fish.
+
 ## [1.25.0] - 2026-12-05
 
 ### Added
