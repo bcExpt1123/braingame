@@ -85,7 +85,7 @@ describe('expressions', () => {
 });
 
 describe('makePair', () => {
-  it('gives the right answer, close values, and about the equal share when Equal is on', () => {
+  it('gives the right answer, always close values, and about the equal share when Equal is on', () => {
     for (const ops of ['addsub', 'muldiv', 'all'] as const) {
       for (const range of RANGES) {
         const rng = seeded(ops.length + range.length);
@@ -104,8 +104,7 @@ describe('makePair', () => {
           } else if (Math.abs(p.left.value - p.right.value) <= closeness(p.left.value, p.right.value)) close++;
         }
         expect(Math.abs(equal / N - EQUAL_SHARE)).toBeLessThan(0.04);
-        // Mixed operations can't always land close (÷ gives small values), but most pairs should.
-        expect(close / (N - equal)).toBeGreaterThan(0.8);
+        expect(close).toBe(N - equal);
       }
     }
   });

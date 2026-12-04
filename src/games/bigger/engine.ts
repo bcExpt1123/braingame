@@ -131,7 +131,8 @@ export function closeness(a: number, b: number): number {
 
 /**
  * A pair to compare. With Equal on, {@link EQUAL_SHARE} of pairs are equal, written in a different
- * form. Otherwise the two values differ but are close, so the answer has to be worked out.
+ * form. Otherwise the two values differ but are within {@link closeness} of each other, so the
+ * answer has to be worked out.
  */
 export function makePair(settings: Pick<BiggerSettings, 'ops' | 'range' | 'allowEqual'>, rng: Rng = Math.random): Pair {
   const ops = OPS_IN[settings.ops];
@@ -152,15 +153,24 @@ export function makePair(settings: Pick<BiggerSettings, 'ops' | 'range' | 'allow
     }
   }
   if (!right) {
+    // Look for a close right side. Mixed operations can't always land close to the left value
+    // (÷ gives small values, + large ones), so then draw a new left side and try again.
     let best: Expr | null = null;
-    for (let tries = 0; tries < 80; tries++) {
+    for (let tries = 0; tries < 2000; tries++) {
+      if (tries > 0 && tries % 40 === 0) {
+        left = makeExpr(pick(), settings.range, rng);
+        best = null;
+      }
       const e = makeExpr(pick(), settings.range, rng);
       if (e.value === left.value) continue;
-      const gap = Math.abs(e.value - left.value);
-      if (!best || gap < Math.abs(best.value - left.value)) best = e;
-      if (gap <= closeness(e.value, left.value)) break;
+      // Take the close one itself: closeness depends on the larger value, so it need not be the nearest seen.
+      if (Math.abs(e.value - left.value) <= closeness(e.value, left.value)) {
+        best = e;
+        break;
+      }
+      if (!best || Math.abs(e.value - left.value) < Math.abs(best.value - left.value)) best = e;
     }
-    // Every operation set can make a different value, so 80 tries always find one; the fallback is only a guard.
+    // A close pair turns up within the first few left sides for every setting; the fallback is only a guard.
     right = best ?? { op: 'add', a: left.value, b: 1, value: left.value + 1 };
   }
   // Put the pair in random order so the first-made side is not always on the left.

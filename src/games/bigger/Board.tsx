@@ -64,7 +64,9 @@ export function Board({ state, started, won, flash, last, timeLeft, secondsLeft,
       <p className="wb-legend">
         Which is <strong>bigger</strong>?
       </p>
-      <div className={`wb-stage${flash && !won ? ` flash-${flash.kind}` : ''}`} key={flash?.key ?? 0}>
+      {/* Nothing focusable is keyed: the buttons stay mounted so keyboard focus survives each answer. */}
+      <div className="wb-stage">
+        {flash && !won && <span className={`wb-flash is-${flash.kind}`} key={flash.key} aria-hidden />}
         {won && summary ? (
           <span className="wb-done">
             <strong>Time!</strong>
@@ -73,7 +75,7 @@ export function Board({ state, started, won, flash, last, timeLeft, secondsLeft,
             </span>
           </span>
         ) : (
-          <div className="wb-pair" key={n} role="group" aria-label="Tap the bigger side">
+          <div className="wb-pair" role="group" aria-label="Tap the bigger side">
             {(['left', 'right'] as const).map((side) => (
               <button
                 key={side}
@@ -83,7 +85,10 @@ export function Board({ state, started, won, flash, last, timeLeft, secondsLeft,
                 aria-label={showPair ? `${exprText(state.pair[side])} (${side === 'left' ? 'left' : 'right'} arrow)` : side}
                 {...answerHandlers(side, onAnswer)}
               >
-                {showPair ? exprText(state.pair[side]) : '?'}
+                {/* Keyed text, not the button, so the new pair deals in without the button losing focus. */}
+                <span className="wb-expr" key={n}>
+                  {showPair ? exprText(state.pair[side]) : '?'}
+                </span>
               </button>
             ))}
             <span className="wb-vs" aria-hidden>
@@ -97,7 +102,7 @@ export function Board({ state, started, won, flash, last, timeLeft, secondsLeft,
           = Equal
         </button>
       )}
-      <p className={`wb-last small${last ? (last.correct ? ' is-correct' : ' is-wrong') : ''}`} aria-live="polite">
+      <p className={`wb-last small${last ? (last.correct ? ' is-correct' : ' is-wrong') : ''}`} key={flash?.key ?? 0} aria-live="polite">
         {last && !won ? `${last.correct ? '✓' : '✗'} ${last.text.replace(' vs ', ' ? ')} → ${last.values}` : ' '}
       </p>
       <div className="wb-strip" aria-hidden>
