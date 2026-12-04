@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.27.0] - 2026-12-05
 
 ### Added
 - **Shape Sequences** (Logic): a row of shapes changes by a rule in size, color, rotation or count. Pick the shape that comes next. Trains inductive reasoning.
@@ -372,6 +372,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.27.0]: https://github.com/bcExpt1123/braingame/compare/v1.26.0...v1.27.0
 [1.26.0]: https://github.com/bcExpt1123/braingame/compare/v1.25.0...v1.26.0
 [1.25.0]: https://github.com/bcExpt1123/braingame/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/bcExpt1123/braingame/compare/v1.23.0...v1.24.0
