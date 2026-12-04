@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.19.0] - 2026-12-04
 
 ### Added
 - **Two Rules** (Attention): a card with a letter and a number appears in the top or bottom half. Top: is the number even? Bottom: is the letter a vowel? A task-switching game.
@@ -275,6 +275,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.19.0]: https://github.com/bcExpt1123/braingame/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/bcExpt1123/braingame/compare/v1.17.0...v1.18.0
 [1.17.0]: https://github.com/bcExpt1123/braingame/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/bcExpt1123/braingame/compare/v1.15.0...v1.16.0
