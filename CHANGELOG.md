@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Stepping Stones** (Memory): a hopper jumps across stones scattered in a pond, then stops. Retrace its path by tapping the stones in the same order. Trains spatial working memory.
+  - Start at 2–6 hops; 6, 8, 10, 12, 14 or 16 stones; 8, 12, 16 or 20 paths; slow, normal or fast hops; forward or reverse (from the last landing back to the first).
+  - The stones are placed again before every path, at irregular spots that never overlap, so you can't lean on fixed positions. Stones stay big enough to tap on a phone.
+  - Adaptive: a retraced path makes the next one a hop longer (up to 12); a wrong tap ends the path and makes the next one a hop shorter (down to 2).
+  - From 5 hops, the hopper sometimes comes back to a stone it already landed on, but never straight back to the one it just left.
+  - Taps are ignored while the hopper is still jumping. Pause freezes it mid-hop, and with reduced motion it jumps from stone to stone without gliding.
+  - After a slip, the stones show the landing numbers of the path, with the stone that was due marked.
+  - Scored at 5 × the path's length per hop of every retraced path (3 hops earn 45, 6 hops earn 180) + 5 per right tap before a slip. × 1.3 for reverse, × 0.9 slow / × 1.15 fast, × 0.85 for 6 stones up to × 1.15 for 16.
+  - Win animation at the end: the pond glows and light sweeps across the stones.
+
 ## [1.24.0] - 2026-12-05
 
 ### Added

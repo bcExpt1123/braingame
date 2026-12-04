@@ -1,0 +1,77 @@
+/* ---------- Stepping Stones ---------- */
+.ss-board {
+  --water: color-mix(in srgb, #2b8cc4 30%, var(--bg-elev));
+  --water-deep: color-mix(in srgb, #1f6f9e 42%, var(--bg-elev));
+  --rock: color-mix(in srgb, #8b8f96 75%, var(--bg-elev));
+  --rock-edge: color-mix(in srgb, #5d6168 80%, var(--bg-elev));
+  --hopper: #3fae5a;
+  width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center;
+}
+.ss-top { width: 100%; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.ss-status { margin: 0; min-height: 1.5em; font-weight: 700; text-align: center; }
+.ss-status.is-ok { color: var(--success); animation: fade .2s ease both; }
+.ss-status.is-bad { color: var(--danger); animation: fade .2s ease both; }
+.ss-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; min-height: 10px; }
+.ss-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .15s, transform .15s; }
+.ss-dots .is-filled { background: var(--accent); border-color: transparent; }
+.ss-dots .is-now { background: var(--hopper); border-color: transparent; transform: scale(1.3); }
+.ss-dots .is-bad { background: var(--danger); }
+
+/* The pond: stone positions are fractions of its width and height. */
+.ss-pond {
+  position: relative; width: 100%; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  border: 1px solid var(--border); border-radius: 28px; box-shadow: var(--shadow);
+  background:
+    radial-gradient(ellipse at 30% 25%, color-mix(in srgb, white 18%, transparent), transparent 45%),
+    radial-gradient(ellipse at 75% 80%, var(--water-deep), transparent 60%),
+    var(--water);
+}
+.ss-pond.is-wrong { animation: shake .4s ease both; }
+.ss-pond.is-right { animation: stage-hit .5s ease both; }
+.ss-stone {
+  /* Centred with the translate property, not transform, so the shared transform keyframes don't move it. */
+  position: absolute; width: var(--stone); aspect-ratio: 1; translate: -50% -50%; rotate: var(--rot); padding: 0;
+  border: 2px solid var(--rock-edge); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rock) 55%, white), var(--rock) 65%);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--rock-edge) 70%, transparent); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background .15s, border-color .2s, box-shadow .2s;
+}
+/* Each new set of stones is dealt in (only then: a tapped stone is remounted to flash and must not be dealt again). */
+.ss-pond.is-dealing .ss-stone { animation: deal .45s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 30ms); }
+.ss-pond.is-idle .ss-stone { opacity: .65; }
+.ss-board.is-locked .ss-stone { cursor: default; }
+.ss-board:not(.is-locked) .ss-stone:hover { border-color: var(--accent); }
+.ss-stone:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.ss-stone.is-landed { border-color: var(--hopper); }
+.ss-ripple {
+  position: absolute; inset: -6px; border-radius: 50%; border: 3px solid color-mix(in srgb, white 70%, transparent);
+  pointer-events: none; animation: ss-ripple .55s ease-out both;
+}
+@keyframes ss-ripple { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+.ss-stone.tap-ok { background: var(--accent-soft); border-color: var(--accent); animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.ss-stone.tap-bad, .ss-stone.is-miss { background: var(--wrong-bg); border-color: var(--danger); animation: shake .4s ease both; }
+.ss-stone.is-good { background: var(--match-bg); border-color: var(--success); }
+.ss-stone.is-answer { border: 3px dashed var(--success); background: var(--match-bg); animation: none; }
+.ss-num {
+  position: absolute; inset: 0; display: grid; place-items: center; rotate: calc(var(--rot) * -1);
+  font: 800 clamp(.75rem, 3.2vw, 1.05rem) / 1 var(--font); color: var(--text); animation: fade .25s ease both;
+}
+
+/* The hopper: a round green body with two eyes; --lift (0–1) raises and grows it mid-hop. */
+.ss-hopper { position: absolute; width: calc(var(--stone) * .62); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; z-index: 2; animation: target-in .25s cubic-bezier(.3,1.6,.5,1) both; }
+.ss-shadow { position: absolute; inset: 55% 10% -8%; border-radius: 50%; background: rgb(0 0 0 / .25); scale: calc(1 - var(--lift) * .4); }
+.ss-body {
+  position: absolute; inset: 0; display: flex; justify-content: center; gap: 18%; padding-top: 16%; border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--hopper) 50%, white), var(--hopper) 70%);
+  border: 2px solid color-mix(in srgb, var(--hopper) 60%, black);
+  translate: 0 calc(var(--lift) * -70%); scale: calc(1 + var(--lift) * .25);
+}
+.ss-eye { width: 24%; height: 24%; border-radius: 50%; background: white; box-shadow: inset 0 0 0 3px #1d2330; }
+.ss-done {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none;
+  background: color-mix(in srgb, var(--match-bg) 70%, transparent);
+}
+.ss-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.ss-hint { margin: 0; text-align: center; }
+/* Win: the pond glows and light sweeps across the stones. */
+.ss-board.is-won .ss-pond { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.ss-board.is-won .ss-stone { pointer-events: none; border-color: var(--success); animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 70ms); }
