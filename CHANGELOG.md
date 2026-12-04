@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Match Back** (Memory): picture cards are dealt one at a time. Is each one the same as the card two before it? A quick timed run that trains working memory.
+  - Timed round of 45, 60 or 90 s, with 4, 6 or 8 different cards. Each card has its own shape and color; two new faces (a hexagon and a ring) join the Same as Last? symbols for the 8-card set.
+  - The first two cards are shown on their own ("Remember this one"), then you answer every card after them. A face-down pile in the corner shows cards have gone by.
+  - About 40% of cards match the one two before, never more than 4 matches or 4 non-matches in a row. About 30% of the others repeat the card just before, so holding only the last card gets caught.
+  - ← or the No button, → or the Yes button. Answers are taken on press, and a short blank gap separates cards.
+  - The summary and log show how many matches you caught and how often you called a repeat of the last card a match.
+  - Scored at 10 per right answer × a streak multiplier (×1 to ×5, up one every 5 in a row) − 20 per wrong answer, scaled to a minute. × 0.9 for 4 cards, × 1.1 for 8.
+  - Win animation at the end: the stage glows green and light sweeps along the strip of results.
+
 ## [1.22.0] - 2026-12-04
 
 ### Added

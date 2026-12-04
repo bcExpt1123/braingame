@@ -1,0 +1,64 @@
+/* ---------- Match Back ---------- */
+.mb-board { width: min(460px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.mb-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.mb-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.mb-chip.is-hot { color: var(--accent); border-color: var(--accent); animation: hit-pop .3s ease both; }
+.mb-timebar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.mb-timebar span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .1s linear;
+}
+.mb-board.is-low .mb-timebar span { background: var(--danger); }
+.mb-board.is-low .mb-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.mb-legend { margin: 0; text-align: center; }
+.mb-stage {
+  position: relative; width: 100%; min-height: clamp(210px, 58vw, 260px); display: grid; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.mb-inner { position: relative; display: grid; place-items: center; border-radius: inherit; }
+.mb-stage > .mb-inner, .mb-stage > .mb-flash { grid-area: 1 / 1; }
+.mb-flash { border-radius: inherit; pointer-events: none; }
+.mb-flash.flash-correct { animation: stage-hit .25s ease both; }
+.mb-flash.flash-wrong { animation: mb-wrong .25s ease both; }
+@keyframes mb-wrong { from { background: var(--wrong-bg); box-shadow: inset 0 0 0 3px var(--danger); } to { background: transparent; box-shadow: none; } }
+/* Face-down pile in the corner: the cards already dealt. */
+.mb-pile { position: absolute; left: 14px; top: 14px; width: 44px; height: 60px; }
+.mb-back {
+  position: absolute; inset: 0; border-radius: 7px; border: 2px solid var(--bg-elev);
+  background: repeating-linear-gradient(45deg, var(--accent) 0 5px, color-mix(in srgb, var(--accent) 70%, var(--bg-elev)) 5px 10px);
+  transform: translate(calc(var(--i) * 7px), calc(var(--i) * 4px)) rotate(calc(var(--i) * 6deg - 4deg));
+  animation: fade .2s ease both; opacity: .8;
+}
+.mb-card-wrap { display: grid; justify-items: center; gap: 8px; }
+.mb-card {
+  display: grid; place-items: center; width: clamp(120px, 36vw, 150px); aspect-ratio: 5 / 7; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--bg); box-shadow: var(--shadow); animation: deal .16s ease-out both;
+}
+.mb-face { width: 72%; height: auto; }
+.mb-caption { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.mb-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.mb-done { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 0 12px; }
+.mb-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.mb-answers { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mb-answer {
+  padding: clamp(12px, 3.5vw, 16px) 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.25rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, opacity .2s;
+}
+.mb-answer.is-no:hover:not(:disabled) { border-color: var(--danger); }
+.mb-answer.is-yes:hover:not(:disabled) { border-color: var(--success); }
+.mb-answer:active:not(:disabled) { transform: scale(.95); }
+.mb-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mb-answer:disabled { opacity: .55; cursor: default; }
+.mb-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.mb-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.mb-strip .is-correct { background: var(--success); }
+.mb-strip .is-wrong { background: var(--danger); }
+.mb-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps along the strip of results. */
+.mb-board.is-won .mb-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.mb-board.is-won .mb-timebar span { background: var(--success); }
+.mb-board.is-won .mb-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
