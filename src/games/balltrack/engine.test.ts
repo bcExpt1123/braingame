@@ -80,6 +80,18 @@ describe('step', () => {
     expect(out[1].vx).toBeGreaterThan(0);
     expect(out[1].x - out[0].x).toBeGreaterThanOrEqual(2 * r - 1e-9);
   });
+  it('never leaves a ball standing still after a hit', () => {
+    const r = radiusFor(2);
+    // A moves along x straight into B, which moves across: the swap would leave A with no speed.
+    const balls: Ball[] = [
+      { x: 0.5 - r - 0.002, y: 0.5, vx: 0.3, vy: 0 },
+      { x: 0.5 + r + 0.002, y: 0.5, vx: 0, vy: 0.3 },
+    ];
+    for (const b of step(balls, 0.05, 0.3, () => 0.99)) expect(Math.hypot(b.vx, b.vy)).toBeCloseTo(0.3, 6);
+  });
+  it('refuses to place more balls than fit', () => {
+    expect(() => placeBalls(200, 0.3, seeded(1))).toThrow(/Cannot place/);
+  });
   it('bounces off the walls', () => {
     const r = radiusFor(1);
     const out = step([{ x: 1 - r - 0.001, y: 0.5, vx: 0.3, vy: 0 }], 0.05, 0.3, () => 0.99)[0];

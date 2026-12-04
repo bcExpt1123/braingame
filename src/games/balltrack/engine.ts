@@ -27,7 +27,9 @@ export function placeBalls(count: number, speed: number, rng: Rng = Math.random)
   const r = radiusFor(count);
   const balls: Ball[] = [];
   for (let tries = 0; balls.length < count; tries++) {
-    // Far more room than needed: 14 balls fill under 11% of the arena. The cap is only a guard.
+    // Far more room than needed: 14 balls fill under 11% of the arena. Past 5000 tries the extra
+    // gap is dropped; past 50000 the balls can't fit at all.
+    if (tries > 50000) throw new Error(`Cannot place ${count} balls of radius ${r} in the arena`);
     const gap = tries < 5000 ? r * 0.6 : 0;
     const x = r + rng() * (1 - 2 * r);
     const y = r + rng() * (1 - 2 * r);
@@ -99,10 +101,15 @@ export function step(balls: readonly Ball[], dtSec: number, speed: number, rng: 
       }
     }
     out = out.map((b) => {
-      // Keep everyone inside after the push, and at the set speed (swaps can change it slightly).
+      // Keep everyone inside after the push, and at the set speed (swaps change it).
       const x = Math.min(1 - r, Math.max(r, b.x));
       const y = Math.min(1 - r, Math.max(r, b.y));
-      const v = Math.hypot(b.vx, b.vy) || 1;
+      const v = Math.hypot(b.vx, b.vy);
+      if (v < 1e-9) {
+        // A head-on hit into a ball moving across can leave a ball with no speed at all: send it off in a random direction.
+        const a = rng() * TAU;
+        return { x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed };
+      }
       return { x, y, vx: (b.vx / v) * speed, vy: (b.vy / v) * speed };
     });
   }

@@ -6,8 +6,12 @@ import { createGame, placeBalls, scoreRound, step, summarize, type Ball, type Ba
 import { REVEAL_MS, ROUNDS, SHOW_MS, speedPerSec, type BallTrackSettings } from './settings';
 import './balltrack.css';
 
-/** Longest step taken in one frame: a stalled tab moves the balls on by this much at most, not all at once. */
-const MAX_FRAME_SEC = 0.1;
+/**
+ * Longest step taken in one frame (step cuts it into short sub-steps). A longer stall is not
+ * moved through all at once; the move phase is extended by the time left out instead, so the
+ * balls always move for the full setting.
+ */
+const MAX_FRAME_SEC = 1;
 
 export function BallTrackGame({ settings, status, log, setStats, finish }: GameProps<BallTrackSettings>) {
   const speed = speedPerSec(settings.speed);
@@ -50,6 +54,18 @@ export function BallTrackGame({ settings, status, log, setStats, finish }: GameP
     if (status === 'running' && phaseStart.current == null) startRound(stateRef.current, now());
   }, [status, now, startRound]);
 
+  // Before Start the board is a preview: deal it again when the ball or target count is changed.
+  const idle = status === 'idle';
+  useEffect(() => {
+    if (!idle) return;
+    const s = createGame(settings);
+    stateRef.current = s;
+    setState(s);
+    ballsRef.current = placeBalls(settings.balls, speed);
+    setBalls(ballsRef.current);
+    // Only the counts change what the preview shows; speed is set again on every step.
+  }, [idle, settings.balls, settings.targets]);
+
   const end = useCallback(() => {
     if (over.current) return;
     over.current = true;
@@ -83,14 +99,17 @@ export function BallTrackGame({ settings, status, log, setStats, finish }: GameP
         setPhaseLeft(Math.max(0, 1 - elapsed / SHOW_MS));
         if (elapsed >= SHOW_MS) goTo('move', t);
       } else if (p === 'move') {
-        const dt = Math.min(MAX_FRAME_SEC, Math.max(0, t - lastFrame.current) / 1000);
+        const raw = Math.max(0, t - lastFrame.current) / 1000;
+        const dt = Math.min(MAX_FRAME_SEC, raw);
         lastFrame.current = t;
+        if (raw > dt) phaseStart.current += (raw - dt) * 1000;
         if (dt > 0) {
           ballsRef.current = step(ballsRef.current, dt, speed);
           setBalls(ballsRef.current);
         }
-        setPhaseLeft(Math.max(0, 1 - elapsed / moveMs));
-        if (elapsed >= moveMs) goTo('pick', t);
+        const moved = t - phaseStart.current;
+        setPhaseLeft(Math.max(0, 1 - moved / moveMs));
+        if (moved >= moveMs) goTo('pick', t);
       } else if (p === 'reveal' && elapsed >= REVEAL_MS) {
         if (stateRef.current.results.length >= ROUNDS) return end();
         picksRef.current = [];

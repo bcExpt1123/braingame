@@ -56,11 +56,24 @@ export function Board({ balls, targetIds, targets, phase, phaseLeft, picks, last
           const target = targetIds.includes(id);
           const picked = picks.includes(id);
           const cls = ['bt-ball'];
-          if (playing && phase === 'show' && target) cls.push('is-target');
-          if (playing && phase === 'pick' && picked) cls.push('is-picked');
+          /** Said to screen readers along with the ball number: the same things the colors show. */
+          let state = '';
+          if (playing && phase === 'show' && target) {
+            cls.push('is-target');
+            state = ', target';
+          }
+          if (playing && phase === 'pick' && picked) {
+            cls.push('is-picked');
+            state = ', picked';
+          }
           if ((phase === 'reveal' || won) && last) {
-            if (target) cls.push(picked ? 'is-found' : 'is-missed');
-            else if (picked) cls.push('is-wrong');
+            if (target) {
+              cls.push(picked ? 'is-found' : 'is-missed');
+              state = picked ? ', target found' : ', target missed';
+            } else if (picked) {
+              cls.push('is-wrong');
+              state = ', wrong pick';
+            }
           }
           return (
             <button
@@ -69,7 +82,7 @@ export function Board({ balls, targetIds, targets, phase, phaseLeft, picks, last
               className={cls.join(' ')}
               style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, '--i': id } as CSSProperties}
               disabled={!playing || phase !== 'pick' || paused}
-              aria-label={`Ball ${id + 1}${picked ? ', picked' : ''}`}
+              aria-label={`Ball ${id + 1}${state}`}
               aria-pressed={phase === 'pick' ? picked : undefined}
               onClick={() => onPick(id)}
             />
