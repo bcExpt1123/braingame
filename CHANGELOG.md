@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.23.0] - 2026-12-04
 
 ### Added
 - **Match Back** (Memory): picture cards are dealt one at a time. Is each one the same as the card two before it? A quick timed run that trains working memory.
@@ -324,6 +324,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.23.0]: https://github.com/bcExpt1123/braingame/compare/v1.22.0...v1.23.0
 [1.22.0]: https://github.com/bcExpt1123/braingame/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/bcExpt1123/braingame/compare/v1.20.0...v1.21.0
 [1.20.0]: https://github.com/bcExpt1123/braingame/compare/v1.19.0...v1.20.0
