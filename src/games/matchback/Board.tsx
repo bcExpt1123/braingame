@@ -79,9 +79,9 @@ export function Board({ state, phase, shown, started, won, flash, timeLeft, seco
             <span key={shown - behind + i} className="mb-back" style={{ '--i': i } as CSSProperties} />
           ))}
         </div>
-        <div className={`mb-inner${flash && !won ? ` flash-${flash.kind}` : ''}`} key={flash?.key ?? 0}>
-          {stage}
-        </div>
+        {/* Feedback is a short tint behind the card, so the next card is never shaken or marked by it. */}
+        {flash && !won && <span className={`mb-flash flash-${flash.kind}`} key={flash.key} aria-hidden />}
+        <div className="mb-inner">{stage}</div>
       </div>
       <div className="mb-answers" role="group" aria-label="Answer">
         {[false, true].map((match) => (

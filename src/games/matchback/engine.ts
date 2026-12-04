@@ -16,6 +16,11 @@ export const MAX_MULTIPLIER = 5;
 export const MATCH_SHARE = 0.4;
 /** Share of non-matching cards that repeat the card just before instead (a 1-back lure). */
 export const LURE_SHARE = 0.3;
+/**
+ * Chance per eligible draw. A lure can't be drawn when the last two cards are the same (after a lure,
+ * for one), which blocks about 30% of draws, so the chance is raised to land on {@link LURE_SHARE}.
+ */
+export const LURE_CHANCE = 0.43;
 
 export interface Answer {
   /** Was the card really the same as the one two before? */
@@ -82,7 +87,7 @@ export function nextCard(cards: readonly number[], setSize: number, rng: Rng = M
   let match = rng() < drawChance(MATCH_SHARE * 100);
   if (run && run.length >= MAX_RUN) match = !run.match;
   if (match) return twoBack;
-  if (oneBack !== twoBack && rng() < LURE_SHARE) return oneBack;
+  if (oneBack !== twoBack && rng() < LURE_CHANCE) return oneBack;
   return otherFace(setSize, [twoBack, oneBack], rng);
 }
 

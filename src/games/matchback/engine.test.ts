@@ -40,8 +40,7 @@ describe('nextCard', () => {
       expect(Math.abs(share - MATCH_SHARE)).toBeLessThan(0.015);
       const nonMatch = c.map((_, i) => i).filter((i) => i >= BACK && c[i] !== c[i - BACK]);
       const lures = nonMatch.filter((i) => c[i] === c[i - 1]).length / nonMatch.length;
-      expect(lures).toBeGreaterThan(LURE_SHARE * 0.6);
-      expect(lures).toBeLessThan(LURE_SHARE * 1.1);
+      expect(Math.abs(lures - LURE_SHARE)).toBeLessThan(0.02);
       let len = 0;
       let longest = 0;
       kinds.forEach((k, i) => {

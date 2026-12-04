@@ -24,6 +24,8 @@ export function MatchBackGame({ settings, status, log, setStats, finish }: GameP
   statusRef.current = status;
   const now = usePausableClock(status);
   const startedAt = useRef<number | null>(null);
+  /** When the first card to answer came up: the round clock only runs from there, so the intro cards cost no time. */
+  const clockStart = useRef<number | null>(null);
   const phaseStart = useRef(0);
   const over = useRef(false);
 
@@ -65,21 +67,24 @@ export function MatchBackGame({ settings, status, log, setStats, finish }: GameP
     });
   }, [finish, log, settings.durationSec]);
 
-  // Countdown, the two intro cards and the gaps, on the pausable clock so pausing freezes them.
+  // The two intro cards, the gaps and the countdown (from the first card to answer), on the pausable clock so pausing freezes them.
   useEffect(() => {
     if (status !== 'running') return;
     const tick = () => {
       if (over.current || startedAt.current == null) return;
       const t = now();
-      const left = Math.max(0, durationMs - (t - startedAt.current));
-      setRemainingMs(left);
-      if (left <= 0) return endRound();
+      if (clockStart.current != null) {
+        const left = Math.max(0, durationMs - (t - clockStart.current));
+        setRemainingMs(left);
+        if (left <= 0) return endRound();
+      }
       const elapsed = t - phaseStart.current;
       if (phaseRef.current === 'intro' && elapsed >= INTRO_MS) goTo('gap', t);
       else if (phaseRef.current === 'gap' && elapsed >= GAP_MS) {
         const next = shownRef.current + 1;
         shownRef.current = next;
         setShown(next);
+        if (next === BACK) clockStart.current = t;
         goTo(next < BACK ? 'intro' : 'stim', t);
       }
     };
@@ -102,7 +107,7 @@ export function MatchBackGame({ settings, status, log, setStats, finish }: GameP
     (saidMatch: boolean) => {
       if (statusRef.current !== 'running' || over.current || phaseRef.current !== 'stim') return;
       const t = now();
-      if (startedAt.current != null && t - startedAt.current >= durationMs) return endRound();
+      if (clockStart.current != null && t - clockStart.current >= durationMs) return endRound();
       const prev = stateRef.current;
       const i = currentIndex(prev);
       const r = answer(prev, saidMatch, t - phaseStart.current);
