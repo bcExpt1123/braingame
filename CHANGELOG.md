@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Which Is Bigger** (Math): two expressions side by side, such as 7 × 8 and 9 × 6. Tap the bigger one, or Equal, as fast as you can.
+  - Timed round of 45, 60 or 90 s. Operations: + and −, × and ÷, or all four. Numbers: small (+ − up to 20, × ÷ up to 9), medium (up to 99 and 12) or large (up to 499 and 25). Whole numbers, never negative.
+  - The two values are close (within 20% of each other), so the answer has to be worked out, not guessed from the size of the numbers.
+  - Equal on or off. When on, about 1 in 5 pairs are equal, written a different way (never the same sum with its numbers swapped), using numbers from the same range so they don't stand out.
+  - Tap a side, or press ← / →; ↓ or = for Equal. Each answer is shown worked out under the pair (for example 64 > 56).
+  - The log shows every pair with both values, your answer and your time.
+  - Scored at 20 per right answer, + 25 every 5 in a row, − 20 per wrong answer, scaled to a minute, × 1.2 for all four operations (× 1.1 for × ÷), × 1.3 for large numbers (× 0.8 for small) and × 1.1 with Equal on.
+  - The countdown runs on the game clock, so it freezes on pause.
+  - Win animation at the end: the stage glows green and light sweeps along the strip of results.
+
 ## [1.17.0] - 2026-12-04
 
 ### Added
