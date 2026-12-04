@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Shape Sequences** (Logic): a row of shapes changes by a rule in size, color, rotation or count. Pick the shape that comes next. Trains inductive reasoning.
+  - 1, 2 or 3 rules at once; 10, 15 or 20 puzzles; no time limit, or 20 s or 10 s per puzzle.
+  - Rules: size grows, shrinks or alternates; colors repeat in a cycle of 2 or 3; the shape turns 45° or 90° a step, either way; the count goes up or down by one, or alternates. Features without a rule stay the same along the row.
+  - Rotation rules use an arrow or an L shape, so every turn is plain to see.
+  - Four choices. Each wrong one gets exactly one feature wrong (mostly a changing one), so they are all near misses, and no two choices look alike.
+  - Tap a choice or press 1–4. After every answer the right tile fills the gap and the rules are spelled out.
+  - Scored at 40 + 20 per rule for a right answer (60, 80 or 100) + a speed bonus of up to 30 per answer, falling to 0 at par (7, 10 or 13 s) − 20 per wrong answer or timeout. × 1.1 for 20 s, × 1.25 for 10 s.
+  - Win animation at the end: the stage glows and light sweeps across the choices.
+
 ## [1.26.0] - 2026-12-05
 
 ### Added
