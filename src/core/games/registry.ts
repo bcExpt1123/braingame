@@ -8,6 +8,7 @@ import { flipgrid } from '../../games/flipgrid';
 import { flock } from '../../games/flock';
 import { gonogo } from '../../games/gonogo';
 import { hiddenrule } from '../../games/hiddenrule';
+import { meaningink } from '../../games/meaningink';
 import { minesweeper } from '../../games/minesweeper';
 import { nback } from '../../games/nback';
 import { numseq } from '../../games/numseq';
@@ -22,7 +23,7 @@ import { tworules } from '../../games/tworules';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);
