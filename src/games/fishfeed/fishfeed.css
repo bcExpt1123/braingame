@@ -1,0 +1,58 @@
+/* ---------- Fish Feeding ---------- */
+.ff-board {
+  --water: color-mix(in srgb, #1f8fa8 30%, var(--bg-elev));
+  --water-deep: color-mix(in srgb, #176b8a 45%, var(--bg-elev));
+  --fish: #f08a3c;
+  --fish-edge: color-mix(in srgb, #f08a3c 60%, black);
+  width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center;
+}
+.ff-top { width: 100%; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.ff-status { margin: 0; min-height: 1.5em; font-weight: 700; text-align: center; }
+.ff-status.is-ok { color: var(--success); animation: fade .2s ease both; }
+.ff-pond {
+  position: relative; width: 100%; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  border: 1px solid var(--border); border-radius: 28px; box-shadow: var(--shadow);
+  background:
+    radial-gradient(ellipse at 25% 20%, color-mix(in srgb, white 20%, transparent), transparent 45%),
+    radial-gradient(ellipse at 70% 85%, var(--water-deep), transparent 65%),
+    var(--water);
+}
+/* Water weeds: two soft green strokes at the bottom, just for the look. */
+.ff-weed { position: absolute; bottom: -6%; width: 7%; height: 32%; border-radius: 50% 50% 0 0; background: color-mix(in srgb, #3b9a5a 45%, transparent); pointer-events: none; transform-origin: bottom; animation: ff-sway 3.5s ease-in-out infinite alternate; }
+.ff-weed-a { left: 8%; }
+.ff-weed-b { right: 12%; height: 24%; animation-delay: -1.7s; }
+@keyframes ff-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.ff-fish {
+  /* Centred with translate; rotate and scale (heading and facing) are set from the game. */
+  position: absolute; width: var(--len); aspect-ratio: 2; translate: -50% -50%; padding: 0; border: 0; background: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.ff-fish svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .2)); }
+.ff-body { fill: var(--fish); stroke: var(--fish-edge); stroke-width: 2.5; }
+.ff-tail, .ff-fin { fill: color-mix(in srgb, var(--fish) 80%, white); stroke: var(--fish-edge); stroke-width: 2.5; stroke-linejoin: round; }
+.ff-tail { transform-origin: 32px 25px; animation: ff-tail .35s ease-in-out infinite alternate; }
+@keyframes ff-tail { from { transform: scaleY(.8) rotate(-8deg); } to { transform: scaleY(1) rotate(8deg); } }
+.ff-eye { fill: white; }
+.ff-pupil { fill: #1d2330; }
+.ff-fish:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 40%; }
+.ff-board.is-locked .ff-fish { cursor: default; }
+.ff-pond.phase-idle .ff-fish { opacity: .6; }
+.ff-pond.phase-intro .ff-fish { animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 40ms); }
+.ff-pond.phase-cleared { animation: stage-hit .6s ease both; }
+.ff-puff {
+  position: absolute; translate: -50% -50%; pointer-events: none; z-index: 2; display: flex; gap: 4px;
+  animation: ff-puff .8s ease-out both;
+}
+.ff-puff i { width: 7px; height: 7px; border-radius: 50%; background: #c98b45; box-shadow: 0 0 0 2px color-mix(in srgb, white 60%, transparent); }
+.ff-puff i:nth-child(2) { translate: 0 -6px; }
+.ff-puff.is-bad { font: 800 1.6rem / 1 var(--font); color: var(--danger); text-shadow: 0 0 6px white; }
+@keyframes ff-puff { 0% { opacity: 0; transform: scale(.6); } 20% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: translateY(-14px) scale(1); } }
+.ff-done {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none;
+  background: color-mix(in srgb, var(--match-bg) 70%, transparent);
+}
+.ff-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.ff-hint { margin: 0; text-align: center; }
+/* Win: the pond glows and light sweeps across the fish. */
+.ff-board.is-won .ff-pond { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.ff-board.is-won .ff-fish { pointer-events: none; animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 70ms); }
