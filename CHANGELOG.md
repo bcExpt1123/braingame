@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Meaning vs Ink** (Attention): two words appear. Does the meaning of the left word match the ink color of the right word? Answer yes or no as fast as you can. Trains response inhibition.
+  - Timed round of 45, 60 or 90 s. 3 to 6 colors.
+  - 25%, 50% or 75% of cards are conflict cards, where the right word names a different color than the ink it is printed in. On half of the conflict cards that should be answered "no", the right word is the left word itself: the words match, the ink doesn't.
+  - Half the cards are matches, never more than 4 yes or 4 no answers in a row.
+  - ← or the No button, → or the Yes button. Answers are taken on press, and a short blank gap separates cards.
+  - The summary and log show the conflict cost (how much slower your right answers are on conflict cards) and your accuracy on them.
+  - Scored at 10 per right answer × a streak multiplier (×1 to ×5, up one every 5 in a row) − 20 per wrong answer, scaled to a minute. × 0.9 to × 1.1 for 3 to 6 colors and × 0.9 / × 1.1 for 25% / 75% conflict.
+  - Win animation at the end: the stage glows green and light sweeps along the strip of results.
+
 ## [1.21.0] - 2026-12-04
 
 ### Added

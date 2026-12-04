@@ -1,0 +1,61 @@
+/* ---------- Meaning vs Ink ---------- */
+[data-mi-ink='red'] { --ink: var(--stroop-red); }
+[data-mi-ink='blue'] { --ink: var(--stroop-blue); }
+[data-mi-ink='green'] { --ink: var(--stroop-green); }
+[data-mi-ink='yellow'] { --ink: var(--stroop-yellow); }
+[data-mi-ink='purple'] { --ink: var(--stroop-purple); }
+[data-mi-ink='orange'] { --ink: var(--stroop-orange); }
+.mi-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.mi-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.mi-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.mi-chip.is-hot { color: var(--accent); border-color: var(--accent); animation: hit-pop .3s ease both; }
+.mi-timebar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.mi-timebar span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .1s linear;
+}
+.mi-board.is-low .mi-timebar span { background: var(--danger); }
+.mi-board.is-low .mi-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.mi-legend { margin: 0; text-align: center; }
+.mi-stage {
+  position: relative; width: 100%; min-height: clamp(170px, 44vw, 210px); display: grid; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.mi-inner { display: grid; place-items: center; border-radius: inherit; }
+.mi-inner.flash-correct { animation: stage-hit .3s ease both; }
+.mi-inner.flash-wrong { animation: shake .35s ease, mi-wrong .5s ease both; }
+@keyframes mi-wrong { from { background: var(--wrong-bg); } to { background: transparent; } }
+.mi-pair { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 10px; animation: deal .14s ease-out both; }
+.mi-card {
+  display: grid; justify-items: center; gap: 8px; padding: 14px 4px; border-radius: 12px;
+  border: 1px dashed var(--border); background: var(--bg);
+}
+.mi-label { font: 600 .72rem var(--font); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.mi-word { font: 800 clamp(1.5rem, 7vw, 2.4rem) / 1 var(--font); letter-spacing: .03em; color: var(--ink); }
+.mi-word.mi-plain { color: var(--text); }
+.mi-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.mi-done { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 0 12px; }
+.mi-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.mi-answers { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mi-answer {
+  padding: clamp(12px, 3.5vw, 16px) 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  font: 700 1.25rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, opacity .2s;
+}
+.mi-answer.is-no:hover:not(:disabled) { border-color: var(--danger); }
+.mi-answer.is-yes:hover:not(:disabled) { border-color: var(--success); }
+.mi-answer:active:not(:disabled) { transform: scale(.95); }
+.mi-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mi-answer:disabled { opacity: .55; cursor: default; }
+.mi-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.mi-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.mi-strip .is-correct { background: var(--success); }
+.mi-strip .is-wrong { background: var(--danger); }
+.mi-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps along the strip of results. */
+.mi-board.is-won .mi-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.mi-board.is-won .mi-timebar span { background: var(--success); }
+.mi-board.is-won .mi-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
