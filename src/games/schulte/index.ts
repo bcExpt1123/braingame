@@ -6,6 +6,9 @@ import { DEFAULT_SETTINGS, describeSettings, normalizeSettings } from './setting
 
 // The board is code-split: it is only downloaded when the game is opened (or its card hovered).
 const Game = lazyWithPreload(() => import('./SchulteGame').then((m) => m.SchulteGame));
+// Multiplayer is split out the same way, so solo players never download it.
+const LocalVersus = lazyWithPreload(() => import('./LocalVersus').then((m) => m.LocalVersus));
+const OnlineRace = lazyWithPreload(() => import('./OnlineRace').then((m) => m.OnlineRace));
 
 export const schulte = defineGame({
   id: 'schulte',
@@ -22,6 +25,11 @@ export const schulte = defineGame({
   SettingsForm,
   Game,
   preload: Game.preload,
+  multiplayer: {
+    local: LocalVersus,
+    online: OnlineRace,
+    preload: () => Promise.all([LocalVersus.preload(), OnlineRace.preload()]),
+  },
   keyboard: {
     keys: [
       { keys: ['←', '↑', '→', '↓'], action: 'Move the cursor (wraps at the edges)' },

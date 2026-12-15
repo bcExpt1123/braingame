@@ -9,19 +9,22 @@ interface Props {
   onTap: (index: number) => void;
   /** Cell under the keyboard cursor: the board's one Tab stop. */
   cursor: number;
-  onCursor: (index: number) => void;
+  /** Arrow keys move the cursor while the board has focus. Leave out when keys are handled elsewhere (local versus). */
+  onCursor?: (index: number) => void;
+  /** Always show the cursor, not only on keyboard focus (local versus, where the board never has focus). */
+  showCursor?: boolean;
 }
 
 const Cell = memo(function Cell({
-  value, index, diag, found, flash, flashKey, cursor, onTap,
-}: { value: string; index: number; diag: number; found: boolean; flash?: 'hit' | 'miss'; flashKey?: number; cursor: boolean; onTap: (i: number) => void }) {
+  value, index, diag, found, flash, flashKey, cursor, showCursor, onTap,
+}: { value: string; index: number; diag: number; found: boolean; flash?: 'hit' | 'miss'; flashKey?: number; cursor: boolean; showCursor?: boolean; onTap: (i: number) => void }) {
   return (
     // The button carries only the entry animation (deal / reshuffle); the face carries the
     // look (found, flash, win), so the two never fight over opacity/transform. Only the face
     // is re-keyed to replay a flash, so the button's entry animation doesn't restart.
     <button
       type="button"
-      className="sch-cell"
+      className={`sch-cell${showCursor && cursor ? ' cursor' : ''}`}
       style={{ '--i': index, '--d': diag } as CSSProperties}
       data-index={index}
       // Roving tabindex: Tab reaches the board once, the arrows move within it.
@@ -40,7 +43,7 @@ const Cell = memo(function Cell({
   );
 });
 
-export function Board({ state, markFound, flash, onTap, cursor, onCursor }: Props) {
+export function Board({ state, markFound, flash, onTap, cursor, onCursor, showCursor }: Props) {
   const longest = Math.max(...state.sequence.map((v) => v.length));
   const won = state.next >= state.sequence.length;
   return (
@@ -50,7 +53,7 @@ export function Board({ state, markFound, flash, onTap, cursor, onCursor }: Prop
       style={{ '--n': state.size, '--font-scale': longest <= 1 ? 0.5 : longest === 2 ? 0.42 : 0.34 } as CSSProperties}
       role="group"
       aria-label="Schulte table: arrow keys move, Enter or Space picks"
-      onKeyDown={(e) => {
+      onKeyDown={onCursor && ((e) => {
         const cell = (e.target as HTMLElement).closest<HTMLElement>('.sch-cell');
         if (!cell || e.ctrlKey || e.metaKey || e.altKey) return;
         const index = Number(cell.dataset.index);
@@ -65,7 +68,7 @@ export function Board({ state, markFound, flash, onTap, cursor, onCursor }: Prop
         e.preventDefault();
         onCursor(next);
         e.currentTarget.querySelector<HTMLElement>(`[data-index="${next}"]`)?.focus();
-      }}
+      })}
     >
       {state.cells.map((value, i) => (
         <Cell
@@ -78,6 +81,7 @@ export function Board({ state, markFound, flash, onTap, cursor, onCursor }: Prop
           flash={flash?.index === i ? flash.kind : undefined}
           flashKey={flash?.index === i ? flash.key : undefined}
           cursor={cursor === i}
+          showCursor={showCursor}
           onTap={onTap}
         />
       ))}

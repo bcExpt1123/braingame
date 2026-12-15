@@ -72,6 +72,28 @@ export interface GameDefinition<S> {
    * game's own keys in the shortcuts panel. Leave out for games that bind those keys themselves.
    */
   keyboard?: { keys: KeyHint[] };
+  /**
+   * Optional multiplayer modes. When set, the game page shows a Solo / Local / Online picker.
+   * Multiplayer rounds are not scored or logged; Solo is unchanged.
+   */
+  multiplayer?: MultiplayerModes<S>;
+}
+
+/** What the shell hands to a multiplayer mode. */
+export interface MultiplayerProps<S> {
+  /** The settings chosen in the panel above (online: the host's are used for everyone). */
+  settings: S;
+  /** Tell the shell a round is on, so it locks the settings panel. */
+  onBusyChange: (busy: boolean) => void;
+}
+
+export interface MultiplayerModes<S> {
+  /** Several players on one computer. */
+  local?: ComponentType<MultiplayerProps<S>>;
+  /** Players on different devices (see core/multiplayer). */
+  online?: ComponentType<MultiplayerProps<S>>;
+  /** Starts downloading the multiplayer code early. */
+  preload?: () => Promise<unknown>;
 }
 
 /** One line of the keyboard shortcuts panel, e.g. { keys: ['Enter', 'Space'], action: 'Pick cell' }. */
