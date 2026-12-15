@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in a game or on the site doesn't work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please fill in as much as you can.
+  - type: input
+    id: game
+    attributes:
+      label: Game or page
+      description: Which game or page is affected? Leave empty if it's site-wide.
+      placeholder: e.g. Schulte Table, home page, logs
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Desktop
+        - Phone
+        - Tablet
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: e.g. Chrome 131, Safari 18
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or other details
+      description: Drag images in here, or add anything else that might help.

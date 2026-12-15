@@ -43,7 +43,7 @@ export function HomePage() {
         <nav className="github-links small" aria-label="GitHub">
           <a href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
           <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer">Issues</a>
-          <a href={`${REPO_URL}/issues/new`} target="_blank" rel="noreferrer">Report a bug / suggest a game</a>
+          <a href={`${REPO_URL}/issues/new/choose`} target="_blank" rel="noreferrer">Report a bug / suggest a game</a>
           <a href={`${REPO_URL}/pulls`} target="_blank" rel="noreferrer">Pull requests</a>
         </nav>
       </section>
