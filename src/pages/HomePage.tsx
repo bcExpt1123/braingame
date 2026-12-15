@@ -6,6 +6,8 @@ import { bestScores } from '../core/scoring/bestScores';
 import { useSessions } from '../core/logging/useSessions';
 import { GamePage } from '../routes';
 
+const REPO_URL = 'https://github.com/bcExpt1123/braingame';
+
 export function HomePage() {
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
@@ -38,6 +40,12 @@ export function HomePage() {
       <section className="hero">
         <h1>Brain Games</h1>
         <p className="muted">Short games that train memory, attention and logic. Everything runs and is saved in your browser.</p>
+        <nav className="github-links small" aria-label="GitHub">
+          <a href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer">Issues</a>
+          <a href={`${REPO_URL}/issues/new`} target="_blank" rel="noreferrer">Report a bug / suggest a game</a>
+          <a href={`${REPO_URL}/pulls`} target="_blank" rel="noreferrer">Pull requests</a>
+        </nav>
       </section>
 
       <div className="search">
