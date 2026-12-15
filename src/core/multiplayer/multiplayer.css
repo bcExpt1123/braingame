@@ -52,3 +52,16 @@
   background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); border-radius: var(--radius);
 }
 .mp-countdown span { font-size: 4rem; font-weight: 800; color: var(--accent); animation: target-in .5s cubic-bezier(.3,1.6,.5,1) both; }
+
+/* Room codes */
+.mp-roomcode { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mp-roomcode strong { font-size: 2.2rem; letter-spacing: .25em; padding: 4px 6px 4px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--text); }
+.mp-codejoin { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mp-codejoin input {
+  width: 6.5ch; box-sizing: content-box; padding: 8px 12px; font-size: 1.4rem; letter-spacing: .3em; text-align: center;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-sunk);
+}
+.mp-codejoin input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mp-codejoin .mp-error { flex-basis: 100%; }
+.mp-fallback > summary { cursor: pointer; color: var(--muted); }
+.mp-fallback[open] > summary { margin-bottom: 8px; }

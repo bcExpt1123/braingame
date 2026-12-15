@@ -1,16 +1,26 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { BrokerError, hostWithCode, joinWithCode, parseRoomCode, ROOM_CODE_LENGTH } from './broker';
 import { Room, type RoomMessage, type RoomState } from './room';
 import { answerInvite, HostInvites, type Invite, type RtcOptions } from './webrtc';
 
 const noopSubscribe = () => () => {};
 const NO_INVITES: Invite[] = [];
 
+/** The host's 4-digit room code (see broker.ts). */
+export type RoomCode =
+  | { status: 'registering' }
+  | { status: 'ready'; code: string }
+  | { status: 'failed'; error: string; unreachable: boolean };
+
 interface Session<C> {
   room: Room<C>;
   invites?: HostInvites;
-  /** Guest only: the code to send back to the host. */
+  /** Host only. */
+  roomCode?: RoomCode;
+  /** Guest only: the code to send back to the host (copy-and-paste joining). */
   replyCode?: string;
-  closeLink?: () => void;
+  /** Shared by every copy of the session object; closes links and the code registration. */
+  closers: (() => void)[];
 }
 
 export interface UseRoom<C> {
@@ -19,10 +29,15 @@ export interface UseRoom<C> {
   state: RoomState<C> | null;
   /** Host: open invites. */
   invites: Invite[];
-  /** Guest: the reply code for the host. */
+  /** Host: the 4-digit code guests type to join. Null for guests and before hosting. */
+  roomCode: RoomCode | null;
+  /** Guest: the reply code for the host (copy-and-paste joining). */
   replyCode: string | null;
+  /** Opens a room and registers a 4-digit code for it. The copy-and-paste invites also work. */
   host(name: string): void;
-  /** Reads the host's invite code and resolves once the reply code is ready. */
+  /** Joins with a 4-digit room code. Resolves once in the room; rejects with a readable message. */
+  joinByCode(name: string, code: string): Promise<void>;
+  /** Copy-and-paste joining: reads the host's invite code and resolves once the reply code is ready. */
   join(name: string, inviteCode: string): Promise<void>;
   createInvite(): Promise<Invite>;
   acceptReply(code: string): Promise<void>;
@@ -51,7 +66,7 @@ export function useRoom<C>(app: string, options?: RtcOptions): UseRoom<C> {
     if (!s) return;
     s.room.leave();
     s.invites?.closeAll();
-    s.closeLink?.();
+    for (const close of s.closers.splice(0)) close();
   }, []);
 
   // Leave when the component goes away, and tell the others when the tab closes.
@@ -69,7 +84,39 @@ export function useRoom<C>(app: string, options?: RtcOptions): UseRoom<C> {
       end(sessionRef.current);
       const r = Room.host<C>(name);
       const invites = new HostInvites(app, (ch) => r.addPeer(ch), optionsRef.current);
-      setSession({ room: r, invites });
+      const closers: (() => void)[] = [];
+      setSession({ room: r, invites, roomCode: { status: 'registering' }, closers });
+      const current = () => sessionRef.current?.room === r && r.state.status !== 'closed';
+      const setCode = (roomCode: RoomCode) => setSession((s) => (s?.room === r ? { ...s, roomCode } : s));
+      hostWithCode(app, (ch) => r.addPeer(ch), optionsRef.current).then(
+        (hosted) => {
+          if (!current()) return hosted.close();
+          closers.push(hosted.close);
+          setCode({ status: 'ready', code: hosted.code });
+        },
+        (e: unknown) => {
+          if (!current()) return;
+          setCode({
+            status: 'failed',
+            error: e instanceof Error ? e.message : 'Could not get a room code.',
+            unreachable: e instanceof BrokerError && e.unreachable,
+          });
+        },
+      );
+    },
+    [app, end],
+  );
+
+  const joinByCode = useCallback(
+    async (name: string, raw: string) => {
+      const code = parseRoomCode(raw);
+      if (!code) throw new BrokerError(`Enter the ${ROOM_CODE_LENGTH}-digit room code from the host.`);
+      end(sessionRef.current);
+      setSession(null);
+      const joined = await joinWithCode(app, code, optionsRef.current);
+      const r = Room.guest<C>(name);
+      r.attachHost(joined.channel);
+      setSession({ room: r, closers: [joined.close] });
     },
     [app, end],
   );
@@ -83,7 +130,7 @@ export function useRoom<C>(app: string, options?: RtcOptions): UseRoom<C> {
         (ch) => r.attachHost(ch),
         (e: unknown) => r.fail(e instanceof Error ? e.message : 'Could not connect.'),
       );
-      setSession({ room: r, replyCode: link.code, closeLink: link.close });
+      setSession({ room: r, replyCode: link.code, closers: [link.close] });
     },
     [app, end],
   );
@@ -111,8 +158,10 @@ export function useRoom<C>(app: string, options?: RtcOptions): UseRoom<C> {
     room,
     state,
     invites,
+    roomCode: session?.roomCode ?? null,
     replyCode: session?.replyCode ?? null,
     host,
+    joinByCode,
     join,
     createInvite,
     acceptReply,

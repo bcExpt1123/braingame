@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { readJSON, writeJSON } from '../storage/localStore';
+import { ROOM_CODE_LENGTH } from './broker';
 import { MAX_NAME_LENGTH } from './protocol';
 import type { UseRoom } from './useRoom';
 import { isWebRtcSupported } from './webrtc';
@@ -41,6 +42,67 @@ function CopyBox({ code, label }: { code: string; label: string }) {
         {copied ? 'Copied ✓' : 'Copy'}
       </button>
     </div>
+  );
+}
+
+/** The host's 4-digit room code, big, with a copy button. */
+function RoomCodeView({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* the code is short enough to read out */
+    }
+  };
+  return (
+    <div className="mp-roomcode">
+      <span className="muted small">Room code</span>
+      <strong className="mono" aria-label={`Room code ${code.split('').join(' ')}`}>{code}</strong>
+      <button type="button" className="btn small" onClick={copy}>{copied ? 'Copied ✓' : 'Copy'}</button>
+    </div>
+  );
+}
+
+/** Join with a 4-digit room code. */
+function CodeJoin({ onJoin }: { onJoin: (code: string) => Promise<void> }) {
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await onJoin(code);
+    } catch (e) {
+      setError(errorText(e));
+      setBusy(false);
+    }
+  };
+  return (
+    <form
+      className="mp-codejoin"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit();
+      }}
+    >
+      <input
+        className="mono"
+        value={code}
+        onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, ROOM_CODE_LENGTH))}
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder={'0'.repeat(ROOM_CODE_LENGTH)}
+        aria-label="Room code"
+      />
+      <button className="btn primary" disabled={busy || code.length !== ROOM_CODE_LENGTH}>
+        {busy ? 'Joining…' : 'Join'}
+      </button>
+      {error && <p className="mp-error" role="alert">{error}</p>}
+    </form>
   );
 }
 
@@ -112,13 +174,17 @@ export function RoomLobby<C>({ mp, onStart, startNote, children }: Props<C>) {
           </section>
           <section>
             <h3>Join a room</h3>
-            <p className="muted small">Paste the invite code the host sent you.</p>
-            <PasteBox label="Invite code" button="Join" onSubmit={(code) => mp.join(name, code)} />
+            <p className="muted small">Type the {ROOM_CODE_LENGTH}-digit room code from the host.</p>
+            <CodeJoin onJoin={(code) => mp.joinByCode(name, code)} />
+            <details className="mp-fallback">
+              <summary className="small">Got a long invite code instead?</summary>
+              <PasteBox label="Invite code" button="Join" onSubmit={(code) => mp.join(name, code)} />
+            </details>
           </section>
         </div>
         <p className="muted small">
-          Players connect directly to each other (peer to peer). There's no server, so codes are passed by hand: send them
-          over chat, email or anything else.
+          Room codes go through the free public PeerJS server, which only introduces the players. After that, the game
+          runs directly between your browsers (peer to peer).
         </p>
       </div>
     );
@@ -185,26 +251,41 @@ export function RoomLobby<C>({ mp, onStart, startNote, children }: Props<C>) {
 
       {isHost ? (
         <>
-          <div className="mp-invites">
-            <button className="btn" onClick={invite} disabled={inviting}>
-              {inviting ? 'Making invite…' : '+ Invite a player'}
-            </button>
-            {inviteError && <p className="mp-error" role="alert">{inviteError}</p>}
-            {mp.invites.map((inv) => (
-              <div key={inv.id} className="mp-invite">
-                <div className="mp-invite-head">
-                  <span className="small">
-                    {inv.status === 'waiting' ? 'Send this invite code to one player:' : 'Reply received, connecting…'}
-                  </span>
-                  <button className="btn small" onClick={() => mp.cancelInvite(inv.id)}>Cancel</button>
+          {mp.roomCode?.status === 'ready' && (
+            <>
+              <RoomCodeView code={mp.roomCode.code} />
+              <p className="muted small">Players choose Online, type this code and press Join. Anyone can join while the room is open.</p>
+            </>
+          )}
+          {mp.roomCode?.status === 'registering' && <p className="muted small mp-wait">Getting a room code</p>}
+          {mp.roomCode?.status === 'failed' && (
+            <p className="mp-error" role="alert">
+              {mp.roomCode.error} {mp.roomCode.unreachable ? 'Use the invite codes below instead: they need no server.' : ''}
+            </p>
+          )}
+          <details className="mp-fallback" open={mp.roomCode?.status === 'failed' || mp.invites.length > 0}>
+            <summary className="small">Connect without the code server (long invite codes)</summary>
+            <div className="mp-invites">
+              <button className="btn" onClick={invite} disabled={inviting}>
+                {inviting ? 'Making invite…' : '+ Invite a player'}
+              </button>
+              {inviteError && <p className="mp-error" role="alert">{inviteError}</p>}
+              {mp.invites.map((inv) => (
+                <div key={inv.id} className="mp-invite">
+                  <div className="mp-invite-head">
+                    <span className="small">
+                      {inv.status === 'waiting' ? 'Send this invite code to one player:' : 'Reply received, connecting…'}
+                    </span>
+                    <button className="btn small" onClick={() => mp.cancelInvite(inv.id)}>Cancel</button>
+                  </div>
+                  {inv.status === 'waiting' && <CopyBox code={inv.code} label="Invite code" />}
                 </div>
-                {inv.status === 'waiting' && <CopyBox code={inv.code} label="Invite code" />}
-              </div>
-            ))}
-            {mp.invites.some((i) => i.status === 'waiting') && (
-              <PasteBox label="Paste a player's reply code here" button="Connect" onSubmit={mp.acceptReply} />
-            )}
-          </div>
+              ))}
+              {mp.invites.some((i) => i.status === 'waiting') && (
+                <PasteBox label="Paste a player's reply code here" button="Connect" onSubmit={mp.acceptReply} />
+              )}
+            </div>
+          </details>
           {onStart && (
             <div className="mp-start">
               <button className="btn primary big" onClick={onStart} disabled={guests.length === 0}>
