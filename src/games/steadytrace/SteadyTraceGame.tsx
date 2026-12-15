@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board } from './Board';
-import { advance, createGame, distanceRatio, finishRound, isOver, LEAD_MS, moveDot, STREAK_BLOCK_MS, summarize, type SteadyTraceState, type TraceEvent } from './engine';
+import { advance, createGame, distanceRatio, dotSpeed, finishRound, isOver, LEAD_MS, moveDot, STREAK_BLOCK_MS, summarize, type SteadyTraceState, type TraceEvent } from './engine';
 import { prefersReducedMotion } from './motion';
 import { ARENA_H, ARENA_W, type SteadyTraceSettings } from './settings';
 import './steadytrace.css';
@@ -95,7 +95,7 @@ export function SteadyTraceGame({ settings, status, log, setStats, finish }: Gam
           dx += ARROWS[k][0];
           dy += ARROWS[k][1];
         }
-        dotRef.current = moveDot(dotRef.current, Math.sign(dx), Math.sign(dy), dt);
+        dotRef.current = moveDot(dotRef.current, Math.sign(dx), Math.sign(dy), dt, dotSpeed(settings));
         cursorRef.current = dotRef.current;
         setCursor(dotRef.current);
       }

@@ -24,6 +24,10 @@ describe('steady trace score', () => {
     expect(difficultyMultiplier(hard, true)).toBe(1.3);
     expect(difficultyMultiplier(normalizeSettings({}))).toBe(1.15);
     expect(computeScore(hard, { onTargetSec: 10, streakBlocks: 0, capped: false }).total).toBe(169);
+    const hardest = normalizeSettings({ size: 'smallest', speed: 'fastest' });
+    expect(difficultyMultiplier(hardest)).toBe(2.56);
+    expect(difficultyMultiplier(hardest, true)).toBe(1.6);
+    expect(difficultyMultiplier(normalizeSettings({ size: 'smaller', speed: 'faster' }))).toBe(2.1);
   });
   it('reads finish stats', () => {
     const out = score(normalizeSettings({}), { result: 'won', durationMs: 60_000, stats: { onTargetSec: 30, streakBlocks: 2, speedCapped: 'yes' } });

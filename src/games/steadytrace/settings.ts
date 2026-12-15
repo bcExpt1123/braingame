@@ -6,6 +6,8 @@ export const RING_SIZES = [
   { id: 'large', label: 'Large', radius: 44 },
   { id: 'medium', label: 'Medium', radius: 36 },
   { id: 'small', label: 'Small', radius: 28 },
+  { id: 'smaller', label: 'Smaller', radius: 22 },
+  { id: 'smallest', label: 'Smallest', radius: 16 },
 ] as const;
 export type RingSizeId = (typeof RING_SIZES)[number]['id'];
 
@@ -14,6 +16,8 @@ export const SPEEDS = [
   { id: 'slow', label: 'Slow', unitsPerSec: 45 },
   { id: 'medium', label: 'Medium', unitsPerSec: 65 },
   { id: 'fast', label: 'Fast', unitsPerSec: 90 },
+  { id: 'faster', label: 'Faster', unitsPerSec: 115 },
+  { id: 'fastest', label: 'Fastest', unitsPerSec: 145 },
 ] as const;
 export type SpeedId = (typeof SPEEDS)[number]['id'];
 

@@ -26,8 +26,10 @@ export const STAGE_SHRINK = 0.94;
 export const RING_FLOOR = 0.7;
 /** With reduced motion on, the ring never goes faster than this (units/s). */
 export const REDUCED_MOTION_MAX_SPEED = 45;
-/** Speed of the arrow-key dot, units/s: always faster than the ring. */
+/** Speed of the arrow-key dot, units/s, at the slower settings; see dotSpeed. */
 export const DOT_SPEED = 220;
+/** The arrow-key dot is always at least this many times the ring's top cruise speed. */
+export const DOT_SPEED_RATIO = 1.5;
 /** Each full block of this length in one unbroken streak earns a bonus. */
 export const STREAK_BLOCK_MS = 5000;
 /** Distances further than this share of the radius count as this much (so leaving the board doesn't swamp the average). */
@@ -294,11 +296,16 @@ export function finishRound(state: SteadyTraceState): { state: SteadyTraceState;
   return { state: endStreak(state, events), events };
 }
 
-/** Moves the arrow-key dot by its direction (-1, 0 or 1 on each axis) for dtMs, inside the arena. */
-export function moveDot(dot: { x: number; y: number }, dx: number, dy: number, dtMs: number): { x: number; y: number } {
+/** Speed of the arrow-key dot for these settings, units/s: DOT_SPEED, or more at the faster speeds so it always outruns the ring. */
+export function dotSpeed(settings: SteadyTraceSettings): number {
+  return Math.max(DOT_SPEED, Math.ceil(stageParams(settings, MAX_STAGE).speed * DOT_SPEED_RATIO));
+}
+
+/** Moves the arrow-key dot by its direction (-1, 0 or 1 on each axis) for dtMs at `speed` units/s, inside the arena. */
+export function moveDot(dot: { x: number; y: number }, dx: number, dy: number, dtMs: number, speed = DOT_SPEED): { x: number; y: number } {
   const len = Math.hypot(dx, dy);
   if (!len) return dot;
-  const step = (DOT_SPEED * dtMs) / 1000 / len;
+  const step = (speed * dtMs) / 1000 / len;
   return { x: clamp(dot.x + dx * step, 0, ARENA_W), y: clamp(dot.y + dy * step, 0, ARENA_H) };
 }
 
