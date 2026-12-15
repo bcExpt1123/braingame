@@ -2,9 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.31.0] - 2026-12-16
 
 ### Added
+- **Schulte Table multiplayer**: a Solo / Local versus / Online picker on the game page. Solo play, scoring and logs are unchanged; multiplayer rounds aren't scored or logged.
+  - **Local versus**: two copies of the same board side by side on one computer, a 3-second countdown, and the first to find every value wins. Player 1 plays with W A S D + Space or F, player 2 with the arrow keys + Enter or L (or the number pad); two keyboards work too, and so do taps on a tablet. Keeps a win count, with a Rematch button.
+  - **Online**: race 2 or more friends over WebRTC, peer to peer. The host gets a 4-digit room code for guests to type in; if the code server can't be reached, copy-and-paste codes work with no server at all. Everyone gets the host's board from a shared seed, then a countdown, live standings and a final ranking. A player who leaves doesn't end the round for the others.
+  - The multiplayer rooms live in a reusable module (`src/core/multiplayer`) that other games can opt into, and they are only downloaded when a multiplayer mode is picked.
 - **Typing** (Speed): type what is shown as fast and as accurately as you can before time runs out. Numbers, English, Chinese (typed as pinyin) or Japanese (typed as romaji).
   - Modes: single keys (digits, letters, hanzi or kana); for numbers also **sequences**, runs of 6–10 digits with no symbols or spaces (e.g. `4071938`); words (figures such as `-27`, `3.14`, `1,500`, `07:45`, `45%` for numbers), or sentences (lines of figures for numbers). Rounds of 30, 60 or 120 s.
   - Chinese shows each character with its pinyin; Japanese shows kana with romaji, and the usual kanji spelling above words and sentences. The part of the spelling you have typed lights up as you go.
@@ -453,6 +457,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.31.0]: https://github.com/bcExpt1123/braingame/compare/v1.30.0...v1.31.0
 [1.30.0]: https://github.com/bcExpt1123/braingame/compare/v1.29.0...v1.30.0
 [1.29.0]: https://github.com/bcExpt1123/braingame/compare/v1.28.0...v1.29.0
 [1.28.0]: https://github.com/bcExpt1123/braingame/compare/v1.27.0...v1.28.0
