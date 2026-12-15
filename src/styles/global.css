@@ -95,6 +95,8 @@ button, input, select { font: inherit; color: inherit; }
 .topnav a { text-decoration: none; padding: 6px 12px; border-radius: 999px; color: var(--muted); transition: background .2s, color .2s; }
 .topnav a:hover { color: var(--text); }
 .topnav a.active { color: var(--text); background: var(--bg-sunk); }
+.topnav .github { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 480px) { .topnav .github span { display: none; } }
 .topnav .brand { font-weight: 700; color: var(--text); background: none !important; }
 
 /* ---------- buttons / chips / fields ---------- */
@@ -172,6 +174,9 @@ fieldset:disabled .segmented label { cursor: not-allowed; opacity: .6; }
 /* ---------- home ---------- */
 .hero { padding: 24px 0 8px; animation: rise .5s ease both; }
 .hero h1 { font-size: 2.2rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-link { margin-top: 8px; }
+.hero-link a { color: var(--accent); text-decoration: none; }
+.hero-link a:hover { text-decoration: underline; }
 .search input { font-size: 1.05rem; padding: 12px 14px; border-radius: 12px; }
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
 .game-card {

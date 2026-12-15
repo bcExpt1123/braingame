@@ -1,0 +1,44 @@
+name: New game idea
+description: Suggest a new brain game
+title: "[Game]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Game name
+      placeholder: e.g. Color Match
+    validations:
+      required: true
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Category
+      options:
+        - Memory
+        - Attention
+        - Logic
+        - Math
+        - Language
+        - Speed
+        - Spatial
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: how-to-play
+    attributes:
+      label: How it plays
+      description: Describe the rules, what the player does, and how a round ends.
+    validations:
+      required: true
+  - type: textarea
+    id: scoring
+    attributes:
+      label: Scoring and difficulty
+      description: How is it scored? What makes it harder as the player improves?
+  - type: textarea
+    id: extra
+    attributes:
+      label: Sketches or references
+      description: Drawings, screenshots or links that help explain the idea.
