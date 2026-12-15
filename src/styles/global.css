@@ -148,6 +148,7 @@ select, input[type='number'], input[type='search'] {
 select:focus, input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 input[type='range'] { accent-color: var(--accent); width: 100%; }
 .segmented { display: flex; flex-wrap: wrap; gap: 4px; background: var(--bg-sunk); padding: 4px; border-radius: 12px; }
+.play-modes { justify-self: start; }
 .segmented label { padding: 6px 12px; border-radius: 9px; cursor: pointer; font-size: .9rem; transition: background .2s, color .2s, box-shadow .2s; }
 .segmented label.active { background: var(--bg-elev); box-shadow: var(--shadow); color: var(--accent); font-weight: 600; }
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }

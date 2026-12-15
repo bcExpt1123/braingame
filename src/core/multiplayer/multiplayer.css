@@ -1,0 +1,54 @@
+/* ---------- Multiplayer (shared by all games) ---------- */
+.mp-lobby { display: grid; gap: 14px; animation: rise .3s ease both; }
+.mp-lobby h3 { margin: 0; font-size: 1rem; }
+.mp-lobby textarea {
+  width: 100%; box-sizing: border-box; resize: vertical; padding: 8px 10px;
+  font: .8rem/1.35 var(--mono); word-break: break-all;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-sunk); color: var(--text);
+}
+.mp-lobby textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mp-name { max-width: 280px; }
+.mp-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.mp-choices section { display: grid; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.mp-choices p { margin: 0; }
+.mp-choices .btn { justify-self: start; }
+.mp-code, .mp-paste { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+.mp-paste .mp-error { grid-column: 1 / -1; }
+.mp-error { margin: 0; color: var(--danger); font-size: .85rem; }
+.mp-wait::after { content: ''; display: inline-block; width: 1.2em; animation: mp-dots 1.2s steps(4) infinite; overflow: hidden; vertical-align: bottom; }
+@keyframes mp-dots { from { width: 0; } to { width: 1.2em; } }
+.mp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mp-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mp-players li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--bg-sunk); animation: slide-in .25s ease both; }
+.mp-players li.self { outline: 1px solid var(--accent); }
+.mp-name-text { font-weight: 600; }
+.mp-players .chip { margin-left: auto; }
+.chip.mp-ready { background: var(--match-bg); color: var(--match-text); border-color: transparent; }
+.mp-invites { display: grid; gap: 10px; }
+.mp-invites > .btn { justify-self: start; }
+.mp-invite { display: grid; gap: 6px; padding: 10px; border: 1px dashed var(--border); border-radius: 12px; }
+.mp-invite-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mp-start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.mp-start > div { flex-basis: 100%; }
+
+/* Race standings / results */
+.mp-standings { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: rank; }
+.mp-standings li {
+  display: grid; grid-template-columns: 2em 1fr auto; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 10px; background: var(--bg-sunk); counter-increment: rank;
+  transition: background .3s;
+}
+.mp-standings li::before { content: counter(rank); font-weight: 700; color: var(--muted); text-align: center; }
+.mp-standings li.self { outline: 1px solid var(--accent); }
+.mp-standings li.done { background: var(--match-bg); color: var(--match-text); }
+.mp-standings li.done:first-child::before { content: '🏆'; }
+.mp-standings li.left { opacity: .5; }
+.mp-standings .mp-bar { grid-column: 2 / -1; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.mp-standings .mp-bar > i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+
+/* Countdown over a board */
+.mp-countdown {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 2;
+  background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); border-radius: var(--radius);
+}
+.mp-countdown span { font-size: 4rem; font-weight: 800; color: var(--accent); animation: target-in .5s cubic-bezier(.3,1.6,.5,1) both; }
