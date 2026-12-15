@@ -5,6 +5,7 @@ import {
   createGame,
   distanceRatio,
   DOT_SPEED,
+  dotSpeed,
   finishRound,
   inLead,
   isOver,
@@ -46,6 +47,8 @@ describe('settings', () => {
     expect(normalizeSettings({ size: 'small', speed: 'fast', durationSec: 90, control: 'keys' })).toEqual({ size: 'small', speed: 'fast', durationSec: 90, control: 'keys' });
     expect(normalizeSettings({ size: 'tiny', speed: 9, durationSec: 45, control: 'mind' })).toEqual(settings);
     expect(describeSettings(normalizeSettings({ size: 'small', speed: 'slow', durationSec: 30, control: 'keys' }))).toBe('small ring · slow · 30 s · arrow keys');
+    expect(normalizeSettings({ size: 'smallest', speed: 'fastest' })).toMatchObject({ size: 'smallest', speed: 'fastest' });
+    expect(describeSettings(normalizeSettings({ size: 'smaller', speed: 'faster' }))).toBe('smaller ring · faster · 60 s');
   });
 });
 
@@ -65,7 +68,9 @@ describe('stages', () => {
     expect(stageParams(settings, MAX_STAGE).radius).toBeGreaterThanOrEqual(44 * RING_FLOOR);
   });
   it('cap the speed with reduced motion', () => {
-    for (let st = 0; st <= MAX_STAGE; st++) expect(stageParams(normalizeSettings({ speed: 'fast' }), st, true).speed).toBeLessThanOrEqual(REDUCED_MOTION_MAX_SPEED);
+    for (const speed of ['fast', 'fastest'] as const) {
+      for (let st = 0; st <= MAX_STAGE; st++) expect(stageParams(normalizeSettings({ speed }), st, true).speed).toBeLessThanOrEqual(REDUCED_MOTION_MAX_SPEED);
+    }
   });
 });
 
@@ -94,8 +99,8 @@ describe('advance', () => {
   });
 
   it('keeps the ring inside the arena and moving smoothly for a whole round at every speed', () => {
-    for (const speed of ['slow', 'medium', 'fast'] as const) {
-      for (const size of ['large', 'small'] as const) {
+    for (const speed of ['slow', 'medium', 'fast', 'faster', 'fastest'] as const) {
+      for (const size of ['large', 'small', 'smallest'] as const) {
         const cfg = normalizeSettings({ speed, size });
         const rng = seededRng(11);
         let s = createGame(cfg, rng);
@@ -248,7 +253,14 @@ describe('moveDot', () => {
     expect(moveDot({ x: 5, y: 5 }, -1, -1, 1000)).toEqual({ x: 0, y: 0 });
     expect(moveDot({ x: 5, y: 5 }, 0, 0, 1000)).toEqual({ x: 5, y: 5 });
   });
-  it('is faster than the ring ever goes', () => {
+  it('is faster than the ring ever goes, at every speed', () => {
     expect(DOT_SPEED).toBeGreaterThan(stageParams(normalizeSettings({ speed: 'fast' }), MAX_STAGE).speed * 1.4);
+    for (const speed of ['slow', 'medium', 'fast', 'faster', 'fastest'] as const) {
+      const cfg = normalizeSettings({ speed });
+      expect(dotSpeed(cfg)).toBeGreaterThanOrEqual(DOT_SPEED);
+      expect(dotSpeed(cfg)).toBeGreaterThan(stageParams(cfg, MAX_STAGE).speed * 1.4);
+    }
+    expect(dotSpeed(normalizeSettings({ speed: 'fast' }))).toBe(DOT_SPEED);
+    expect(moveDot({ x: 0, y: 100 }, 1, 0, 1000, 300)).toEqual({ x: 300, y: 100 });
   });
 });

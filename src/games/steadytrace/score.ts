@@ -8,8 +8,8 @@ export const POINTS_PER_SEC = 10;
 /** Points for each full 5 s of one unbroken streak. */
 export const STREAK_BLOCK_POINTS = 15;
 
-export const SIZE_MULTIPLIER: Record<RingSizeId, number> = { large: 1, medium: 1.15, small: 1.3 };
-export const SPEED_MULTIPLIER: Record<SpeedId, number> = { slow: 1, medium: 1.15, fast: 1.3 };
+export const SIZE_MULTIPLIER: Record<RingSizeId, number> = { large: 1, medium: 1.15, small: 1.3, smaller: 1.45, smallest: 1.6 };
+export const SPEED_MULTIPLIER: Record<SpeedId, number> = { slow: 1, medium: 1.15, fast: 1.3, faster: 1.45, fastest: 1.6 };
 
 /** With reduced motion the speed is capped, so the speed setting earns nothing extra. */
 export function difficultyMultiplier(s: SteadyTraceSettings, capped = false): number {
@@ -49,7 +49,7 @@ export function scoringRules(s: SteadyTraceSettings): string[] {
     `${POINTS_PER_SEC} points for every second your pointer (or dot) is inside the ring.`,
     `Streak bonus: ${STREAK_BLOCK_POINTS} more for every full ${STREAK_BLOCK_MS / 1000} s you stay inside without slipping out.`,
     'Every 10 s the ring speeds up, shrinks a little and changes course more often.',
-    `Difficulty multiplier: medium ring ×${SIZE_MULTIPLIER.medium}, small ×${SIZE_MULTIPLIER.small}; medium speed ×${SPEED_MULTIPLIER.medium}, fast ×${SPEED_MULTIPLIER.fast} (this round: ×${difficultyMultiplier(s)}).`,
+    `Difficulty multiplier: medium ring ×${SIZE_MULTIPLIER.medium}, small ×${SIZE_MULTIPLIER.small}, smaller ×${SIZE_MULTIPLIER.smaller}, smallest ×${SIZE_MULTIPLIER.smallest}; medium speed ×${SPEED_MULTIPLIER.medium}, fast ×${SPEED_MULTIPLIER.fast}, faster ×${SPEED_MULTIPLIER.faster}, fastest ×${SPEED_MULTIPLIER.fastest} (this round: ×${difficultyMultiplier(s)}).`,
     `With reduced motion on, the ring never goes faster than ${REDUCED_MOTION_MAX_SPEED} units/s and the speed multiplier is ×1.`,
   ];
 }
