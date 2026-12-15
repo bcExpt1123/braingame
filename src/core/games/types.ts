@@ -67,6 +67,17 @@ export interface GameDefinition<S> {
   preload?: () => Promise<unknown>;
   /** Optional readable text for a log event; return null to use the default. */
   formatEvent?: (event: LogEvent) => string | null;
+  /**
+   * Opt in to the shell's keyboard shortcuts (New, Pause, Stop, Settings, …) and list the
+   * game's own keys in the shortcuts panel. Leave out for games that bind those keys themselves.
+   */
+  keyboard?: { keys: KeyHint[] };
+}
+
+/** One line of the keyboard shortcuts panel, e.g. { keys: ['Enter', 'Space'], action: 'Pick cell' }. */
+export interface KeyHint {
+  keys: string[];
+  action: string;
 }
 
 export type AnyGameDefinition = GameDefinition<any>;

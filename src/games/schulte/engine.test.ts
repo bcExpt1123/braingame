@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSequence, createGame, tap } from './engine';
+import { buildSequence, centreCell, createGame, moveCursor, tap } from './engine';
 import { normalizeSettings } from './settings';
 
 describe('buildSequence', () => {
@@ -50,5 +50,31 @@ describe('tap', () => {
     const again = tap(s, i);
     expect(again.outcome).toBe('ignored');
     expect(again.state.errors).toBe(0);
+  });
+});
+
+describe('keyboard cursor', () => {
+  it('starts on the centre cell', () => {
+    expect(centreCell(5)).toBe(12);
+    expect(centreCell(3)).toBe(4);
+    expect(centreCell(4)).toBe(10);
+  });
+  it('moves with the arrows and wraps at the edges', () => {
+    // 3×3: 0 1 2 / 3 4 5 / 6 7 8
+    expect(moveCursor(4, 3, 'ArrowUp')).toBe(1);
+    expect(moveCursor(4, 3, 'ArrowDown')).toBe(7);
+    expect(moveCursor(4, 3, 'ArrowLeft')).toBe(3);
+    expect(moveCursor(4, 3, 'ArrowRight')).toBe(5);
+    expect(moveCursor(1, 3, 'ArrowUp')).toBe(7);
+    expect(moveCursor(7, 3, 'ArrowDown')).toBe(1);
+    expect(moveCursor(3, 3, 'ArrowLeft')).toBe(5);
+    expect(moveCursor(5, 3, 'ArrowRight')).toBe(3);
+  });
+  it('jumps to the row ends with Home / End', () => {
+    expect(moveCursor(4, 3, 'Home')).toBe(3);
+    expect(moveCursor(4, 3, 'End')).toBe(5);
+  });
+  it('ignores other keys', () => {
+    expect(moveCursor(4, 3, 'Enter')).toBeNull();
   });
 });

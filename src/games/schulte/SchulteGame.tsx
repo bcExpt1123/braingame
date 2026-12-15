@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { usePausableClock } from '../../core/session/usePausableClock';
 import { mean, round } from '../../core/trials/stats';
 import { Board } from './Board';
-import { createGame, tap, target } from './engine';
+import { centreCell, createGame, tap, target } from './engine';
 import type { SchulteSettings } from './settings';
 import './schulte.css';
 
@@ -18,6 +18,27 @@ export function SchulteGame({ settings, status, log, setStats, finish }: GamePro
   const rts = useRef<number[]>([]);
   const logged = useRef(false);
   const total = state.sequence.length;
+
+  // Keyboard cursor: starts on the centre (the fixation point) and stays put after a pick.
+  const [cursor, setCursor] = useState(() => centreCell(settings.size));
+  const wrapRef = useRef<HTMLDivElement>(null);
+  /** Set by a keyboard pick, so focus comes back if the board was rebuilt (shuffle mode re-keys it on every hit). */
+  const refocus = useRef(false);
+  const focusCursor = useCallback(() => {
+    wrapRef.current?.querySelector<HTMLElement>('.sch-cell[tabindex="0"]')?.focus({ preventScroll: true });
+  }, []);
+
+  // On start and resume, put focus on the board so play can begin from the keyboard.
+  // (Focus set from code after a mouse click shows no focus ring, so mouse play looks unchanged.)
+  useEffect(() => {
+    if (status === 'running') focusCursor();
+  }, [status, focusCursor]);
+
+  useLayoutEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    if (!wrapRef.current?.contains(document.activeElement)) focusCursor();
+  }, [state, focusCursor]);
 
   useEffect(() => {
     if (status === 'running' && !logged.current) {
@@ -42,6 +63,8 @@ export function SchulteGame({ settings, status, log, setStats, finish }: GamePro
       const want = target(prev);
       const r = tap(prev, index);
       if (r.outcome === 'ignored') return;
+      setCursor(index);
+      if (wrapRef.current?.contains(document.activeElement)) refocus.current = true;
       stateRef.current = r.state;
       setState(r.state);
       // After a reshuffle the tapped cell holds a different value, so a hit flash there would
@@ -80,11 +103,11 @@ export function SchulteGame({ settings, status, log, setStats, finish }: GamePro
   );
 
   return (
-    <div className="sch-wrap">
+    <div className="sch-wrap" ref={wrapRef}>
       <div className="sch-prompt" aria-live="polite">
         {status === 'finished' ? 'Done!' : <>Find <strong key={state.next}>{target(state)}</strong></>}
       </div>
-      <Board state={state} markFound={settings.markFound} flash={flash} onTap={onTap} />
+      <Board state={state} markFound={settings.markFound} flash={flash} onTap={onTap} cursor={cursor} onCursor={setCursor} />
     </div>
   );
 }
