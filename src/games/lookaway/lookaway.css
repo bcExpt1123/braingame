@@ -1,0 +1,62 @@
+/* ---------- Look Away ---------- */
+.la-board { --la-cue: #ffd24a; --la-toward: var(--accent); --la-away: #e8743b; width: min(680px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.la-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.la-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.la-stage {
+  position: relative; width: 100%; padding: 30px 8px 40px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); user-select: none; -webkit-user-select: none;
+}
+.la-field { display: block; width: 100%; aspect-ratio: 400 / 160; }
+.la-fix path { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+.la-box { fill: var(--bg-sunk); stroke: var(--border); stroke-width: 2; }
+/* No transition: the cue must be fully on in its first frame and gone in the next phase's. */
+.la-box.is-cue { fill: var(--la-cue); stroke: var(--la-cue); }
+.la-arrow, .la-mask path { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.la-mask path { stroke-width: 2.2; }
+.la-reveal { animation: fade .15s ease both; }
+.la-reveal.is-correct { stroke: var(--success); }
+.la-reveal.is-wrong { stroke: var(--danger); }
+.la-reveal.is-timeout { stroke: var(--warning); }
+.la-rule {
+  position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: .95rem; letter-spacing: .01em;
+}
+.la-tip { margin: -18px 0 4px; padding: 0 12px; text-align: center; font-weight: 600; font-size: .9rem; color: var(--muted); }
+.la-rule.is-toward { color: var(--la-toward); }
+.la-rule.is-away { color: var(--la-away); }
+.la-status { position: absolute; left: 0; right: 0; bottom: 10px; padding: 0 12px; text-align: center; min-height: 1.6em; font-weight: 700; }
+.la-feedback { font-size: 1.05rem; animation: fade .15s ease both; }
+.la-feedback.is-correct { color: var(--success); font-variant-numeric: tabular-nums; animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.la-feedback.is-wrong { color: var(--danger); }
+.la-feedback.is-timeout { color: var(--warning); }
+.la-nudge { color: var(--warning); display: inline-block; animation: shake .3s ease both; }
+.la-done { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; padding: 12px; border-radius: var(--radius); background: color-mix(in srgb, var(--match-bg) 75%, transparent); }
+.la-done strong { font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.la-pad {
+  display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 48px); gap: 6px;
+  grid-template-areas: ". up ." "left down right";
+}
+.la-btn { padding: 0; font-size: 1.4rem; font-weight: 800; touch-action: manipulation; }
+.la-btn.is-up { grid-area: up; }
+.la-btn.is-down { grid-area: down; }
+.la-btn.is-left { grid-area: left; }
+.la-btn.is-right { grid-area: right; }
+.la-chart { width: 100%; margin: 0; display: grid; gap: 4px; justify-items: center; }
+.la-chart svg { width: 100%; height: 72px; border-radius: 8px; background: var(--bg-sunk); }
+.la-chart-line { fill: none; stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: .55; }
+.la-chart-line.is-toward { stroke: var(--la-toward); }
+.la-chart-line.is-away { stroke: var(--la-away); }
+.la-chart-dot { transform-box: fill-box; transform-origin: center; }
+.la-chart-dot.is-correct { fill: var(--success); }
+.la-chart-dot.is-wrong { fill: var(--danger); }
+.la-chart-dot.is-timeout { fill: var(--warning); }
+.la-key { font-weight: 700; }
+.la-key.is-toward { color: var(--la-toward); }
+.la-key.is-away { color: var(--la-away); }
+.la-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps along the chart. */
+.la-board.is-won .la-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.la-board.is-won .la-progress span { background: var(--success); }
+.la-board.is-won .la-chart-dot { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
