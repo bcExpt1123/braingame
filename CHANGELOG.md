@@ -14,6 +14,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 30 per right press + a speed bonus from the median (par 300 ms with one light, 400 / 450 / 500 ms with 2 / 3 / 4; −50% to +100%) − 20 per false start − 30 per wrong light − 10 per miss. × 1.1 / 1.2 / 1.3 for 2 / 3 / 4 lights.
   - Full keyboard play, with the game's keys in the shortcuts panel.
   - Win animation at the end: the stage glows and light sweeps along the chart.
+- **Target Tap** (Speed): round targets pop up at random spots and shrink away. Tap or click each one before it's gone. Trains hand-eye coordination and aiming speed.
+  - Large, medium or small targets; 30 or 60 s rounds; optional decoys (red ✕ targets you must not hit, about 1 in 4 once a real target is up).
+  - Adaptive: every 4 hits in a row raise the level, so targets get smaller, live shorter, come quicker and appear farther from the last one (15 levels). Letting a target shrink away lowers the level.
+  - Targets shrink to a quarter of their size over their life, and a hit counts against the current size. Up to 3 on the board at once, never overlapping.
+  - Works with mouse, touch and pen. Hits register on pointer-down, and touch gets a little extra hit area.
+  - Each hit logs its time, how close to the center it was, and the target's distance and width (for Fitts' law). The summary shows hits, hits per second, accuracy, average time to hit, center accuracy and the top level.
+  - Scored at 20 per hit + up to 10 for hitting dead center + 30 per level above 1 at the highest level reached − 30 per decoy − 5 per tap on empty space − 5 per target let go. × 1.15 medium, × 1.3 small, × 1.1 with decoys.
+  - Pause freezes the clock and hides the targets. The shell's keyboard shortcuts work (N, P, X, …).
+  - Win animation at the end: the arena glows and light sweeps over every spot you hit.
 
 ## [1.29.0] - 2026-12-15
 
