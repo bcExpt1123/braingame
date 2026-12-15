@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.30.0] - 2026-12-15
 
 ### Added
 - **Reaction Lights** (Speed): press the moment a light comes on, or press the key for the one of several lights that comes on. Trains simple and choice reaction time.
@@ -410,6 +410,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.30.0]: https://github.com/bcExpt1123/braingame/compare/v1.29.0...v1.30.0
 [1.29.0]: https://github.com/bcExpt1123/braingame/compare/v1.28.0...v1.29.0
 [1.28.0]: https://github.com/bcExpt1123/braingame/compare/v1.27.0...v1.28.0
 [1.27.0]: https://github.com/bcExpt1123/braingame/compare/v1.26.0...v1.27.0
