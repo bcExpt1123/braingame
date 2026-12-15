@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Reaction Lights** (Speed): press the moment a light comes on, or press the key for the one of several lights that comes on. Trains simple and choice reaction time.
+  - Simple mode (one light; Space, J or tap) or choice mode with 2, 3 or 4 lights (F J · F J K · D F J K, digits 1–4, or tap the light); 10, 20 or 40 trials.
+  - The wait before each light is 1 s plus a random extra (exponential, capped at 4 s), so it can't be timed. Each light comes on equally often.
+  - Pressing before the light, or under 100 ms after it (too fast to be a reaction), is a false start: it costs points and the trial is replayed with a new wait. No press within 1.5 s is a miss.
+  - Times come from the key or touch event itself and the light is drawn in the first frame after the wait, so they are as close to the real reaction as the browser allows. Pausing throws away the trial in progress and replays it, so a pause never ends up in a time.
+  - After every press you see your time in ms; a chart below the lights shows every trial and your median. The summary lists median, mean, best and spread (standard deviation).
+  - Scored at 30 per right press + a speed bonus from the median (par 300 ms with one light, 400 / 450 / 500 ms with 2 / 3 / 4; −50% to +100%) − 20 per false start − 30 per wrong light − 10 per miss. × 1.1 / 1.2 / 1.3 for 2 / 3 / 4 lights.
+  - Full keyboard play, with the game's keys in the shortcuts panel.
+  - Win animation at the end: the stage glows and light sweeps along the chart.
+
 ## [1.29.0] - 2026-12-15
 
 ### Added
