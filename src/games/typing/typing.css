@@ -1,0 +1,63 @@
+/* ---------- Typing ---------- */
+.ty-board { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.ty-board.is-low .qm-timebar span { background: var(--danger); }
+.ty-board.is-low .qm-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.ty-stage {
+  position: relative; width: 100%; min-height: clamp(120px, 28vw, 170px); display: grid; place-items: center; align-content: center; gap: 6px;
+  padding: clamp(10px, 3vw, 20px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+  cursor: text;
+}
+.ty-label { font-size: .95rem; color: var(--muted); }
+.ty-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.ty-done { font: 800 clamp(1.8rem, 8vw, 2.6rem) / 1.2 var(--font); color: var(--match-text); text-align: center; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.ty-done small { display: block; font-size: .5em; font-weight: 600; }
+
+/* Plain text: one span per character, the current one underlined. */
+.ty-text { margin: 0; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; font: 600 1.5rem / 1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.ty-keys .ty-text { font-size: clamp(3rem, 16vw, 4.5rem); line-height: 1.1; }
+.ty-words .ty-text { font-size: clamp(2rem, 9vw, 2.8rem); }
+.ty-text .ty-ch { border-radius: 3px; transition: color .1s; }
+.ty-ch.is-done { color: var(--accent); }
+.ty-ch.is-todo { color: var(--muted); }
+.ty-ch.is-cur { color: var(--text); background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
+.ty-ch.is-cur.is-space { background: var(--accent-soft); }
+
+/* Chinese and Japanese: each character with its pinyin or romaji under it. */
+.ty-cjk { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; }
+.ty-seg { display: inline-grid; justify-items: center; padding: 2px 3px; border-radius: 8px; }
+.ty-glyph { font: 600 1.7rem / 1.25 var(--font); }
+.ty-keys .ty-glyph { font-size: clamp(3rem, 16vw, 4.5rem); }
+.ty-words .ty-glyph { font-size: clamp(2.2rem, 9vw, 2.8rem); }
+.ty-hint { font: 500 .85rem / 1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); min-height: 1.2em; }
+.ty-keys .ty-hint, .ty-words .ty-hint { font-size: 1rem; }
+.ty-hint b { color: var(--accent); font-weight: 700; }
+.ty-seg.is-done { color: var(--accent); }
+.ty-seg.is-done .ty-hint { opacity: .5; }
+.ty-seg.is-todo .ty-glyph { color: var(--muted); }
+.ty-seg.is-cur { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
+
+/* A wrong key: the current character flashes red. */
+.is-cur.is-miss { animation: ty-miss .35s ease both; }
+@keyframes ty-miss { 0% { background: var(--wrong-bg); box-shadow: inset 0 -3px 0 var(--danger); transform: translateX(-3px); } 50% { transform: translateX(3px); } 100% { transform: none; } }
+
+.ty-refocus {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit;
+  background: color-mix(in srgb, var(--bg-elev) 80%, transparent); color: var(--accent); font-weight: 700; animation: fade .2s ease both;
+}
+.ty-next { min-height: 1.8em; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; color: var(--muted); font-size: 1.05rem; }
+.ty-next-item { opacity: calc(.85 - var(--i) * .12); animation: fade .25s ease both; }
+.ty-input {
+  width: min(360px, 100%); padding: 10px 14px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg-sunk); color: var(--text);
+  font: 600 1.1rem var(--font); text-align: center; outline: none; transition: border-color .2s;
+}
+.ty-input:focus { border-color: var(--accent); }
+.ty-input:disabled { opacity: .6; }
+.ty-help { margin: 0; text-align: center; font-family: var(--font); }
+
+/* Win (time is up): the stage glows and light sweeps across the upcoming line. */
+.ty-board.is-won .ty-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.ty-board.is-won .qm-timebar span { background: var(--success); }
+.ty-board.is-won .qm-chip { animation: win-light .7s ease both; }
+.ty-board.is-won .qm-chip:nth-child(2) { animation-delay: 120ms; }
+.ty-board.is-won .qm-chip:nth-child(3) { animation-delay: 240ms; }
+.ty-board.is-won .qm-chip:nth-child(4) { animation-delay: 360ms; }

@@ -23,6 +23,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 20 per hit + up to 10 for hitting dead center + 30 per level above 1 at the highest level reached − 30 per decoy − 5 per tap on empty space − 5 per target let go. × 1.15 medium, × 1.3 small, × 1.1 with decoys.
   - Pause freezes the clock and hides the targets. The shell's keyboard shortcuts work (N, P, X, …).
   - Win animation at the end: the arena glows and light sweeps over every spot you hit.
+- **Typing** (Speed): type what is shown as fast and as accurately as you can before time runs out. Numbers, English, Chinese (typed as pinyin) or Japanese (typed as romaji).
+  - Modes: single keys (digits, letters, hanzi or kana), words (figures such as `-27`, `3.14`, `1,500`, `07:45`, `45%` for numbers), or sentences (lines of figures for numbers). Rounds of 30, 60 or 120 s.
+  - Chinese shows each character with its pinyin; Japanese shows kana with romaji, and the usual kanji spelling above words and sentences. The part of the spelling you have typed lights up as you go.
+  - Romaji takes the common spellings: `shi`/`si`, `tsu`/`tu`, `chi`/`ti`, `fu`/`hu`, `ja`/`zya`/`jya`, `kya` or `kixya`, a doubled consonant or `xtu` for っ, and `n` for ん before a consonant (`nn` or `n'` before a vowel, y, n or at the end). Pinyin is typed without tones, `v` or `u` for ü, in either case.
+  - A Chinese or Japanese IME works too: typing the characters or kana counts the same. Letters fed into a composition are taken as they are typed, and replaced by the IME's characters when it commits.
+  - A wrong key is not taken: it flashes and counts as a mistake, and you type the right one to go on. A habit space between items is not a mistake. Paste is blocked.
+  - Works on phones: tap the text or the field to bring up the keyboard. Live WPM, accuracy and the time left; the upcoming items are shown below.
+  - Scored at 1 per keystroke (counted by the romaji or pinyin spelling) + 1 more per keystroke of every item with no mistake − 3 per mistake, scaled to a minute.
+  - Win animation at the end: the stage glows and light sweeps across the chips.
 
 ## [1.29.0] - 2026-12-15
 
