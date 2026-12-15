@@ -27,6 +27,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - With reduced motion on, the ring never goes faster than 45 units/s (the speed multiplier is then ×1), and a warning shows on the board and in the settings before play.
   - Runs on the pausable game clock in fixed steps, so it moves the same at any frame rate. Pause freezes and hides the ring.
   - Win animation at the end: the arena glows and light sweeps along the path you traced, green where you were inside.
+- **Catch Point** (Speed): a ball rolls toward a finish line, then slides behind a cover before it gets there. Press when you think it crosses the line. Trains timing and the ability to predict motion.
+  - Every trial has its own start, speed (90 units/s up to 140–215, rising over four levels), finish line and cover length. Behind the cover the ball keeps the speed it had when it went under, so the crossing can be worked out from what you saw.
+  - Short or long cover (50–90 or 120–180 units hidden); 10, 20 or 30 trials. With speed changes on (the default), from level 2 the ball speeds up or slows down evenly while it's visible: 8%, 14% and 20% at levels 2, 3 and 4.
+  - Press Space or J, or tap the track. A press before the ball starts rolling is ignored with a nudge; no press within 1 s of the crossing is a miss.
+  - The ball is drawn with `requestAnimationFrame`, and its clock starts on the first rolling frame. Press times come from the input event's own timestamp (`performance.now()` clock). Pausing replaces the trial in progress with a new one, so a pause never ends up in a time and a replay can't be timed from memory.
+  - After each press you see how early or late you were in ms, and a marker on the track shows where the ball really was. A chart below shows every trial (late above the line, early below).
+  - The summary shows average and median error, your lean (median signed error: "you tend to press 33 ms late"), presses early vs late, the best press and how many were perfect (within 20 ms).
+  - Scored at up to 100 per trial: 100 for a press right on the crossing, falling evenly to 0 at 300 ms early or late; 0 beyond that or for no press. × 1.2 long cover, × 1.15 speed changes.
+  - Win animation at the end: the stage glows and light sweeps along the chart.
 
 ## [1.30.0] - 2026-12-15
 
