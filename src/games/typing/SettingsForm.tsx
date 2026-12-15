@@ -1,7 +1,7 @@
 import type { SettingsFormProps } from '../../core/games/types';
-import { DURATIONS, inputHint, LANG_NAME, LANGS, MODES, modeName, type TypingSettings } from './settings';
+import { DURATIONS, inputHint, LANG_NAME, LANGS, modeName, modesFor, type TypingSettings } from './settings';
 
-const MODE_TITLE = { keys: 'One key or character at a time', words: 'One word or number at a time', text: 'Whole sentences or lines' } as const;
+const MODE_TITLE = { keys: 'One key or character at a time', sequences: 'Runs of 6–10 digits, no symbols', words: 'One word or number at a time', text: 'Whole sentences or lines' } as const;
 
 export function SettingsForm({ value, onChange, disabled }: SettingsFormProps<TypingSettings>) {
   const hint = inputHint(value.lang);
@@ -12,7 +12,7 @@ export function SettingsForm({ value, onChange, disabled }: SettingsFormProps<Ty
         <div className="segmented">
           {LANGS.map((l) => (
             <label key={l} className={value.lang === l ? 'active' : undefined}>
-              <input type="radio" name="lang" checked={value.lang === l} onChange={() => onChange({ ...value, lang: l })} />
+              <input type="radio" name="lang" checked={value.lang === l} onChange={() => onChange({ ...value, lang: l, mode: modesFor(l).includes(value.mode) ? value.mode : 'words' })} />
               {LANG_NAME[l]}
             </label>
           ))}
@@ -21,7 +21,7 @@ export function SettingsForm({ value, onChange, disabled }: SettingsFormProps<Ty
       <fieldset className="field" disabled={disabled}>
         <legend>Mode</legend>
         <div className="segmented">
-          {MODES.map((m) => (
+          {modesFor(value.lang).map((m) => (
             <label key={m} className={value.mode === m ? 'active' : undefined} title={MODE_TITLE[m]}>
               <input type="radio" name="mode" checked={value.mode === m} onChange={() => onChange({ ...value, mode: m })} />
               {modeName(value.lang, m)}

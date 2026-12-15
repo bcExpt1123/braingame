@@ -3,7 +3,7 @@ import { liveHint, type Item, type TypingState } from './engine';
 import { inputHint, LANG_NAME, modeName } from './settings';
 
 /** How many upcoming items to show, by mode. */
-const NEXT_COUNT = { keys: 5, words: 3, text: 1 } as const;
+const NEXT_COUNT = { keys: 5, sequences: 2, words: 3, text: 1 } as const;
 
 export interface InputHandlers {
   onInput: (e: React.FormEvent<HTMLInputElement>) => void;
@@ -94,7 +94,7 @@ export function Board(p: Props) {
       >
         {won ? (
           <span className="ty-done">
-            Time! <small>{wpm} WPM · {accuracy}% accuracy</small>
+            Time! <small>{wpm} WPM · {accuracy}% accuracy · N for a new round</small>
           </span>
         ) : started ? (
           <>
@@ -118,7 +118,7 @@ export function Board(p: Props) {
         className="ty-input"
         type="text"
         aria-label="Type here"
-        placeholder={running ? 'Type here…' : started ? '' : 'Press Start, then type'}
+        placeholder={running ? 'Type here…' : started ? 'Press N for a new round' : 'Press N or Start, then type'}
         disabled={!running}
         autoComplete="off"
         autoCorrect="off"

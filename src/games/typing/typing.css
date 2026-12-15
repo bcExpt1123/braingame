@@ -16,6 +16,8 @@
 .ty-text { margin: 0; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; font: 600 1.5rem / 1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .ty-keys .ty-text { font-size: clamp(3rem, 16vw, 4.5rem); line-height: 1.1; }
 .ty-words .ty-text { font-size: clamp(2rem, 9vw, 2.8rem); }
+/* Long digit runs: spaced out a little so the place is easy to keep. */
+.ty-sequences .ty-text { font-size: clamp(1.9rem, 8.5vw, 2.6rem); letter-spacing: .08em; }
 .ty-text .ty-ch { border-radius: 3px; transition: color .1s; }
 .ty-ch.is-done { color: var(--accent); }
 .ty-ch.is-todo { color: var(--muted); }

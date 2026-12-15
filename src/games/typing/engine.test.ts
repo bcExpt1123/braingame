@@ -10,6 +10,7 @@ import {
   chineseItem,
   clearBuffer,
   createGame,
+  digitSequence,
   japaneseItem,
   latinItem,
   liveHint,
@@ -22,7 +23,7 @@ import {
   type TypingState,
 } from './engine';
 import { kanaSegments, kanaUnits, toHiragana } from './kana';
-import { LANGS, MODES } from './settings';
+import { LANGS, modesFor, normalizeSettings } from './settings';
 
 /** A seeded generator so runs repeat. */
 function seeded(seed: number) {
@@ -175,7 +176,7 @@ describe('typing', () => {
   it('makes items for every language and mode, without recent repeats', () => {
     const rand = seeded(11);
     for (const lang of LANGS) {
-      for (const mode of MODES) {
+      for (const mode of modesFor(lang)) {
         const s = createGame({ lang, mode }, rand);
         expect(s.queue).toHaveLength(QUEUE_SIZE);
         if (mode !== 'keys') expect(new Set(s.queue.map((i) => i.text)).size).toBe(QUEUE_SIZE);
@@ -184,6 +185,17 @@ describe('typing', () => {
     }
     expect(ENGLISH_WORDS.length).toBeGreaterThan(200);
     expect(ENGLISH_SENTENCES.length).toBeGreaterThanOrEqual(30);
+  });
+  it('makes digit sequences with no symbols, for numbers only', () => {
+    const rand = seeded(9);
+    for (let i = 0; i < 500; i++) expect(digitSequence(rand)).toMatch(/^\d{6,10}$/);
+    const s = createGame({ lang: 'numbers', mode: 'sequences' }, rand);
+    expect(s.queue.every((item) => /^\d{6,10}$/.test(item.text))).toBe(true);
+    expect(typesClean(s.queue[0], s.queue[0].text)).toBe(true);
+    expect(modesFor('numbers')).toEqual(['keys', 'sequences', 'words', 'text']);
+    expect(modesFor('english')).toEqual(['keys', 'words', 'text']);
+    expect(normalizeSettings({ lang: 'english', mode: 'sequences' }).mode).toBe('words');
+    expect(normalizeSettings({ lang: 'numbers', mode: 'sequences' }).mode).toBe('sequences');
   });
   it('writes numbers in everyday formats', () => {
     const rand = seeded(5);

@@ -83,11 +83,17 @@ export function numberToken(rand: Rand): string {
   return `${int(1, 100, rand)}%`;
 }
 
+/** A run of 6–10 random digits, with no symbols or spaces. */
+export function digitSequence(rand: Rand): string {
+  return Array.from({ length: int(6, 10, rand) }, () => String(int(0, 9, rand))).join('');
+}
+
 /** One new item for a language and mode. */
 export function makeItem(lang: Lang, mode: Mode, rand: Rand): Item {
   switch (lang) {
     case 'numbers':
       if (mode === 'keys') return latinItem(String(int(0, 9, rand)));
+      if (mode === 'sequences') return latinItem(digitSequence(rand));
       if (mode === 'words') return latinItem(numberToken(rand));
       return latinItem(Array.from({ length: 6 }, () => numberToken(rand)).join(' '));
     case 'english':

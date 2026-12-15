@@ -117,6 +117,23 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
     [logDone],
   );
 
+  // Keys pressed while the typing field has lost focus (a click elsewhere, Esc) go to the text, not
+  // to the page's shortcuts: capture runs before the shell's N / P / X / S listener.
+  useEffect(() => {
+    if (status !== 'running') return;
+    const onKey = (e: KeyboardEvent) => {
+      const input = inputRef.current;
+      if (!input || e.target === input || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+      if ((e.target as HTMLElement | null)?.closest?.('input, select, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      input.focus();
+      if (!e.repeat) apply(e.key);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [status, apply]);
+
   // The input is cleared after every keystroke. IME compositions are watched as they grow: plain
   // letters (romaji, pinyin, or a phone keyboard's word) are taken right away; if the IME then
   // turns them into kana or hanzi, the game goes back to where the composition began and takes those.

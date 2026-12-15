@@ -24,6 +24,13 @@ export const typing = defineGame({
   SettingsForm,
   Game,
   preload: Game.preload,
+  // N starts a round from the keyboard. While a round runs, every key goes to the text instead.
+  keyboard: {
+    keys: [
+      { keys: ['Any key'], action: 'Type (also brings the typing field back if it lost focus)' },
+      { keys: ['Esc', 'Esc'], action: 'Leave the typing field, then pause' },
+    ],
+  },
   formatEvent: (e) => {
     const d = e.data ?? {};
     switch (e.type) {
