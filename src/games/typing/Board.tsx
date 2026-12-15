@@ -1,4 +1,4 @@
-import type { CSSProperties, RefObject } from 'react';
+import type { CSSProperties, ReactNode, RefObject } from 'react';
 import { liveHint, type Item, type TypingState } from './engine';
 import { inputHint, LANG_NAME, modeName } from './settings';
 import { SPEED_LABEL, SPEED_TITLE, SPEED_UNITS, type SpeedUnit } from './speed';
@@ -66,50 +66,58 @@ function CurrentItem({ item, state, missKey }: { item: Item; state: TypingState;
   );
 }
 
-export function Board(p: Props) {
-  const { state, started, running, won, timeLeft, secondsLeft, speed, unit, onUnit, accuracy, missKey, focused, inputRef, handlers, onFocusChange } = p;
+/** The speed value with its unit switch (WPM, keys/min, keys/s). */
+export function SpeedChip({ speed, unit, onUnit }: { speed: string; unit: SpeedUnit; onUnit: (u: SpeedUnit) => void }) {
+  return (
+    <span className="qm-chip ty-speed">
+      <span className="ty-speed-value" aria-live="off">
+        {speed}
+      </span>
+      <span className="ty-units" role="radiogroup" aria-label="Speed unit">
+        {SPEED_UNITS.map((u) => (
+          <button
+            key={u}
+            type="button"
+            role="radio"
+            aria-checked={unit === u}
+            className={unit === u ? 'is-on' : undefined}
+            title={SPEED_TITLE[u]}
+            // Pointer-down keeps focus (and the phone keyboard) on the typing field.
+            onPointerDown={(e) => {
+              e.preventDefault();
+              onUnit(u);
+            }}
+            onClick={() => onUnit(u)}
+          >
+            {SPEED_LABEL[u]}
+          </button>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+export interface TypingAreaProps {
+  state: TypingState;
+  started: boolean;
+  running: boolean;
+  /** Shown in the stage instead of the text, e.g. at the end. */
+  done?: ReactNode;
+  missKey: number;
+  focused: boolean;
+  inputRef: RefObject<HTMLInputElement | null>;
+  handlers: InputHandlers;
+  onFocusChange: (focused: boolean) => void;
+  placeholder?: string;
+}
+
+/** The text to type, what comes next, and the typing field. Solo play and online races. */
+export function TypingArea({ state, started, running, done, missKey, focused, inputRef, handlers, onFocusChange, placeholder }: TypingAreaProps) {
   const item = state.queue[0];
   const next = state.queue.slice(1, 1 + NEXT_COUNT[state.mode]);
   const hint = inputHint(state.lang);
   return (
-    <div className={`ty-board ty-${state.mode}${won ? ' is-won' : ''}${running && secondsLeft <= 10 ? ' is-low' : ''}`}>
-      <div className="qm-top">
-        <span className="qm-chip ty-mode-chip">
-          {LANG_NAME[state.lang]} · {modeName(state.lang, state.mode).toLowerCase()}
-        </span>
-        <span className="qm-chip ty-speed">
-          <span className="ty-speed-value" aria-live="off">
-            {speed}
-          </span>
-          <span className="ty-units" role="radiogroup" aria-label="Speed unit">
-            {SPEED_UNITS.map((u) => (
-              <button
-                key={u}
-                type="button"
-                role="radio"
-                aria-checked={unit === u}
-                className={unit === u ? 'is-on' : undefined}
-                title={SPEED_TITLE[u]}
-                // Pointer-down keeps focus (and the phone keyboard) on the typing field.
-                onPointerDown={(e) => {
-                  e.preventDefault();
-                  onUnit(u);
-                }}
-                onClick={() => onUnit(u)}
-              >
-                {SPEED_LABEL[u]}
-              </button>
-            ))}
-          </span>
-        </span>
-        <span className="qm-chip">{accuracy}%</span>
-        <span className="qm-chip qm-clock" aria-label={`${secondsLeft} seconds left`}>
-          {secondsLeft}s
-        </span>
-      </div>
-      <div className="qm-timebar" aria-hidden>
-        <span style={{ '--p': timeLeft } as CSSProperties} />
-      </div>
+    <>
       <div
         className="ty-stage"
         onPointerDown={(e) => {
@@ -120,11 +128,9 @@ export function Board(p: Props) {
           }
         }}
       >
-        {won ? (
-          <span className="ty-done">
-            Time! <small>{speed} {SPEED_LABEL[unit]} · {accuracy}% accuracy · N for a new round</small>
-          </span>
-        ) : started ? (
+        {done != null ? (
+          done
+        ) : started && item ? (
           <>
             {item.label ? <span className="ty-label">{item.label}</span> : null}
             <CurrentItem item={item} state={state} missKey={missKey} />
@@ -135,7 +141,7 @@ export function Board(p: Props) {
         )}
       </div>
       <div className="ty-next" aria-label="Coming next">
-        {(started && !won ? next : []).map((n, i) => (
+        {(started && done == null ? next : []).map((n, i) => (
           <span key={`${state.totals.items}-${i}`} className="ty-next-item" style={{ '--i': i } as CSSProperties}>
             {n.text}
           </span>
@@ -146,7 +152,7 @@ export function Board(p: Props) {
         className="ty-input"
         type="text"
         aria-label="Type here"
-        placeholder={running ? 'Type here…' : started ? 'Press N for a new round' : 'Press N or Start, then type'}
+        placeholder={placeholder ?? (running ? 'Type here…' : started ? 'Press N for a new round' : 'Press N or Start, then type')}
         disabled={!running}
         autoComplete="off"
         autoCorrect="off"
@@ -162,6 +168,44 @@ export function Board(p: Props) {
         onBlur={() => onFocusChange(false)}
       />
       {hint ? <p className="ty-help muted small">{hint}</p> : null}
+    </>
+  );
+}
+
+export function Board(p: Props) {
+  const { state, started, running, won, timeLeft, secondsLeft, speed, unit, onUnit, accuracy, missKey, focused, inputRef, handlers, onFocusChange } = p;
+  return (
+    <div className={`ty-board ty-${state.mode}${won ? ' is-won' : ''}${running && secondsLeft <= 10 ? ' is-low' : ''}`}>
+      <div className="qm-top">
+        <span className="qm-chip ty-mode-chip">
+          {LANG_NAME[state.lang]} · {modeName(state.lang, state.mode).toLowerCase()}
+        </span>
+        <SpeedChip speed={speed} unit={unit} onUnit={onUnit} />
+        <span className="qm-chip">{accuracy}%</span>
+        <span className="qm-chip qm-clock" aria-label={`${secondsLeft} seconds left`}>
+          {secondsLeft}s
+        </span>
+      </div>
+      <div className="qm-timebar" aria-hidden>
+        <span style={{ '--p': timeLeft } as CSSProperties} />
+      </div>
+      <TypingArea
+        state={state}
+        started={started}
+        running={running}
+        done={
+          won ? (
+            <span className="ty-done">
+              Time! <small>{speed} {SPEED_LABEL[unit]} · {accuracy}% accuracy · N for a new round</small>
+            </span>
+          ) : null
+        }
+        missKey={missKey}
+        focused={focused}
+        inputRef={inputRef}
+        handlers={handlers}
+        onFocusChange={onFocusChange}
+      />
     </div>
   );
 }

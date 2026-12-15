@@ -1,19 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type CompositionEvent, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { usePausableClock } from '../../core/session/usePausableClock';
-import { Board, type InputHandlers } from './Board';
-import { clearBuffer, createGame, rates, typeText, type ItemDone, type TypingState } from './engine';
+import { Board } from './Board';
+import { clearBuffer, createGame, rates, typeText, type ItemDone } from './engine';
 import type { TypingSettings } from './settings';
 import { loadSpeedUnit, saveSpeedUnit, speed, SPEED_LABEL, type SpeedUnit } from './speed';
+import { useTypingInput } from './useTypingInput';
 import './typing.css';
-
-const isAscii = (s: string) => /^[\x20-\x7e]*$/.test(s);
-
-/** An IME composition in progress: the state before it, and the ASCII letters already taken from it. */
-interface Composition {
-  snapshot: TypingState;
-  fed: string;
-}
 
 export function TypingGame({ settings, status, log, setStats, finish }: GameProps<TypingSettings>) {
   const [state, setState] = useState(() => createGame(settings));
@@ -35,7 +28,6 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
   const itemStartedAt = useRef(0);
   /** Items already logged, so an item retyped after an IME commit is not logged twice. */
   const logged = useRef(0);
-  const comp = useRef<Composition | null>(null);
   const over = useRef(false);
 
   // Before Start the board is a preview: deal new items when the settings change.
@@ -128,64 +120,16 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
     [logDone],
   );
 
-  // Keys pressed while the typing field has lost focus (a click elsewhere, Esc) go to the text, not
-  // to the page's shortcuts: capture runs before the shell's N / P / X / S listener.
-  useEffect(() => {
-    if (status !== 'running') return;
-    const onKey = (e: KeyboardEvent) => {
-      const input = inputRef.current;
-      if (!input || e.target === input || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
-      if ((e.target as HTMLElement | null)?.closest?.('input, select, textarea, [contenteditable="true"]')) return;
-      e.preventDefault();
-      e.stopPropagation();
-      input.focus();
-      if (!e.repeat) apply(e.key);
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [status, apply]);
-
-  // The input is cleared after every keystroke. IME compositions are watched as they grow: plain
-  // letters (romaji, pinyin, or a phone keyboard's word) are taken right away; if the IME then
-  // turns them into kana or hanzi, the game goes back to where the composition began and takes those.
-  const handlers: InputHandlers = {
-    onInput: (e: FormEvent<HTMLInputElement>) => {
-      const el = e.currentTarget;
-      const c = comp.current;
-      if (c || (e.nativeEvent as InputEvent).isComposing) {
-        if (!c) return;
-        const v = stripSeparators(el.value, stateRef.current);
-        if (!isAscii(v)) return;
-        if (v.startsWith(c.fed)) apply(v.slice(c.fed.length));
-        c.fed = v;
-        return;
-      }
-      const v = el.value;
-      el.value = '';
-      apply(v);
+  const handlers = useTypingInput({
+    active: status === 'running',
+    inputRef,
+    getState: () => stateRef.current,
+    restore: (snap) => {
+      stateRef.current = snap;
+      setState(snap);
     },
-    onCompositionStart: () => {
-      comp.current = { snapshot: stateRef.current, fed: '' };
-    },
-    onCompositionEnd: (e: CompositionEvent<HTMLInputElement>) => {
-      const el = e.currentTarget;
-      const c = comp.current;
-      comp.current = null;
-      const raw = el.value || e.data || '';
-      el.value = '';
-      if (!c) return apply(raw);
-      const v = stripSeparators(raw, stateRef.current);
-      if (isAscii(v)) {
-        if (v.startsWith(c.fed)) apply(v.slice(c.fed.length));
-        return;
-      }
-      if (c.fed && statusRef.current === 'running') {
-        stateRef.current = c.snapshot;
-        setState(c.snapshot);
-      }
-      apply(raw, true);
-    },
-  };
+    apply,
+  });
 
   return (
     <Board
@@ -208,7 +152,3 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
   );
 }
 
-/** Pinyin IMEs show syllables split by ' or spaces; those are not typed keys. */
-function stripSeparators(value: string, s: TypingState): string {
-  return s.lang === 'chinese' ? value.replace(/['\s]/g, '') : value;
-}
