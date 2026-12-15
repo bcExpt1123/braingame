@@ -1,0 +1,45 @@
+/* ---------- Catch Point ---------- */
+.cp-board { --cp-ball: #ff8a3d; width: min(760px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.cp-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.cp-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.cp-stage {
+  position: relative; width: 100%; padding: 8px 8px 40px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.cp-track {
+  display: block; width: 100%; aspect-ratio: 400 / 140; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.cp-ground { stroke: var(--border); stroke-width: 2; }
+.cp-ball { fill: var(--cp-ball); stroke: color-mix(in srgb, var(--cp-ball) 60%, #000); stroke-width: 1.5; }
+.cp-cover { fill: color-mix(in srgb, var(--accent) 22%, var(--bg-sunk)); stroke: color-mix(in srgb, var(--accent) 45%, var(--border)); stroke-width: 1.5; }
+.cp-line line { stroke: var(--text); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.cp-line path { fill: var(--text); }
+.cp-reveal circle { fill: none; stroke-width: 2.5; stroke-dasharray: 3 2.5; animation: fade .2s ease both; }
+.cp-reveal line { stroke-width: 3; stroke-linecap: round; }
+.cp-reveal.is-hit circle, .cp-reveal.is-hit line { stroke: var(--success); }
+.cp-reveal.is-off circle, .cp-reveal.is-off line { stroke: var(--danger); }
+.cp-status { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; min-height: 1.6em; font-weight: 700; }
+.cp-feedback { font-size: 1.1rem; font-variant-numeric: tabular-nums; animation: fade .15s ease both; }
+.cp-feedback.is-hit { color: var(--success); }
+.cp-feedback.is-perfect { animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.cp-feedback.is-off { color: var(--danger); }
+.cp-feedback.is-miss { color: var(--warning); }
+.cp-nudge { color: var(--warning); animation: shake .3s ease both; display: inline-block; }
+.cp-done { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; padding: 12px; border-radius: var(--radius); background: color-mix(in srgb, var(--match-bg) 70%, transparent); }
+.cp-done strong { font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.cp-chart { width: 100%; margin: 0; display: grid; gap: 4px; justify-items: center; }
+.cp-chart svg { width: 100%; height: 72px; border-radius: 8px; background: var(--bg-sunk); }
+.cp-chart-zero { stroke: var(--text); stroke-width: .6; vector-effect: non-scaling-stroke; opacity: .5; }
+.cp-chart rect { transform-box: fill-box; transform-origin: center; }
+.cp-chart rect.is-hit { fill: var(--success); }
+.cp-chart rect.is-off { fill: var(--danger); }
+.cp-chart rect.is-miss { fill: var(--warning); opacity: .6; }
+.cp-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps along the chart. */
+.cp-board.is-won .cp-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.cp-board.is-won .cp-progress span { background: var(--success); }
+.cp-board.is-won .cp-chart rect { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 30ms); }
