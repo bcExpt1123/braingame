@@ -12,6 +12,26 @@
 .ty-done { font: 800 clamp(1.8rem, 8vw, 2.6rem) / 1.2 var(--font); color: var(--match-text); text-align: center; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
 .ty-done small { display: block; font-size: .5em; font-weight: 600; }
 
+/* Speed chip: the value, then a switch for its unit. */
+.ty-board .qm-top { flex-wrap: wrap; }
+.ty-speed { display: inline-flex; align-items: center; gap: 8px; padding-right: 4px; }
+.ty-speed-value { min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+/* Above the shell's Start / Resume overlay (z-index 2), so the unit can be picked before starting. */
+.ty-units { position: relative; z-index: 3; display: inline-flex; padding: 2px; gap: 2px; border-radius: 99px; background: var(--bg-sunk); }
+.ty-units button {
+  padding: 2px 8px; border: 0; border-radius: 99px; background: transparent; color: var(--muted);
+  font: 600 .75rem var(--font); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s;
+}
+@media (hover: hover) { .ty-units button:hover { color: var(--text); } }
+.ty-units button.is-on { background: var(--bg-elev); color: var(--accent); box-shadow: var(--shadow); }
+.ty-units button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Phones: the settings line already names the type and mode, so the chip row fits on one line. */
+@media (max-width: 520px) {
+  .ty-mode-chip { display: none; }
+  .ty-speed { gap: 4px; }
+  .ty-units button { padding: 2px 6px; }
+}
+
 /* Plain text: one span per character, the current one underlined. */
 .ty-text { margin: 0; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; font: 600 1.5rem / 1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .ty-keys .ty-text { font-size: clamp(3rem, 16vw, 4.5rem); line-height: 1.1; }

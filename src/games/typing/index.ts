@@ -41,7 +41,7 @@ export const typing = defineGame({
         return `${m ? '✗' : '✓'} #${d.n} ${d.text} · ${sec(d.ms)}${m ? ` · ${m} ${m === 1 ? 'mistake' : 'mistakes'}` : ''}`;
       }
       case 'time_up':
-        return `Time! ${d.wpm} WPM · ${d.cpm} characters/min · ${d.accuracy}% accuracy · ${d.items} done`;
+        return `Time! ${d.wpm} WPM · ${d.keysPerMin ?? '—'} keys/min (${d.keysPerSec ?? '—'}/s) · ${d.cpm} characters/min · ${d.accuracy}% accuracy · ${d.items} done`;
       default:
         return null;
     }

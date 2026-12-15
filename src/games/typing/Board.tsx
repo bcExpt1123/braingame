@@ -1,6 +1,7 @@
 import type { CSSProperties, RefObject } from 'react';
 import { liveHint, type Item, type TypingState } from './engine';
 import { inputHint, LANG_NAME, modeName } from './settings';
+import { SPEED_LABEL, SPEED_TITLE, SPEED_UNITS, type SpeedUnit } from './speed';
 
 /** How many upcoming items to show, by mode. */
 const NEXT_COUNT = { keys: 5, sequences: 2, words: 3, text: 1 } as const;
@@ -18,7 +19,10 @@ interface Props {
   won: boolean;
   timeLeft: number;
   secondsLeft: number;
-  wpm: number;
+  /** Speed in the chosen unit, already formatted ("42", "3.5"). */
+  speed: string;
+  unit: SpeedUnit;
+  onUnit: (unit: SpeedUnit) => void;
   accuracy: number;
   /** Bumped on every wrong key, to replay the miss flash. */
   missKey: number;
@@ -63,17 +67,41 @@ function CurrentItem({ item, state, missKey }: { item: Item; state: TypingState;
 }
 
 export function Board(p: Props) {
-  const { state, started, running, won, timeLeft, secondsLeft, wpm, accuracy, missKey, focused, inputRef, handlers, onFocusChange } = p;
+  const { state, started, running, won, timeLeft, secondsLeft, speed, unit, onUnit, accuracy, missKey, focused, inputRef, handlers, onFocusChange } = p;
   const item = state.queue[0];
   const next = state.queue.slice(1, 1 + NEXT_COUNT[state.mode]);
   const hint = inputHint(state.lang);
   return (
     <div className={`ty-board ty-${state.mode}${won ? ' is-won' : ''}${running && secondsLeft <= 10 ? ' is-low' : ''}`}>
       <div className="qm-top">
-        <span className="qm-chip">
+        <span className="qm-chip ty-mode-chip">
           {LANG_NAME[state.lang]} · {modeName(state.lang, state.mode).toLowerCase()}
         </span>
-        <span className="qm-chip">{wpm} WPM</span>
+        <span className="qm-chip ty-speed">
+          <span className="ty-speed-value" aria-live="off">
+            {speed}
+          </span>
+          <span className="ty-units" role="radiogroup" aria-label="Speed unit">
+            {SPEED_UNITS.map((u) => (
+              <button
+                key={u}
+                type="button"
+                role="radio"
+                aria-checked={unit === u}
+                className={unit === u ? 'is-on' : undefined}
+                title={SPEED_TITLE[u]}
+                // Pointer-down keeps focus (and the phone keyboard) on the typing field.
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  onUnit(u);
+                }}
+                onClick={() => onUnit(u)}
+              >
+                {SPEED_LABEL[u]}
+              </button>
+            ))}
+          </span>
+        </span>
         <span className="qm-chip">{accuracy}%</span>
         <span className="qm-chip qm-clock" aria-label={`${secondsLeft} seconds left`}>
           {secondsLeft}s
@@ -94,7 +122,7 @@ export function Board(p: Props) {
       >
         {won ? (
           <span className="ty-done">
-            Time! <small>{wpm} WPM · {accuracy}% accuracy · N for a new round</small>
+            Time! <small>{speed} {SPEED_LABEL[unit]} · {accuracy}% accuracy · N for a new round</small>
           </span>
         ) : started ? (
           <>

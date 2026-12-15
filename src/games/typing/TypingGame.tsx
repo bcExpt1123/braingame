@@ -4,6 +4,7 @@ import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type InputHandlers } from './Board';
 import { clearBuffer, createGame, rates, typeText, type ItemDone, type TypingState } from './engine';
 import type { TypingSettings } from './settings';
+import { loadSpeedUnit, saveSpeedUnit, speed, SPEED_LABEL, type SpeedUnit } from './speed';
 import './typing.css';
 
 const isAscii = (s: string) => /^[\x20-\x7e]*$/.test(s);
@@ -21,6 +22,11 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
   const [remainingMs, setRemainingMs] = useState(durationMs);
   const [missKey, setMissKey] = useState(0);
   const [focused, setFocused] = useState(false);
+  const [unit, setUnitState] = useState<SpeedUnit>(loadSpeedUnit);
+  const setUnit = useCallback((u: SpeedUnit) => {
+    setUnitState(u);
+    saveSpeedUnit(u);
+  }, []);
   const inputRef = useRef<HTMLInputElement>(null);
   const statusRef = useRef(status);
   statusRef.current = status;
@@ -57,10 +63,12 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
     over.current = true;
     const t = stateRef.current.totals;
     const r = rates(t, durationMs);
-    log('time_up', { wpm: r.wpm, cpm: r.cpm, accuracy: r.accuracy, items: t.items, misses: t.misses });
+    const keysPerMin = speed(t.keys, durationMs, 'kpm');
+    const keysPerSec = speed(t.keys, durationMs, 'kps');
+    log('time_up', { wpm: r.wpm, keysPerMin, keysPerSec, cpm: r.cpm, accuracy: r.accuracy, items: t.items, misses: t.misses });
     finish({
       result: 'won',
-      stats: { ...t, wpm: r.wpm, cpm: r.cpm, accuracy: r.accuracy },
+      stats: { ...t, wpm: r.wpm, keysPerMin, keysPerSec, cpm: r.cpm, accuracy: r.accuracy },
     });
   }, [finish, log, durationMs]);
 
@@ -79,18 +87,21 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
   }, [status, now, durationMs, endRound]);
 
   const secondsLeft = Math.ceil(remainingMs / 1000);
-  const live = rates(state.totals, durationMs - remainingMs);
-  const shown = status === 'idle' ? { wpm: 0, accuracy: 100 } : live;
+  const elapsedMs = durationMs - remainingMs;
+  const idleNow = status === 'idle';
+  const accuracy = idleNow ? 100 : rates(state.totals, elapsedMs).accuracy;
+  const speedValue = idleNow ? 0 : speed(state.totals.keys, elapsedMs, unit);
+  const speedShown = unit === 'kps' ? speedValue.toFixed(1) : String(speedValue);
 
   useEffect(() => {
     const t = state.totals;
     setStats([
-      { key: 'wpm', label: 'WPM', value: shown.wpm },
-      { key: 'accuracy', label: 'Accuracy', value: `${shown.accuracy}%` },
+      { key: 'speed', label: SPEED_LABEL[unit], value: speedShown },
+      { key: 'accuracy', label: 'Accuracy', value: `${accuracy}%` },
       { key: 'items', label: 'Done', value: t.items },
       { key: 'misses', label: 'Mistakes', value: t.misses },
     ]);
-  }, [state.totals, shown.wpm, shown.accuracy, setStats]);
+  }, [state.totals, speedShown, unit, accuracy, setStats]);
 
   const logDone = useCallback(
     (d: ItemDone, n: number) => {
@@ -184,8 +195,10 @@ export function TypingGame({ settings, status, log, setStats, finish }: GameProp
       won={status === 'finished'}
       timeLeft={remainingMs / durationMs}
       secondsLeft={secondsLeft}
-      wpm={shown.wpm}
-      accuracy={shown.accuracy}
+      speed={speedShown}
+      unit={unit}
+      onUnit={setUnit}
+      accuracy={accuracy}
       missKey={missKey}
       focused={focused}
       inputRef={inputRef}

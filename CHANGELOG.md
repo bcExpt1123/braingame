@@ -30,7 +30,8 @@ All notable changes to this project are documented here. The format follows [Kee
   - A Chinese or Japanese IME works too: typing the characters or kana counts the same. Letters fed into a composition are taken as they are typed, and replaced by the IME's characters when it commits.
   - A wrong key is not taken: it flashes and counts as a mistake, and you type the right one to go on. A habit space between items is not a mistake. Paste is blocked.
   - Keyboard: N starts a round (and a new one after the end), Esc leaves the typing field and Esc again pauses, P resumes. If the field loses focus mid-round, the next key brings it back and is typed, so letters like N, P or X never restart, pause or stop the game by accident. The shortcuts are listed in the game's "Keyboard shortcuts" panel.
-  - Works on phones: tap the text or the field to bring up the keyboard. Live WPM, accuracy and the time left; the upcoming items are shown below.
+  - Speed in your choice of unit, picked with a switch on the board (before or during a round, remembered in this browser): **WPM** (5 keystrokes = 1 word), **keys/min** or **keys/s** (right key presses; romaji or pinyin letters for Chinese and Japanese). The stats bar and the end screen follow it; the session log always records all three.
+  - Works on phones: tap the text or the field to bring up the keyboard. Live speed, accuracy and the time left; the upcoming items are shown below.
   - Scored at 1 per keystroke (counted by the romaji or pinyin spelling) + 1 more per keystroke of every item with no mistake − 3 per mistake, scaled to a minute.
   - Win animation at the end: the stage glows and light sweeps across the chips.
 
