@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Typing** (Speed): type what is shown as fast and as accurately as you can before time runs out. Numbers, English, Chinese (typed as pinyin) or Japanese (typed as romaji).
+  - Modes: single keys (digits, letters, hanzi or kana); for numbers also **sequences**, runs of 6–10 digits with no symbols or spaces (e.g. `4071938`); words (figures such as `-27`, `3.14`, `1,500`, `07:45`, `45%` for numbers), or sentences (lines of figures for numbers). Rounds of 30, 60 or 120 s.
+  - Chinese shows each character with its pinyin; Japanese shows kana with romaji, and the usual kanji spelling above words and sentences. The part of the spelling you have typed lights up as you go.
+  - Romaji takes the common spellings: `shi`/`si`, `tsu`/`tu`, `chi`/`ti`, `fu`/`hu`, `ja`/`zya`/`jya`, `kya` or `kixya`, a doubled consonant or `xtu` for っ, and `n` for ん before a consonant (`nn` or `n'` before a vowel, y, n or at the end). Pinyin is typed without tones, `v` or `u` for ü, in either case.
+  - A Chinese or Japanese IME works too: typing the characters or kana counts the same. Letters fed into a composition are taken as they are typed, and replaced by the IME's characters when it commits.
+  - A wrong key is not taken: it flashes and counts as a mistake, and you type the right one to go on. A habit space between items is not a mistake. Paste is blocked.
+  - Keyboard: N starts a round (and a new one after the end), Esc leaves the typing field and Esc again pauses, P resumes. If the field loses focus mid-round, the next key brings it back and is typed, so letters like N, P or X never restart, pause or stop the game by accident. The shortcuts are listed in the game's "Keyboard shortcuts" panel.
+  - Speed in your choice of unit, picked with a switch on the board (before or during a round, remembered in this browser): **WPM** (5 keystrokes = 1 word), **keys/min** or **keys/s** (right key presses; romaji or pinyin letters for Chinese and Japanese). The stats bar and the end screen follow it; the session log always records all three.
+  - **Online races** (the Online picker on the game page): race 2 or more friends over WebRTC, peer to peer, with the multiplayer rooms from Schulte Table (join with a 4-digit room code, or copy-and-paste codes). The host's settings deal the same text to everyone from a shared seed (30 keys, 8 sequences, 15 words or 3 sentences), all start after a 3-2-1 countdown, and live standings show everyone's keystrokes and mistakes. First to type it all wins; the host can end a race early. Races are not scored or logged, like other multiplayer rounds.
+  - Works on phones: tap the text or the field to bring up the keyboard. Live speed, accuracy and the time left; the upcoming items are shown below.
+  - Scored at 1 per keystroke (counted by the romaji or pinyin spelling) + 1 more per keystroke of every item with no mistake − 3 per mistake, scaled to a minute.
+  - Win animation at the end: the stage glows and light sweeps across the chips.
 - **Steady Trace** (Attention): a ring wanders around the board, changing speed and direction. Keep your pointer or finger inside it. Trains smooth eye tracking and steady hand control.
   - The ring's turn rate and speed drift toward new random targets every 1–2.4 s and ease there, so it moves in smooth curves that never repeat. Near a wall it steers back toward the middle.
   - Every 10 s the ring speeds up (×1.1), shrinks a little (×0.94, down to 70%) and changes course more often and more sharply (6 stages).
