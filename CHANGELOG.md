@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Look Away** (Attention): a cue flashes on one side of the screen, then a small arrow shows briefly on the same side ("look toward") or the opposite side ("look away") before it's masked. Say which way it pointed. Trains fast eye movements and the ability to resist looking at a sudden flash.
+  - Each trial: 1–2 s on the + (with the rule shown above), a 150 ms flash in one of the two side boxes, a 50 ms gap, then the arrow for the current display time, then a mask (all four arrows on top of one another) until you answer. No answer within 3 s of the arrow is a timeout. An answer before the arrow appears is ignored with a nudge.
+  - The display time adapts: ×0.85 after a right answer, ×1.25 after a wrong one or a timeout, between 33 ms and 1 s. Toward and away trials keep separate display times, and the summary reports the final one for each.
+  - Toward, away or mixed (half each, shuffled); starting display time 500, 300 or 150 ms; 20, 40 or 60 trials. Rules, flash sides and arrow directions each come up equally often.
+  - Arrow keys or four on-screen buttons (in a cross). The start screen suggests sitting about an arm's length (50–60 cm) from the screen.
+  - Every phase change is drawn with `requestAnimationFrame` and committed inside the frame, and ends in the frame nearest its time, so the arrow's on-screen time averages out to the time asked for. Answer times come from the input event's own timestamp on the `performance.now()` clock and are measured from the arrow's first frame. The log records how long each arrow was really shown. Pausing throws away the trial in progress and replays it with a new wait.
+  - A chart below shows the display time of every trial on a log scale, one line per rule, with each answer marked right, wrong or timed out. The summary shows accuracy (overall and per rule), the median time to a right answer, and the final display time for toward and for away.
+  - Scored at 10 + 2000 ÷ the display time in ms per right answer (14 at 500 ms, 30 at 100 ms, at most 60) − 10 per wrong answer. × 1.2 away, × 1.3 mixed.
+  - Win animation at the end: the stage glows and light sweeps along the chart.
+
 ## [1.30.0] - 2026-12-15
 
 ### Added
