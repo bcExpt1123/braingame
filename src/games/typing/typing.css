@@ -83,3 +83,15 @@
 .ty-board.is-won .qm-chip:nth-child(2) { animation-delay: 120ms; }
 .ty-board.is-won .qm-chip:nth-child(3) { animation-delay: 240ms; }
 .ty-board.is-won .qm-chip:nth-child(4) { animation-delay: 360ms; }
+
+/* ---------- Online race ---------- */
+.ty-online { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .ty-online { grid-template-columns: minmax(0, 1fr); } }
+/* scroll-margin keeps the board clear of the sticky header when it is scrolled into view. */
+.ty-race { position: relative; scroll-margin-top: 72px; }
+.ty-standings { display: grid; gap: 12px; }
+.ty-standings .btn { justify-self: start; }
+.ty-mp-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ty-mp-bar .mono { font-size: 1.3rem; font-weight: 700; }
+.ty-over { margin: 0; color: var(--success); }
+.ty-last { display: grid; gap: 8px; }

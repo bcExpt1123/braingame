@@ -6,6 +6,8 @@ import { DEFAULT_SETTINGS, describeSettings, LANG_NAME, modeName, normalizeSetti
 
 // The board is code-split: it is only downloaded when the game is opened (or its card hovered).
 const Game = lazyWithPreload(() => import('./TypingGame').then((m) => m.TypingGame));
+// The online race is split out the same way, so solo players never download it.
+const OnlineRace = lazyWithPreload(() => import('./OnlineRace').then((m) => m.OnlineRace));
 
 const sec = (ms: unknown) => `${(Number(ms) / 1000).toFixed(1)} s`;
 
@@ -24,6 +26,11 @@ export const typing = defineGame({
   SettingsForm,
   Game,
   preload: Game.preload,
+  // Online only: two people typing on one keyboard doesn't work.
+  multiplayer: {
+    online: OnlineRace,
+    preload: () => OnlineRace.preload(),
+  },
   // N starts a round from the keyboard. While a round runs, every key goes to the text instead.
   keyboard: {
     keys: [

@@ -154,6 +154,8 @@ export interface TypingState {
   cursor: Cursor;
   totals: Totals;
   recent: string[];
+  /** A race: the queue is a fixed list that is not refilled; it is finished when empty. */
+  fixed?: boolean;
 }
 
 const EMPTY_TOTALS: Totals = { keys: 0, chars: 0, hits: 0, misses: 0, items: 0, cleanItems: 0, cleanKeys: 0 };
@@ -170,7 +172,26 @@ export function createGame(settings: Pick<TypingSettings, 'lang' | 'mode'>, rand
   return { lang: settings.lang, mode: settings.mode, queue, cursor: START, totals: EMPTY_TOTALS, recent: recent.slice(-RECENT) };
 }
 
-export const currentItem = (s: TypingState) => s.queue[0];
+export const currentItem = (s: TypingState): Item | undefined => s.queue[0];
+
+/** Every item of a race is typed. Never true outside a race. */
+export const isFinished = (s: TypingState) => !!s.fixed && s.queue.length === 0;
+
+/**
+ * A race: `count` items dealt by `rand` (a seeded generator gives every player the same list),
+ * typed in order and not refilled.
+ */
+export function createRace(settings: Pick<TypingSettings, 'lang' | 'mode'>, count: number, rand: Rand): TypingState {
+  const queue: Item[] = [];
+  const recent: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const item = freshItem(settings.lang, settings.mode, recent, rand);
+    queue.push(item);
+    recent.push(item.text);
+    if (recent.length > RECENT) recent.shift();
+  }
+  return { lang: settings.lang, mode: settings.mode, queue, cursor: START, totals: EMPTY_TOTALS, recent: [], fixed: true };
+}
 
 // ---------- Typing ----------
 
@@ -210,6 +231,9 @@ function finishSegment(s: TypingState, rand: Rand): { state: TypingState; done?:
     cleanItems: totals.cleanItems + (clean ? 1 : 0),
     cleanKeys: totals.cleanKeys + (clean ? item.keys : 0),
   };
+  if (s.fixed) {
+    return { state: { ...s, queue: s.queue.slice(1), cursor: START, totals }, done: { item, mistakes: s.cursor.mistakes } };
+  }
   const next = freshItem(s.lang, s.mode, s.recent, rand);
   const state: TypingState = {
     ...s,
@@ -251,6 +275,7 @@ function step(s: TypingState, ch: string, rand: Rand, carry: boolean): TypeResul
 export function typeChar(s: TypingState, raw: string, rand: Rand = Math.random): TypeResult {
   let ch = normalizeChar(raw);
   const item = s.queue[0];
+  if (!item) return { state: s, kind: 'ignored' };
   if (item.caseless && /^[A-Z]$/.test(ch)) ch = ch.toLowerCase();
   if (ch === '\n' || ch === '\r' || ch === '\t') return { state: s, kind: 'ignored' };
   // A habit space between words or after a sentence is not a mistake.
