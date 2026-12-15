@@ -149,6 +149,18 @@ input[type='range'] { accent-color: var(--accent); width: 100%; }
 .segmented label { padding: 6px 12px; border-radius: 9px; cursor: pointer; font-size: .9rem; transition: background .2s, color .2s, box-shadow .2s; }
 .segmented label.active { background: var(--bg-elev); box-shadow: var(--shadow); color: var(--accent); font-weight: 600; }
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Keyboard shortcuts panel */
+.shortcuts { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: baseline; font-size: .9rem; }
+.shortcuts > div { display: contents; }
+.shortcuts dt { white-space: nowrap; }
+.shortcuts dd { margin: 0; color: var(--muted); }
+kbd {
+  display: inline-block; min-width: 1.6em; padding: 1px 6px; text-align: center;
+  font: 600 .8rem/1.4 var(--font); border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 6px; background: var(--bg-sunk); color: var(--text);
+}
 fieldset:disabled .segmented label { cursor: not-allowed; opacity: .6; }
 .settings-footer { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 12px; }
 

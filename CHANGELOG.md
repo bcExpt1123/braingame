@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Schulte Table** can be played entirely from the keyboard:
+  - The arrow keys move a cursor over the grid (wrapping at the edges), Home / End jump to the ends of the row, and Enter or Space picks the cell. The cursor starts on the centre cell and stays where it is after a pick, also when the grid reshuffles.
+  - On the game page: N starts a new game, P pauses / resumes, Esc pauses (or, in Settings, returns to the game), X stops, S opens Settings and ? shows the shortcuts. A "Keyboard shortcuts" panel lists them all.
+  - Mouse and touch play look the same as before: the cursor ring only shows when you use the keyboard.
+- Settings radio buttons show a focus ring when reached with the keyboard.
+
 ## [1.27.0] - 2026-12-05
 
 ### Added

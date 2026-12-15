@@ -35,6 +35,9 @@
 }
 .sch-cell:hover .sch-face { border-color: var(--accent); }
 .sch-cell:active .sch-face { transform: scale(.94); }
+/* Keyboard cursor. :focus-visible only, so mouse and touch play shows no ring. */
+.sch-cell:focus { outline: none; }
+.sch-cell:focus-visible .sch-face { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
 .sch-face.found { opacity: .28; background: var(--bg-sunk); box-shadow: none; }
 .sch-face.flash-hit { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; background: var(--match-bg); color: var(--match-text); }
 .sch-face.flash-hit.found { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both, fade-found .5s ease .3s both; }

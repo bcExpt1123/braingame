@@ -4,6 +4,7 @@ import { CATEGORIES } from '../core/games/categories';
 import type { GameDefinition } from '../core/games/types';
 import { useGameSettings } from '../core/games/useGameSettings';
 import { useGameSession } from '../core/session/useGameSession';
+import { SHELL_KEYS, useShellShortcuts } from '../core/session/shortcuts';
 import { formatDuration } from '../core/utils/format';
 import { BestScores } from './BestScores';
 import { Confetti } from './Confetti';
@@ -51,6 +52,38 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
     if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
   }, [status, session.boardKey]);
 
+  // Keyboard shortcuts, for games that opt in.
+  const settingsRef = useRef<HTMLDetailsElement>(null);
+  const helpRef = useRef<HTMLDetailsElement>(null);
+  /** Moves focus to the game: the overlay button (Start / Resume) if shown, else the board. */
+  const focusGame = () => {
+    const area = gameAreaRef.current;
+    const el = area?.querySelector<HTMLElement>('.board-overlay button') ?? area?.querySelector<HTMLElement>('[tabindex="0"]');
+    el?.focus({ preventScroll: true });
+  };
+  useShellShortcuts(!!game.keyboard, status, {
+    start,
+    pause: session.pause,
+    resume: session.resume,
+    stop: session.stop,
+    settings: () => {
+      const panel = settingsRef.current;
+      if (!panel) return;
+      panel.open = true;
+      panel.querySelector<HTMLElement>('.settings-body :is(select, input, button):not(:disabled)')?.focus();
+    },
+    help: () => {
+      const panel = helpRef.current;
+      if (!panel) return;
+      panel.open = !panel.open;
+      if (panel.open) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    },
+    leaveField: () => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      focusGame();
+    },
+  });
+
   const changeSettings = (next: S) => {
     setSettings(next);
     session.resetBoard();
@@ -74,7 +107,7 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
 
       <div className="game-layout">
         <main className="game-main">
-          <details className="panel settings" open={!locked}>
+          <details className="panel settings" open={!locked} ref={settingsRef}>
             <summary>
               Settings <span className="muted small">· {game.describeSettings(settings)}</span>
             </summary>
@@ -104,6 +137,7 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
             onPause={session.pause}
             onResume={session.resume}
             onStop={session.stop}
+            shortcuts={!!game.keyboard}
           />
 
           <div className="game-area" ref={gameAreaRef}>
@@ -126,7 +160,8 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
                 ) : (
                   <>
                     <p>Paused</p>
-                    <button className="btn primary big" onClick={session.resume}>Resume</button>
+                    {/* Focused so Enter / Space resumes right away. */}
+                    <button className="btn primary big" onClick={session.resume} autoFocus={!!game.keyboard}>Resume</button>
                   </>
                 )}
               </div>
@@ -149,6 +184,26 @@ export function GameShell<S>({ game }: { game: GameDefinition<S> }) {
 
         <div className="game-side">
           <BestScores game={game} highlightId={status === 'finished' ? session.sessionId : null} />
+          {game.keyboard && (
+            <details className="panel" ref={helpRef}>
+              <summary>Keyboard shortcuts</summary>
+              <dl className="shortcuts">
+                {[...game.keyboard.keys, ...SHELL_KEYS].map((h) => (
+                  <div key={h.action}>
+                    <dt>
+                      {h.keys.map((k, i) => (
+                        <span key={k}>
+                          {i > 0 && ' '}
+                          <kbd>{k}</kbd>
+                        </span>
+                      ))}
+                    </dt>
+                    <dd>{h.action}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
           <details className="panel">
             <summary>How scoring works</summary>
             <ul className="rules">

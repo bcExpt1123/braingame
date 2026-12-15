@@ -22,6 +22,13 @@ export const schulte = defineGame({
   SettingsForm,
   Game,
   preload: Game.preload,
+  keyboard: {
+    keys: [
+      { keys: ['←', '↑', '→', '↓'], action: 'Move the cursor (wraps at the edges)' },
+      { keys: ['Home', 'End'], action: 'Jump to the start / end of the row' },
+      { keys: ['Enter', 'Space'], action: 'Pick the cell under the cursor' },
+    ],
+  },
   formatEvent: (e) => {
     const d = e.data ?? {};
     switch (e.type) {
