@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Steady Trace** (Attention): a ring wanders around the board, changing speed and direction. Keep your pointer or finger inside it. Trains smooth eye tracking and steady hand control.
+  - The ring's turn rate and speed drift toward new random targets every 1–2.4 s and ease there, so it moves in smooth curves that never repeat. Near a wall it steers back toward the middle.
+  - Every 10 s the ring speeds up (×1.1), shrinks a little (×0.94, down to 70%) and changes course more often and more sharply (6 stages).
+  - Large, medium or small ring; slow, medium or fast; 30, 60 or 90 s rounds. Mouse, touch or pen (a finger counts while it touches the screen), or arrow-key mode: steer a dot with the arrow keys, two at once for diagonals.
+  - The ring waits in the middle for 1.5 s before it moves, so you can get on it; that time isn't scored. It glows green while you're inside.
+  - The summary shows time on target (seconds and share), the longest streak, the average distance from the center (as a share of the radius) and the top stage. Streaks of 3 s or more are logged.
+  - Scored at 10 per second inside + 15 for every full 5 s of one unbroken streak. × 1.15 / 1.3 for a medium / small ring and × 1.15 / 1.3 for medium / fast.
+  - With reduced motion on, the ring never goes faster than 45 units/s (the speed multiplier is then ×1), and a warning shows on the board and in the settings before play.
+  - Runs on the pausable game clock in fixed steps, so it moves the same at any frame rate. Pause freezes and hides the ring.
+  - Win animation at the end: the arena glows and light sweeps along the path you traced, green where you were inside.
+
 ## [1.30.0] - 2026-12-15
 
 ### Added

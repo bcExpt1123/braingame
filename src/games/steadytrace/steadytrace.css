@@ -1,0 +1,41 @@
+/* ---------- Steady Trace ---------- */
+.st-board { width: min(760px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.st-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.st-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.st-arena-wrap { position: relative; width: 100%; }
+.st-arena {
+  display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); cursor: crosshair;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.st-arena.is-keys { cursor: default; }
+.st-ring { pointer-events: none; }
+.st-ring-fill { fill: color-mix(in srgb, var(--warning) 12%, transparent); transition: fill .15s; }
+.st-ring-edge { fill: none; stroke: var(--warning); stroke-width: 3; transition: stroke .15s; }
+.st-ring-core { fill: var(--warning); opacity: .6; }
+.st-ring.is-in .st-ring-fill { fill: color-mix(in srgb, var(--success) 22%, transparent); }
+.st-ring.is-in .st-ring-edge { stroke: var(--success); }
+.st-ring.is-in .st-ring-core { fill: var(--success); }
+.st-ring.is-lead .st-ring-edge { stroke-dasharray: 6 5; }
+.st-dot { fill: var(--accent); stroke: var(--bg-elev); stroke-width: 1.5; pointer-events: none; }
+.st-mark { fill: var(--warning); opacity: .55; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+.st-mark.is-in { fill: var(--success); opacity: .8; }
+.st-overlay {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 16px;
+  text-align: center; font-weight: 700; color: var(--muted); pointer-events: none;
+}
+.st-lead { place-content: start center; padding-top: 14px; font-size: .95rem; }
+.st-warning {
+  max-width: 34em; margin: 0; padding: 8px 12px; border-radius: 10px; font-weight: 600; color: var(--text);
+  background: color-mix(in srgb, var(--warning) 18%, var(--bg-elev)); border: 1px solid var(--warning);
+}
+.st-done strong { font: 800 clamp(2rem, 8vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.st-done { background: color-mix(in srgb, var(--match-bg) 55%, transparent); border-radius: var(--radius); }
+.st-hint { margin: 0; text-align: center; }
+/* Win: the arena glows and light sweeps along the path you traced. */
+.st-board.is-won .st-arena { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.st-board.is-won .st-progress span { background: var(--success); }
+.st-board.is-won .st-mark { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 6ms); }
