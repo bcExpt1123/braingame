@@ -1,0 +1,50 @@
+/* ---------- Left or Right ---------- */
+.lr-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.lr-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.lr-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.lr-hint { margin: 0; text-align: center; min-height: 2.6em; }
+.lr-sub { opacity: .8; }
+.lr-stage {
+  width: 100%; min-height: clamp(190px, 52vw, 280px); display: grid; place-items: center; padding: 10px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.lr-stage.flash-hit { animation: stage-hit .35s ease both; }
+.lr-stage.flash-miss { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.lr-pic { width: min(260px, 70%); aspect-ratio: 1; animation: target-in .22s cubic-bezier(.3,1.6,.5,1) both; }
+.lr-body { fill: var(--accent); }
+.lr-detail { fill: color-mix(in srgb, var(--accent) 35%, var(--bg-elev)); }
+.lr-hair { fill: color-mix(in srgb, var(--accent) 55%, var(--text)); }
+.lr-limb { stroke: var(--accent); stroke-width: 6.5; stroke-linecap: round; }
+.lr-light { fill: var(--warning); }
+.lr-tail { fill: var(--danger); }
+.lr-cabin { fill: color-mix(in srgb, var(--accent) 25%, var(--bg-elev)); }
+.lr-seat { fill: color-mix(in srgb, var(--accent) 60%, var(--bg-elev)); }
+.lr-wheel { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.lr-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.lr-done { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.lr-answers { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lr-btn {
+  position: relative; display: grid; justify-items: center; gap: 4px; padding: 14px 6px 12px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .1s, border-color .2s;
+  animation: deal .4s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--i) * 40ms);
+}
+.lr-btn:hover { border-color: var(--accent); }
+.lr-btn:active { transform: scale(.96); }
+.lr-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lr-btn-icon { font-size: 1.4rem; line-height: 1; color: var(--accent); }
+.lr-btn-label { font: 700 1.05rem var(--font); }
+.lr-btn kbd { position: absolute; top: 4px; right: 8px; font: 600 .7rem var(--mono); color: var(--muted); opacity: .7; }
+.lr-btn.flash-hit { animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; border-color: var(--success); }
+.lr-btn.flash-miss { animation: shake .4s ease both; border-color: var(--danger); }
+/* Win: the stage glows and light sweeps across the answer buttons, left to right. Reduced motion is handled globally. */
+.lr-board.is-won .lr-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.lr-board.is-won .lr-progress span { background: var(--success); }
+.lr-board.is-won .lr-btn {
+  pointer-events: none; border-color: var(--success);
+  animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 120ms);
+}

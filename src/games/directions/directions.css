@@ -1,0 +1,49 @@
+/* ---------- Directions ---------- */
+.dir-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.dir-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.dir-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.dir-prompt {
+  width: 100%; min-height: 84px; display: grid; place-items: center; text-align: center; padding: 8px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.dir-say { margin: 0; }
+.dir-text { font: 800 clamp(1.25rem, 5vw, 1.7rem) / 1.2 var(--font); color: var(--accent); }
+.dir-step { display: grid; gap: 8px; justify-items: center; animation: rise .25s ease both; }
+.dir-dots { display: flex; gap: 6px; }
+.dir-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--bg-sunk); border: 1px solid var(--border); }
+.dir-dots span.past { background: color-mix(in srgb, var(--accent) 45%, var(--bg-elev)); }
+.dir-dots span.now { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.dir-right { font-weight: 700; color: var(--match-text); }
+.dir-wrong { font-weight: 600; color: var(--danger); }
+.dir-stage {
+  position: relative; width: 100%; padding: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.dir-map { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: opacity .25s; }
+.dir-stage.is-hidden .dir-map { opacity: 0; }
+.dir-hidden-note { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--muted); font-weight: 600; }
+.dir-block { fill: color-mix(in srgb, var(--accent) 16%, var(--bg-sunk)); }
+.dir-dot { fill: var(--border); }
+.dir-hit { fill: transparent; }
+.dir-stage.is-answering .dir-crossing { cursor: pointer; }
+.dir-stage.is-answering .dir-dot { fill: color-mix(in srgb, var(--accent) 55%, var(--bg-elev)); transition: fill .15s, r .15s; }
+.dir-stage.is-answering .dir-crossing:hover .dir-dot { fill: var(--accent); r: 11px; }
+.dir-cursor { fill: none; stroke: var(--text); stroke-width: 5; stroke-dasharray: 10 7; pointer-events: none; }
+.dir-start, .dir-end, .dir-picked, .dir-path { pointer-events: none; }
+.dir-start circle { fill: var(--accent); stroke: var(--bg-elev); stroke-width: 4; }
+.dir-start path { fill: #fff; }
+.dir-path {
+  fill: none; stroke: var(--accent-2); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .85;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: dir-draw 1.1s ease forwards;
+}
+@keyframes dir-draw { to { stroke-dashoffset: 0; } }
+.dir-end { transform-box: fill-box; transform-origin: center; fill: none; stroke: var(--success); stroke-width: 7; animation: target-in .3s .9s cubic-bezier(.3,1.6,.5,1) both; }
+.dir-picked { fill: none; stroke: var(--danger); stroke-width: 7; stroke-linecap: round; }
+/* Win: the stage glows and light runs across the blocks, corner to corner. Reduced motion is handled globally. */
+.dir-board.is-won .dir-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.dir-board.is-won .dir-progress span { background: var(--success); }
+.dir-board.is-won .dir-block { animation: dir-win .7s ease both; animation-delay: calc(300ms + var(--i) * 70ms); }
+@keyframes dir-win { 50% { fill: color-mix(in srgb, var(--success) 55%, var(--bg-elev)); } }
