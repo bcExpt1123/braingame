@@ -39,6 +39,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - The summary shows tiles found, points, median find time, and for each kind the smallest Δ found on the first tap and the Δ it ended at, with the hardest kind (the one that ended highest) marked. The log records every grid, tap and the per-kind results.
   - Scored at 10 + 20 for every halving of Δ below 16 per tile found (18 at Δ12, 50 at Δ4, 70 at Δ2, 90 at Δ1). × 1.1 for mixed.
   - Win animation at the end: the grid glows, the last odd tile is marked and light sweeps across the tiles.
+- **Left or Right** (Spatial): a hand, a foot, a figure or a car is shown turned at an angle. Say whether it is a left one or a right one. Trains mental rotation of familiar shapes.
+  - Original drawings: the back of a hand (nails showing), a footprint seen from above, a figure seen from behind raising one arm, and an open-top car seen from above with the driver on one side. Each is drawn as a right one; a left one is its mirror image.
+  - Half the trials are left ones; shapes and angles come up equally often, in random order, and the same shape at the same angle is not shown twice in a row.
+  - 90° steps (0°, 90°, 180°, 270°) or any angle (steps of 30°); 16, 24 or 40 trials; any mix of hands, feet, figures and cars.
+  - ← / → keys or two big buttons. The summary shows accuracy, the average time to a right answer, and the average times for upright and upside-down pictures (these usually differ: turning a picture in your head takes longer the further it is turned).
+  - Scored at 50 per right answer + a speed bonus (par 1.5 s on average, up to +100% / −50%) − 50 per wrong answer, × 1.2 for any angle.
+  - Win animation at the end: the stage glows and light sweeps across the answer buttons.
 
 ## [1.31.0] - 2026-12-16
 
