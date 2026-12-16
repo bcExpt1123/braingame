@@ -11,7 +11,9 @@ import { flipgrid } from '../../games/flipgrid';
 import { flock } from '../../games/flock';
 import { gonogo } from '../../games/gonogo';
 import { hiddenrule } from '../../games/hiddenrule';
+import { juggle } from '../../games/juggle';
 import { lettergrab } from '../../games/lettergrab';
+import { leftright } from '../../games/leftright';
 import { lineup } from '../../games/lineup';
 import { lookaway } from '../../games/lookaway';
 import { matchback } from '../../games/matchback';
@@ -36,7 +38,7 @@ import { typing } from '../../games/typing';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, leftright, juggle];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);

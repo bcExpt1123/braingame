@@ -23,6 +23,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Left or Right** (Spatial): a hand, a foot, a figure or a car is shown turned at an angle. Say whether it is a left one or a right one. Trains mental rotation of familiar shapes.
+  - Original drawings: the back of a hand (nails showing), a footprint seen from above, a figure seen from behind raising one arm, and an open-top car seen from above with the driver on one side. Each is drawn as a right one; a left one is its mirror image.
+  - Half the trials are left ones; shapes and angles come up equally often, in random order, and the same shape at the same angle is not shown twice in a row.
+  - 90° steps (0°, 90°, 180°, 270°) or any angle (steps of 30°); 16, 24 or 40 trials; any mix of hands, feet, figures and cars.
+  - ← / → keys or two big buttons. The summary shows accuracy, the average time to a right answer, and the average times for upright and upside-down pictures (these usually differ: turning a picture in your head takes longer the further it is turned).
+  - Scored at 50 per right answer + a speed bonus (par 1.5 s on average, up to +100% / −50%) − 50 per wrong answer, × 1.2 for any angle.
+  - Win animation at the end: the stage glows and light sweeps across the answer buttons.
 
 ## [1.31.0] - 2026-12-16
 
