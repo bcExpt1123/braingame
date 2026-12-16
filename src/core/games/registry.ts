@@ -4,6 +4,7 @@ import { bigger } from '../../games/bigger';
 import { catchpoint } from '../../games/catchpoint';
 import { concentration } from '../../games/concentration';
 import { driftdots } from '../../games/driftdots';
+import { facerecall } from '../../games/facerecall';
 import { falling } from '../../games/falling';
 import { fishfeed } from '../../games/fishfeed';
 import { flashgrid } from '../../games/flashgrid';
@@ -36,7 +37,7 @@ import { typing } from '../../games/typing';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, facerecall];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);

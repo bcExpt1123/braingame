@@ -23,6 +23,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Face Recall** (Memory): a face is shown for a moment. After a short wait, pick it out of a lineup of look-alikes. Trains face recognition.
+  - Faces are drawn from simple shapes (no photos): face shape, skin, hair style, hair color, eyes, brows, nose and mouth, each with 4–6 looks. Every other face in the lineup differs from the one you saw in exactly 3, 2 or 1 of these features (low, medium or high similarity), and no two faces in a lineup are the same.
+  - The face shows for 2.5 s, then the screen is blank for 1, 3 or 6 s (a bar shows the wait), then the lineup of 4, 6 or 9 faces appears; 10, 15 or 20 rounds.
+  - The first two rounds show the lineup just as the face was shown. After that, a third of the rounds draw every face in the lineup from a slight angle (features shifted, the far ear hidden) and a third change a detail on every face (glasses on or off, smile or not), in random order. Pose and details are always the same for the whole lineup, so they are never a clue.
+  - Tap a face or press its number key (1–9). A wrong pick shakes and the right face is outlined. The log names the features the wrongly picked face had changed. The summary shows right picks for each kind of round (same view, turned, detail changed), the median time to a right pick and the best streak.
+  - Scored at 20 × (faces − 1) per right pick (60 / 100 / 160 for 4 / 6 / 9 faces), × 1 / 1.3 / 1.6 for low / medium / high similarity and × 1 / 1.1 / 1.2 for a 1 / 3 / 6 s wait.
+  - Win animation at the end: the stage glows and light runs across the lineup, face by face.
 
 ## [1.31.0] - 2026-12-16
 
