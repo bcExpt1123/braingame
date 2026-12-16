@@ -23,6 +23,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Conversation Quiz** (Language): read or listen to a short conversation between two people, then answer three questions about what was said and what was meant. Trains comprehension and social reasoning.
+  - 24 conversations of our own, 8 per level, each with 3 multiple-choice questions and a short explanation shown after you answer. Easy: the answers are said outright. Medium: some answers need two lines put together. Hard: people hint, refuse politely, use sarcasm or hide how they feel, and the questions ask what they mean.
+  - Difficulty easy, medium, hard or mixed (easy first, hard last); 3, 5 or 8 conversations per game, all different.
+  - Show: transcript (chat bubbles), transcript + audio (lines appear as they are read aloud), or audio only (two speaker badges, the one talking pulses). Audio uses the browser’s speech synthesis with two different English voices where available, otherwise one voice at two pitches. Play the conversation again as often as you like before the questions. Pausing stops the voice; resuming repeats the line that was cut off. Where the browser can’t speak, the game says so and shows the text instead.
+  - The conversation is hidden while you answer. Options are shuffled each game. Tap an answer or press 1–4; Enter or Space goes on, R replays.
+  - The log records each answer with the option picked and the right one, how long you spent on each conversation and any replays. At the end the board lists each conversation’s result and the number of perfect ones.
+  - Scored at 40 / 60 / 80 per right answer for easy / medium / hard conversations, × 1.25 for audio only (only if the audio really played).
+  - Win animation at the end: the card glows and light runs down the list of conversations.
 
 ## [1.31.0] - 2026-12-16
 
