@@ -23,6 +23,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Faint Find** (Attention): a faint striped patch fades in and out in one of four spots on a grey field; tap where it was. Two right answers in a row make the next patch fainter and each miss makes it stronger, so the game settles at the faintest contrast you can still see. Trains contrast sensitivity.
+  - Each trial: 0.7–1.3 s on the dot in the middle, then the patch (stripes under a soft round fade, at a random angle) fades in and out at the top, left, right or bottom spot. Answer by tapping the spot or with the arrow keys, during the patch or up to 4 s after it starts. An answer before the patch is ignored with a nudge. Spots come up equally often, in shuffled blocks of four.
+  - Contrast follows a 2-down / 1-up staircase (it settles where you are right about 71% of the time): it starts at 25%, steps ×√2 until the second reversal and ×2^¼ after that, between 0.2% and 50%. The game ends after 6, 8 or 12 reversals (or 10 trials per reversal). The threshold is the geometric mean of the contrasts at the reversals, leaving out the first two.
+  - Settings: stripe width fine / medium / coarse (5, 10 or 20 px a cycle), flash time 250, 500 or 1000 ms, length short / medium / long (6, 8 or 12 reversals).
+  - The patch is drawn on a canvas at the screen's pixel density with luminance contrast worked out in linear light, and every pixel is dithered, so contrasts below one 8-bit step still show on average and the patch averages out to exactly the field's grey. No flicker: the patch rises and falls smoothly (up to 120 ms each way), and its contrast never goes above 50%.
+  - A chart shows the staircase on a log scale: every trial marked right, wrong or no answer, reversals ringed, and the threshold as a dashed line at the end. The result screen gives the threshold as a percentage, and says that results depend on the screen and room light, so compare only with your own past runs.
+  - Scored at 100 points per halving of the threshold below 64% (300 at 8%, 500 at 2%, 600 at 1%). × 1.2 for 250 ms flashes, × 1.1 for 500 ms.
+  - Win animation at the end: the field glows and light sweeps along the staircase.
 
 ## [1.31.0] - 2026-12-16
 
