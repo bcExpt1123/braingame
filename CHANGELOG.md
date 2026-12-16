@@ -46,6 +46,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - ← / → keys or two big buttons. The summary shows accuracy, the average time to a right answer, and the average times for upright and upside-down pictures (these usually differ: turning a picture in your head takes longer the further it is turned).
   - Scored at 50 per right answer + a speed bonus (par 1.5 s on average, up to +100% / −50%) − 50 per wrong answer, × 1.2 for any angle.
   - Win animation at the end: the stage glows and light sweeps across the answer buttons.
+- **Turned Map** (Spatial): learn where a few items sit on a small map. The items vanish and the map turns; put each one back where it belongs on the turned map. Trains spatial memory with rotation.
+  - 2–8 items, each a different shape in its own color, on different cells of a 4×4, 5×5 or 6×6 grid. The map is shown upright for 2 s + 0.8 s per item; Enter, Space or the Ready button ends the study time early.
+  - Then the items vanish and the map turns around its middle, clockwise: by 90°, 180° or 270° (each comes up equally often, in random order) or by any angle from 20° to 340° in 5° steps. An orange N marker and edge on the map's top turn with it, so you can tell how far it went. With reduced motion on, the map jumps straight to its angle.
+  - Put the items back one at a time, in random order: the item asked for is shown below the map, and you tap its cell (or Tab to a cell and press Enter). A cell can hold only one item. Items stay upright on the turned map.
+  - After the last item, each placement is ringed green or red, and a dashed line runs from each wrong one to the right cell, where the item shows faintly. The next round starts after 2.2 s.
+  - 6, 10 or 15 rounds. Pausing while the map is shown or turning replays the round with a new layout (same turn); pausing while placing keeps your placements.
+  - A row of round markers fills in as you go (green for a perfect round, partly filled by the share right). The summary shows items right, accuracy, perfect rounds and how many cells off the misses were on average.
+  - Scored at 10 per item put back right + 10 per perfect round. × 1.3 for any angle; × 1.15 for 5×5 and × 1.3 for 6×6.
+  - Win animation at the end: the stage glows, light sweeps across the map from its top corner and the round markers light up in turn.
 
 ## [1.31.0] - 2026-12-16
 
