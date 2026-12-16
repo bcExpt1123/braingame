@@ -23,6 +23,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Listen Back** (Memory): hear a stream of spoken cards and press Match when a card is the same as the one N steps back. An audio-only N-Back that trains working memory.
+  - Cards are spoken with the browser's own speech voice (`speechSynthesis`), never shown: Ace, Two, Three, Four, Six, Seven, Jack and Queen, picked to sound different from each other. A local English voice is used when there is one. If the browser has no voice, the board says so and the round waits instead of playing silently.
+  - Runs on the N-Back engine: each block has 20 + N cards with exactly 6 matches and no accidental ones; adaptive N goes up after a block with 2 or fewer errors and down after one with 6 or more.
+  - Start at 1-, 2-, 3- or 4-back; 2, 3, 5 or 8 blocks; slow, normal or fast pace (a new card every 3, 2.5 or 2 s); adaptive on or off.
+  - Space, M or J, or the big Match button. Pausing silences the voice, and a card cut off early is spoken again on resume.
+  - Scored like N-Back: 20 × N per hit − 20 × N per false alarm, × 0.9 slow and × 1.2 fast.
+  - Win animation at the end: the stage glows, the speaker's sound waves light up one after another and the Match button glows.
 
 ## [1.31.0] - 2026-12-16
 
