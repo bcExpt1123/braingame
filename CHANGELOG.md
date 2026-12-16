@@ -64,6 +64,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - With reduced motion on, the balls fade out of one place and into the next instead of flying.
   - Scored at 5 × the number of balls for each number in its right place (25 a number with 5 balls, 40 with 8). × 1.25 reverse; × 0.9 for a 3 s juggle, × 1.15 for 10 s.
   - Win animation at the end: the stage glows and light sweeps across the balls and the answer boxes.
+- **Directions** (Spatial): start at a crossing on a street map, facing one way. Follow a series of turns and moves in your head, then tap where you end up. Trains navigation.
+  - A plain street map drawn as SVG blocks. The start shows as a dot with an arrow for the way you face. Directions are relative to you: "Turn left, go 2 blocks", "Go straight 1 block", "Turn right, go 3 blocks" and, now and then, "Turn around, go 1 block".
+  - Routes always stay on the map and never end where they started. Moves are 1–3 blocks, and "go straight" or "turn around" never comes twice in a row.
+  - Directions come one at a time, with dots showing progress. Written ones stay up for 1.6 s + 0.4 s per block. Spoken ones are read aloud by the browser. If the browser cannot speak, they are written instead (with a note in the settings, the log, and no spoken bonus).
+  - 3–10 steps per route; 5×5, 6×6 or 7×7 streets; written or spoken; map shown or hidden while the directions are given; 5, 8 or 12 routes.
+  - Tap a crossing, or move a marker with the arrow keys and press Enter or Space. The real route is then drawn, with a green ring at the right crossing and a cross where you picked; Enter or Space goes on. Pausing swaps in a new route.
+  - Scored at 20 per step for each route ended at the right crossing (100 per route at 5 steps), × 1.1 for 6×6 and × 1.2 for 7×7, × 1.3 with the map hidden and × 1.1 for spoken directions. The summary shows accuracy, how far off the misses were and the average time to answer.
+  - Win animation at the end: the map glows and light runs across the blocks from corner to corner.
 
 ## [1.31.0] - 2026-12-16
 
