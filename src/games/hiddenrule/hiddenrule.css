@@ -20,7 +20,8 @@
 .hr-card[data-count='1'] svg { width: 70%; }
 .hr-card[data-count='3'] svg:first-child { grid-column: 1 / -1; width: 46%; }
 .hr-card svg { width: 92%; height: auto; }
-.hr-card.is-current { width: clamp(96px, 26vw, 120px); box-shadow: var(--shadow); animation: deal .25s ease-out both; }
+/* Percentage padding is taken from the parent's width: in the wide draw area 12% would leave no room for the symbols. */
+.hr-card.is-current { --w: clamp(96px, 26vw, 120px); width: var(--w); padding: calc(var(--w) * .12); box-shadow: var(--shadow); animation: deal .25s ease-out both; }
 .hr-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
 .hr-verdict { font: 800 clamp(1.6rem, 7vw, 2.2rem) / 1 var(--font); animation: target-in .2s cubic-bezier(.3,1.6,.5,1) both; }
 .hr-verdict.is-right { color: var(--success); }
