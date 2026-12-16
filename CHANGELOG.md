@@ -23,6 +23,16 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Drive & Spot** (Attention): steer along a winding road while signs pop up at its edges. Tap every sign that matches the target before it goes by. Trains attention while moving.
+  - The road is drawn from above with the car near the bottom. Its bends come from two slow waves with random phases, so every drive is different; it starts straight and eases into the curves. The car always steers faster than the road bends.
+  - Steer with ← → or A / D, or hold the ◀ ▶ buttons under the road (touch). Leaving the road turns the car orange and makes the stage pulse; the log records how long you were off.
+  - Signs stand on posts just outside both edges. The target (a shape in a color, e.g. "blue diamond") is shown above the road for the whole drive. About a third of the signs match it. Most of the others share its shape or its color, so a glance isn't enough.
+  - Tap a sign to catch it, or press Space for the nearest one on screen. A matching sign turns green; any other sign gets a red cross and costs points. A matching sign that scrolls off untapped is a miss.
+  - Slow, medium or fast (90, 130 or 175 units/s); 60, 90 or 120 s; few, some or many signs (every 2.6–3.6, 1.8–2.6 or 1.1–1.7 s). No signs in the first 1.5 s.
+  - Time-based: the road scrolls on the pausable game clock in fixed steps, so it plays the same at any frame rate, and Pause freezes it. With reduced motion on, the road never goes faster than 70 units/s, the center dashes and other moving stripes are left out, the speed multiplier is ×1, and a note shows in the settings and on the board before play.
+  - The summary shows targets caught (of those that went by), wrong taps, the share of time on the road, times off the road and the median time from a sign appearing to its catch.
+  - Scored at 15 per sign caught + the share of time on the road (up to 100) − 10 per wrong tap − 5 per time you left the road. × 1.2 medium / × 1.4 fast, × 1.1 some / × 1.25 many signs.
+  - Win animation at the end: the stage glows and a row of the signs you caught lights up one after another.
 
 ## [1.31.0] - 2026-12-16
 
