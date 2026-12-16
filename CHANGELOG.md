@@ -23,6 +23,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Card Shift** (Logic): sort each card onto one of four piles by the cue shown above it: shape, color or count. The cue changes often, and sometimes the rule reverses. Trains cognitive flexibility.
+  - Unlike Hidden Rule, the rule is never hidden: a cue badge (an icon and a word, each rule in its own color) sits above every card. The challenge is that it changes on about 25%, 45% or 65% of cards ("sometimes", "often", "very often"). Exactly that share of cards switch, at random places, always to one of the other two rules.
+  - Reversals (on by default): a quarter of the cards (never the first) carry a striped, dashed cue with ⇄ and "opposite": the card goes on the pile opposite the one it matches (1 ↔ 4, 2 ↔ 3).
+  - Pile i is shape i, color i and i + 1 symbols. Every card points to a different pile under each rule, so the answer always depends on the cue. The same card never comes twice in a row.
+  - 3 s per card; no answer in time is a miss. After each card a ✓ or ✗ shows briefly, the pile you chose lights up, and after a mistake the right pile is outlined. Then a short blank pause before the next card. Runs on the pausable game clock.
+  - 30, 50 or 80 cards. Tap a pile or press 1–4.
+  - Each card is logged with its cue (switch and reversal marked), the pile chosen and the time. At the end the log gives accuracy on switch vs repeat cards, the switch cost (median right-answer time after a switch minus after a repeat), and accuracy on reversed vs normal cards, with how many reversed cards went on the matching pile (forgot to reverse).
+  - Scored at 10 per right sort + a speed bonus (10 for an instant answer, falling evenly to 0 at 2.5 s) − 10 per wrong pile or miss. × 0.9 sometimes, × 1.15 very often; × 1.2 with reversals.
+  - Win animation at the end: the stage glows and light sweeps across the piles.
 
 ## [1.31.0] - 2026-12-16
 
