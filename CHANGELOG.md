@@ -23,6 +23,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
   - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
   - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
+- **Juggle Numbers** (Memory): numbers appear on a row of balls, then the balls are juggled about. When they land, type the numbers in their original order. Trains working memory under distraction.
+  - Each round: a different digit (0–9) on each ball, shown for 1 s + 0.6 s per ball with the place numbers underneath, then the juggle. Every 280 ms two free balls trade places, one on a high arc and one on a low arc so they never meet, and several pairs are in the air at once. The numbers ride along, so the new order competes with the one you are holding. A juggle never ends with every ball back where it started.
+  - When the balls land they go blank, and you type the numbers with the number keys or the on-screen keypad (Backspace deletes, Enter or ✓ when done). Forward: in the order shown, left to right; reverse: right to left.
+  - The answer is marked place by place: a number counts only in its own place. The reveal marks each box right or wrong, shows the right number under a wrong one, and the balls slide back into their first order.
+  - 3–8 balls; juggle for 3, 6 or 10 s; forward or reverse; 8 rounds. Everything runs on the pausable game clock, so pausing freezes the balls in the air.
+  - The numbers aren't logged until the round is answered (the log is on screen while you play). Each round logs what was shown, what was wanted, what you typed and how many trades the juggle had. At the end the log gives the share right for each place in the answer.
+  - With reduced motion on, the balls fade out of one place and into the next instead of flying.
+  - Scored at 5 × the number of balls for each number in its right place (25 a number with 5 balls, 40 with 8). × 1.25 reverse; × 0.9 for a 3 s juggle, × 1.15 for 10 s.
+  - Win animation at the end: the stage glows and light sweeps across the balls and the answer boxes.
 
 ## [1.31.0] - 2026-12-16
 
