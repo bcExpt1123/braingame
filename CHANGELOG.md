@@ -15,6 +15,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - A chart below shows the share together on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the lowest share answered right, accuracy, the median answer time, reversals and the top level.
   - Scored at 10 + 50 × (1 − share together) per right answer (35 at 50%, 55 at 10%) − 5 per wrong answer or no answer. × 1.3 for 8 directions; × 1.15 for 1000 ms and × 1.3 for 500 ms viewing time.
   - Win animation at the end: the stage glows, the ring buttons light up in turn and light sweeps along the chart.
+- **Line Up** (Attention): two short line segments are shown, one above the other, and the lower one is shifted a tiny bit left or right. Say which way. Trains fine visual acuity (Vernier acuity).
+  - The lines are drawn on a canvas at the screen's own pixel size. The shift is measured in screen pixels, and fractional shifts are drawn with antialiasing (partly lit pixel columns), so it can go down to 0.05 px. The pair sits at a random sub-pixel spot up to 40 px either side of the middle, and the gap between the lines changes (4, 10, 18 or 28 px), so neither the screen edge nor a fixed gap can be used as a guide.
+  - The shift starts at 4 px and follows a 3-down-1-up staircase: ×0.8 after three right answers in a row, ×1.25 after a wrong answer or no answer, between 0.05 and 16 px. It settles where you are right about 79% of the time. The summary reports this as your threshold: the geometric mean of the last 6 reversals, leaving out the first 2.
+  - Display time unlimited (the lines stay up until you answer), 500 or 200 ms (then you have 4 s to answer); 40, 60 or 80 trials. Sides and gaps come up equally often, in random order. Timed displays end in the frame nearest their time, like Look Away.
+  - Left / right arrow keys or two big buttons. An answer before the lines appear is ignored with a nudge. Pausing replays the trial at a new spot.
+  - A chart below shows the shift on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the smallest shift answered right, accuracy and the median answer time. The log records the screen's pixel ratio.
+  - Scored at 400 ÷ the threshold in screen pixels (100 at 4 px, 400 at 1 px, 1600 at 0.25 px), × 1.15 for 500 ms and × 1.3 for 200 ms. Results depend on the screen: compare only against your own past runs.
+  - Win animation at the end: the stage glows, the buttons light up and light sweeps along the chart.
 
 ## [1.31.0] - 2026-12-16
 
