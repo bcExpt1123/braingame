@@ -1,0 +1,41 @@
+/* ---------- Line Up ---------- */
+.lu-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.lu-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.lu-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.lu-stage {
+  position: relative; width: 100%; padding: 16px 8px 40px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); user-select: none; -webkit-user-select: none;
+}
+/* The lines are drawn in the page's text color on a plain background, with no filters or transforms that could blur them. */
+.lu-canvas { display: block; width: 100%; height: 200px; color: var(--text); }
+.lu-tip { position: absolute; top: 12px; left: 0; right: 0; margin: 0; padding: 0 16px; text-align: center; font-weight: 600; font-size: .9rem; color: var(--muted); }
+.lu-status { position: absolute; left: 0; right: 0; bottom: 10px; padding: 0 12px; text-align: center; min-height: 1.6em; font-weight: 700; }
+.lu-feedback { font-size: 1.05rem; animation: fade .15s ease both; }
+.lu-feedback.is-correct { color: var(--success); font-variant-numeric: tabular-nums; animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.lu-feedback.is-wrong { color: var(--danger); }
+.lu-feedback.is-timeout { color: var(--warning); }
+.lu-nudge { color: var(--warning); display: inline-block; animation: shake .3s ease both; }
+.lu-done { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; padding: 12px; border-radius: var(--radius); background: color-mix(in srgb, var(--match-bg) 75%, transparent); }
+.lu-done strong { font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.lu-pad { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lu-btn { min-height: 64px; font-size: 1.2rem; font-weight: 800; touch-action: manipulation; }
+.lu-btn.is-answer { border-color: var(--success); color: var(--success); box-shadow: 0 0 0 2px var(--success); }
+.lu-btn.is-wrong { border-color: var(--danger); color: var(--danger); }
+.lu-chart { width: 100%; margin: 0; display: grid; gap: 4px; justify-items: center; }
+.lu-chart svg { width: 100%; height: 72px; border-radius: 8px; background: var(--bg-sunk); }
+.lu-chart-line { fill: none; stroke: var(--accent); stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: .55; }
+.lu-chart-threshold { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.lu-chart-dot { transform-box: fill-box; transform-origin: center; }
+.lu-chart-dot.is-correct { fill: var(--success); }
+.lu-chart-dot.is-wrong { fill: var(--danger); }
+.lu-chart-dot.is-timeout { fill: var(--warning); }
+.lu-hint { margin: 0; text-align: center; }
+/* Win: the stage glows, the buttons light up and light sweeps along the chart. Reduced motion is handled globally. */
+.lu-board.is-won .lu-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.lu-board.is-won .lu-progress span { background: var(--success); }
+.lu-board.is-won .lu-btn { animation: win-glow .6s ease both; }
+.lu-board.is-won .lu-btn + .lu-btn { animation-delay: 120ms; }
+.lu-board.is-won .lu-chart-dot { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 15ms); }
