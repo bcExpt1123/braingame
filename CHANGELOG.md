@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Drift Dots** (Speed): a cloud of dots moves on screen. Some drift together in one direction while the rest move at random. Say which way the group is drifting. Trains motion sensitivity.
+  - 100 dots in a circle. On every step (60 a second, on a fixed clock) exactly the set share of dots, picked anew each step, moves the signal way; the rest move the same distance in random directions. Each dot lives 12 steps and then reappears somewhere random, and a dot that leaves the circle comes back in on the other side, so no single dot can be tracked.
+  - The share of dots moving together starts at 50% and follows a 2-down-1-up staircase: ×0.8 after two right answers in a row, ×1.25 after a wrong answer or no answer, between 2% and 100%. It settles where you are right about 71% of the time. The summary reports this as your threshold: the geometric mean of the last 6 reversals, leaving out the first 2.
+  - Higher levels show the dots for less time: 85% of the viewing time at 20% together or less, 70% at 10% or less.
+  - 4 or 8 directions; viewing time 2000, 1000 or 500 ms; 30, 50 or 80 trials. Directions come up equally often, in random order.
+  - Arrow keys, or tap a button on the ring around the cloud. With 8 directions, press two arrows together for a diagonal (within 120 ms), or use the number pad (8 up, 9 up-right, …). You can answer while the dots move or up to 5 s after they show; an answer before they appear is ignored with a nudge. Pausing replays the trial with a new cloud.
+  - With reduced motion on, the dots move at half speed, and a warning shows on the board and in the settings before play.
+  - A chart below shows the share together on every trial (log scale) with the threshold as a dashed line. The summary shows the threshold, the lowest share answered right, accuracy, the median answer time, reversals and the top level.
+  - Scored at 10 + 50 × (1 − share together) per right answer (35 at 50%, 55 at 10%) − 5 per wrong answer or no answer. × 1.3 for 8 directions; × 1.15 for 1000 ms and × 1.3 for 500 ms viewing time.
+  - Win animation at the end: the stage glows, the ring buttons light up in turn and light sweeps along the chart.
+
 ## [1.31.0] - 2026-12-16
 
 ### Added
