@@ -1,0 +1,71 @@
+/* ---------- Juggle Numbers ---------- */
+.jg-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.jg-top { width: 100%; display: flex; align-items: center; gap: 10px; }
+.jg-chip {
+  flex: none; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.jg-prompt { font-weight: 600; }
+.jg-bar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.jg-bar span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+/* Ball positions are fractions of the stage; the balls shrink a little when there are many. */
+.jg-stage {
+  --ball: clamp(34px, calc(min(520px, 92vw) / (var(--n) + 2.2)), 64px);
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+  background-image: linear-gradient(to top, var(--bg-sunk) 0 12%, transparent 12%);
+}
+.jg-ball {
+  /* Centred with the translate property, so the shared transform keyframes (win-light) don't move it. */
+  position: absolute; width: var(--ball); height: var(--ball); translate: -50% -50%; display: grid; place-items: center; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 70%, black);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 40%, white), var(--accent) 70%);
+  color: #fff; font: 800 calc(var(--ball) * .48) / 1 var(--font); font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgb(0 0 0 / .35);
+  box-shadow: 0 3px 6px rgb(20 20 50 / .18);
+}
+/* At the reveal the balls slide back into the order they were shown in. */
+.jg-stage.phase-reveal .jg-ball { transition: left .45s ease, top .45s ease; }
+.jg-ball.is-flying { box-shadow: 0 10px 14px rgb(20 20 50 / .16); }
+.jg-stage.phase-idle .jg-ball { opacity: .55 !important; }
+.jg-stage.phase-recall .jg-ball { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--muted) 35%, white), var(--muted) 75%); border-color: color-mix(in srgb, var(--muted) 70%, black); }
+.jg-stage.phase-show .jg-ball { animation: target-in .3s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 50ms); }
+/* Place numbers under the balls while they are shown. */
+.jg-places { position: absolute; left: 0; right: 0; top: calc(80% + var(--ball) / 2 + 2px); }
+.jg-places span { position: absolute; translate: -50% 0; font: 700 .75rem var(--font); color: var(--muted); }
+.jg-done {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 0 12px;
+  background: color-mix(in srgb, var(--match-bg) 80%, transparent); pointer-events: none;
+}
+.jg-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+/* The answer: one box per place. */
+.jg-answer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.jg-slot {
+  position: relative; width: 44px; height: 52px; display: grid; place-items: center; border-radius: 10px;
+  border: 2px solid var(--border); background: var(--bg-sunk); font: 800 1.5rem var(--font); font-variant-numeric: tabular-nums;
+  transition: border-color .15s, background .2s;
+}
+.jg-slot.is-next { border-color: var(--accent); animation: glow 1.2s ease-in-out infinite; }
+.jg-slot.is-right { border-color: var(--success); background: var(--match-bg); animation: hit-pop .3s ease both; animation-delay: calc(var(--i) * 60ms); }
+.jg-slot.is-wrong { border-color: var(--danger); background: var(--wrong-bg); color: var(--danger); }
+/* The right number, small, under a wrong one. */
+.jg-slot small { position: absolute; bottom: -18px; font: 700 .8rem var(--font); color: var(--success); }
+.jg-answer:has(.is-wrong) { margin-bottom: 14px; }
+.jg-keypad { width: min(300px, 100%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.jg-key {
+  height: 48px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+  font: 700 1.3rem var(--font); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s;
+}
+.jg-key:hover:not(:disabled) { border-color: var(--accent); }
+.jg-key:active:not(:disabled) { transform: scale(.94); }
+.jg-key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.jg-key:disabled { cursor: default; opacity: .5; }
+.jg-key-enter { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+.jg-key-back { color: var(--muted); }
+.jg-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps across the balls, then the answer boxes. */
+.jg-board.is-won .jg-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.jg-board.is-won .jg-ball { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 80ms); }
+.jg-board.is-won .jg-slot { animation: win-light .6s ease both; animation-delay: calc(500ms + var(--i) * 80ms); }
