@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Shade Spotter** (Attention): a grid of tiles in one color, with one tile a slightly different shade. Tap it before time runs out. The grid grows and the difference shrinks as you improve. Trains color discrimination and fast visual search.
+  - Colors are picked in OKLCH, and the odd tile differs from the rest in hue, lightness or saturation only, by a set distance in OKLab (Δ, shown as ΔE × 100), so a step looks about the same size for every color and for every kind of difference. Both colors are always inside the sRGB gamut and still differ once rounded to 8 bits. The tiles sit on a neutral grey frame.
+  - Each kind of difference keeps its own Δ: it starts at 12, goes ×0.8 after a tile found on the first tap and ×1.25 after one that took wrong taps, between 0.4 and 16. The grid starts at 3×3 and grows by one every 4 tiles found, up to 8×8.
+  - Settings: difference hue / lightness / saturation / mixed (a random kind for each grid), round length 30, 60 or 90 s, and a **color-vision friendly** mode that uses only lighter or darker tiles, whatever the difference setting says.
+  - A wrong tap takes 2 s off the clock; the grid stays up until you find the tile. Tiles are buttons, so Tab and Enter work too. The clock stops while paused.
+  - The summary shows tiles found, points, median find time, and for each kind the smallest Δ found on the first tap and the Δ it ended at, with the hardest kind (the one that ended highest) marked. The log records every grid, tap and the per-kind results.
+  - Scored at 10 + 20 for every halving of Δ below 16 per tile found (18 at Δ12, 50 at Δ4, 70 at Δ2, 90 at Δ1). × 1.1 for mixed.
+  - Win animation at the end: the grid glows, the last odd tile is marked and light sweeps across the tiles.
+
 ## [1.31.0] - 2026-12-16
 
 ### Added
