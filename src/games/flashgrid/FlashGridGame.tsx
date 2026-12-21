@@ -3,7 +3,7 @@ import type { GameProps } from '../../core/games/types';
 import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Phase, type Tap } from './Board';
 import { cellsText, createGame, summarize, tap as tapCell, type BoardRecord, type FlashGridState } from './engine';
-import { showTimeOf, type FlashGridSettings } from './settings';
+import { showMsOf, type FlashGridSettings } from './settings';
 import './flashgrid.css';
 
 /** "Watch" pause before each pattern. */
@@ -19,13 +19,16 @@ export function FlashGridGame({ settings, status, log, setStats, finish }: GameP
   const [tap, setTap] = useState<Tap | null>(null);
   /** The board that just ended, shown with its answer during feedback and at the end. */
   const [shown, setShown] = useState<BoardRecord | null>(null);
-  const showMs = showTimeOf(settings.show).showMs;
+  /** null: the pattern stays lit until Ready is pressed. */
+  const showMs = showMsOf(settings);
   const stateRef = useRef<FlashGridState>(state);
   const phaseRef = useRef<Phase>('lead');
   const statusRef = useRef(status);
   statusRef.current = status;
   const now = usePausableClock(status);
   const phaseStart = useRef<number | null>(null);
+  /** How long the current pattern was studied (unlimited show only). */
+  const studyMs = useRef<number | null>(null);
   const feedbackMs = useRef(FEEDBACK_OK_MS);
   /** Set when the last board ends: the game finishes once its answer has been shown. */
   const endAfterFeedback = useRef(false);
@@ -82,7 +85,7 @@ export function FlashGridGame({ settings, status, log, setStats, finish }: GameP
           if (elapsed >= LEAD_MS) goTo('show', phaseStart.current + LEAD_MS);
           break;
         case 'show':
-          if (elapsed >= showMs) goTo('input', phaseStart.current + showMs);
+          if (showMs != null && elapsed >= showMs) goTo('input', phaseStart.current + showMs);
           break;
         case 'feedback':
           if (elapsed < feedbackMs.current) break;
@@ -117,6 +120,13 @@ export function FlashGridGame({ settings, status, log, setStats, finish }: GameP
     ]);
   }, [state, shown, setStats]);
 
+  const onReady = useCallback(() => {
+    if (showMs != null || statusRef.current !== 'running' || phaseRef.current !== 'show' || phaseStart.current == null) return;
+    const t = now();
+    studyMs.current = Math.round(t - phaseStart.current);
+    goTo('input', t);
+  }, [goTo, now, showMs]);
+
   const onPick = useCallback(
     (cell: number) => {
       if (statusRef.current !== 'running' || phaseRef.current !== 'input' || phaseStart.current == null) return;
@@ -140,6 +150,7 @@ export function FlashGridGame({ settings, status, log, setStats, finish }: GameP
         pattern: cellsText(rec.grid, rec.pattern),
         wrongCells: cellsText(rec.grid, rec.wrong),
         missedCells: cellsText(rec.grid, missed),
+        ...(studyMs.current != null && { studyMs: studyMs.current }),
         timeMs: rec.timeMs,
       });
       setShown(rec);
@@ -159,6 +170,9 @@ export function FlashGridGame({ settings, status, log, setStats, finish }: GameP
       phase={phase}
       tap={tap}
       onPick={onPick}
+      labels={settings.labels}
+      unlimited={showMs == null}
+      onReady={onReady}
     />
   );
 }
