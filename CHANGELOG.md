@@ -91,6 +91,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Each card is logged with its cue (switch and reversal marked), the pile chosen and the time. At the end the log gives accuracy on switch vs repeat cards, the switch cost (median right-answer time after a switch minus after a repeat), and accuracy on reversed vs normal cards, with how many reversed cards went on the matching pile (forgot to reverse).
   - Scored at 10 per right sort + a speed bonus (10 for an instant answer, falling evenly to 0 at 2.5 s) − 10 per wrong pile or miss. × 0.9 sometimes, × 1.15 very often; × 1.2 with reversals.
   - Win animation at the end: the stage glows and light sweeps across the piles.
+- **Real Word?** (Language): strings of letters appear one at a time. Is it a real word or a made-up one, like "planet" or "plomet"? Answer as fast as you can. Trains instant word recognition.
+  - Real words come from the Anagram Rush list. Made-up words are other words from it with 1, 2 or 3 letters changed (close, medium or far), a vowel for a vowel and a consonant for a consonant. Every run of three letters in the result also occurs in a listed word, so it can be pronounced.
+  - No real word is marked as made up: results are checked against a wider list (ENABLE plus the Debian American and British word lists, names included), cut down to the words the generator could reach. `scripts/build-real-word-list.mjs` rebuilds it, and a test fails if the Anagram Rush list changes without that.
+  - Real and made-up words come up at even odds, with never more than 4 of a kind in a row. No word is used twice until all of that length have been.
+  - Settings: 4, 5, 6, 7 or 8 letters or mixed; close, medium or far; 45, 60 or 90 s.
+  - Left / right arrow keys or two big buttons. The clock stops while paused.
+  - The summary shows the median time for real and for made-up words, and accuracy. Every word is logged, made-up ones with the word they came from.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute.
+  - Win animation at the end: the stage glows and light sweeps along the strip of results.
 
 ## [1.31.0] - 2026-12-16
 
