@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.32.0] - 2026-12-22
 
 ### Added
 - **Drift Dots** (Speed): a cloud of dots moves on screen. Some drift together in one direction while the rest move at random. Say which way the group is drifting. Trains motion sensitivity.
@@ -121,11 +121,16 @@ All notable changes to this project are documented here. The format follows [Kee
   - The log records each answer with the option picked and the right one, how long you spent on each conversation and any replays. At the end the board lists each conversation’s result and the number of perfect ones.
   - Scored at 40 / 60 / 80 per right answer for easy / medium / hard conversations, × 1.25 for audio only (only if the audio really played).
   - Win animation at the end: the card glows and light runs down the list of conversations.
+
+### Changed
 - **Flash Grid**: custom games, unlimited show time, and row and column labels.
   - Custom games: 1–50 boards, a starting grid from 3×3 to 10×10, any number of starting tiles that lights at most 40% of that grid, and a show time from 0.1 to 30 s. The grid can grow up to 10×10 (7×7 in a standard game).
   - Unlimited show time, in standard and custom games: the tiles stay lit until you press **Ready**, then go dark and you tap the ones you remember. The log shows how long you studied each pattern.
   - Letters for columns and numbers for rows around the grid: on grids of 7×7 and up by default, or always, or off. The log now names tiles the same way (C2 instead of r2c3).
   - The difficulty multiplier covers the new choices: × 0.5 for unlimited show, up to × 1.5 for very short ones, and 0.1 per step of starting grid. The standard choices score as before.
+
+### Fixed
+- **Hidden Rule**: the card to sort no longer shows up blank.
 
 ## [1.31.0] - 2026-12-16
 
@@ -582,6 +587,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.32.0]: https://github.com/bcExpt1123/braingame/compare/v1.31.0...v1.32.0
 [1.31.0]: https://github.com/bcExpt1123/braingame/compare/v1.30.0...v1.31.0
 [1.30.0]: https://github.com/bcExpt1123/braingame/compare/v1.29.0...v1.30.0
 [1.29.0]: https://github.com/bcExpt1123/braingame/compare/v1.28.0...v1.29.0
