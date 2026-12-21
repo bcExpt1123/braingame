@@ -1,0 +1,58 @@
+/* ---------- Drive & Spot ---------- */
+.ds-board {
+  --ds-red: #e04f5f; --ds-blue: #3b82f6; --ds-green: #22a06b; --ds-amber: #f2b01e;
+  --ds-grass: #7fbf6a; --ds-road: #5b6270; --ds-line: #f4f1e6;
+  width: min(460px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center;
+}
+.ds-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.ds-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.ds-target { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: var(--bg-sunk); }
+.ds-icon { width: 1.4em; height: 1.4em; }
+.ds-stage {
+  position: relative; width: 100%; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  background: var(--bg-elev); box-shadow: var(--shadow); user-select: none; -webkit-user-select: none;
+}
+.ds-stage.is-off { animation: stage-miss .5s ease infinite; }
+.ds-field { display: block; width: 100%; aspect-ratio: 300 / 400; touch-action: manipulation; }
+.ds-grass { fill: var(--ds-grass); }
+.ds-road { fill: var(--ds-road); }
+.ds-edge { fill: none; stroke: var(--ds-line); stroke-width: 3; }
+.ds-dash { fill: none; stroke: var(--ds-line); stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.ds-look { stroke: rgba(0, 0, 0, .3); stroke-width: 1; stroke-linejoin: round; }
+.ds-look.is-red { fill: var(--ds-red); }
+.ds-look.is-blue { fill: var(--ds-blue); }
+.ds-look.is-green { fill: var(--ds-green); }
+.ds-look.is-amber { fill: var(--ds-amber); }
+.ds-post { stroke: #4a4f57; stroke-width: 3; }
+.ds-plate { fill: #fff; stroke: #4a4f57; stroke-width: 1.5; }
+.ds-hit { fill: transparent; }
+.ds-sign.is-live .ds-hit { cursor: pointer; }
+.ds-sign.is-caught .ds-ring { fill: none; stroke: var(--success); stroke-width: 3; animation: fade .15s ease both; }
+.ds-sign.is-caught { animation: ds-pop .35s ease both; }
+.ds-sign.is-wrong .ds-cross { stroke: var(--danger); stroke-width: 3.5; stroke-linecap: round; }
+.ds-sign.is-wrong > :not(.ds-cross) { opacity: .5; }
+@keyframes ds-pop { 50% { filter: brightness(1.25) drop-shadow(0 0 6px var(--success)); } }
+.ds-car-body { transform-box: fill-box; transform-origin: center; transition: transform .12s ease; }
+.ds-car rect { fill: var(--accent); stroke: rgba(0, 0, 0, .35); stroke-width: 1; }
+.ds-car .ds-car-glass { fill: #dbe7ff; stroke: none; }
+.ds-car.is-off rect:not(.ds-car-glass) { fill: var(--warning); }
+.ds-tip { position: absolute; top: 10px; left: 0; right: 0; margin: 0; padding: 6px 12px; text-align: center; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.ds-warning { color: var(--warning); font-weight: 600; margin: 0; }
+.ds-capped { position: absolute; bottom: 8px; left: 8px; padding: 2px 8px; border-radius: 8px; background: color-mix(in srgb, var(--bg-elev) 85%, transparent); }
+.ds-paused { position: absolute; inset: 0; display: grid; place-content: center; font-weight: 700; }
+.ds-done { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 12px; background: color-mix(in srgb, var(--match-bg) 80%, transparent); }
+.ds-done strong { font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.ds-trophies { height: 22px; max-width: 100%; overflow: visible; }
+.ds-trophy { transform-box: fill-box; transform-origin: center; }
+.ds-pad { display: flex; gap: 12px; }
+.ds-steer { width: 88px; height: 52px; padding: 0; font-size: 1.4rem; touch-action: none; }
+.ds-steer.is-held { background: var(--accent-soft); border-color: var(--accent); }
+.ds-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and the caught signs light up one after another. */
+@keyframes ds-trophy-win { 40% { transform: scale(1.35); filter: brightness(1.3) drop-shadow(0 0 4px var(--success)); } }
+.ds-board.is-won .ds-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.ds-board.is-won .ds-progress span { background: var(--success); }
+.ds-board.is-won .ds-trophy { animation: ds-trophy-win .6s ease both; animation-delay: calc(300ms + var(--i) * 70ms); }
