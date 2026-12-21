@@ -1,14 +1,20 @@
 import { pickUnique, type Rng } from '../../core/utils/random';
-import { GRID_SIZES, MIN_START_TILES, type FlashGridSettings } from './settings';
+import { CUSTOM, GRID_SIZES, maxTilesFor, MIN_START_TILES, type FlashGridSettings } from './settings';
 
-/** Largest grid side; the grid grows up to this as patterns get bigger. */
+/** Largest grid side in a standard game; the grid grows up to this as patterns get bigger. */
 export const MAX_GRID = GRID_SIZES[GRID_SIZES.length - 1];
-/** At most this share of the grid is lit, so a pattern never fills the board. */
-export const MAX_FILL = 0.4;
-/** Fewest lit tiles: mistakes never take a pattern below this. */
+/** Fewest lit tiles: mistakes never take a pattern below this (or below the start, if that is smaller). */
 export const MIN_TILES = MIN_START_TILES;
-/** Most lit tiles: 40% of the largest grid. */
-export const MAX_TILES = Math.floor(MAX_GRID * MAX_GRID * MAX_FILL);
+/** Most lit tiles in a standard game. */
+export const MAX_TILES = maxTilesFor(MAX_GRID);
+
+/** How far patterns and the grid can go in one game. */
+export interface Limits {
+  minTiles: number;
+  /** Smallest grid side (from the settings). */
+  minGrid: number;
+  maxGrid: number;
+}
 
 export interface BoardRecord {
   board: number;
@@ -28,8 +34,7 @@ export interface BoardRecord {
 export interface FlashGridState {
   /** Boards in the game. */
   boards: number;
-  /** Smallest grid side (from the settings). */
-  minGrid: number;
+  limits: Limits;
   tiles: number;
   grid: number;
   pattern: number[];
@@ -42,15 +47,15 @@ export interface FlashGridState {
 export type TapOutcome = 'hit' | 'miss' | 'ignored';
 
 /** Smallest grid (at least `minGrid`) that fits `tiles` lit tiles within MAX_FILL. */
-export function gridFor(tiles: number, minGrid: number): number {
-  let g = Math.max(minGrid, GRID_SIZES[0]);
-  while (g < MAX_GRID && tiles > Math.floor(g * g * MAX_FILL)) g++;
+export function gridFor(tiles: number, minGrid: number, maxGrid: number = MAX_GRID): number {
+  let g = minGrid;
+  while (g < maxGrid && tiles > maxTilesFor(g)) g++;
   return g;
 }
 
 /** Tiles on the next board: one more after a perfect board, one fewer after a mistake. */
-export function nextTiles(tiles: number, perfect: boolean): number {
-  return perfect ? Math.min(MAX_TILES, tiles + 1) : Math.max(MIN_TILES, tiles - 1);
+export function nextTiles(tiles: number, perfect: boolean, limits: Pick<Limits, 'minTiles' | 'maxGrid'>): number {
+  return perfect ? Math.min(maxTilesFor(limits.maxGrid), tiles + 1) : Math.max(limits.minTiles, tiles - 1);
 }
 
 export function buildPattern(tiles: number, grid: number, rng: Rng = Math.random): number[] {
@@ -59,13 +64,17 @@ export function buildPattern(tiles: number, grid: number, rng: Rng = Math.random
 }
 
 function boardWith(state: Omit<FlashGridState, 'grid' | 'pattern' | 'found' | 'wrong'>, rng: Rng): FlashGridState {
-  const grid = gridFor(state.tiles, state.minGrid);
+  const grid = gridFor(state.tiles, state.limits.minGrid, state.limits.maxGrid);
   return { ...state, grid, pattern: buildPattern(state.tiles, grid, rng), found: [], wrong: [] };
 }
 
 export function createGame(settings: FlashGridSettings, rng: Rng = Math.random): FlashGridState {
-  // A start that doesn't fit the start grid's fill limit still gets the start grid as a floor; gridFor grows it.
-  return boardWith({ boards: settings.boards, minGrid: settings.grid, tiles: settings.startTiles, records: [], over: false }, rng);
+  const limits: Limits = {
+    minTiles: Math.min(MIN_TILES, settings.startTiles),
+    minGrid: settings.grid,
+    maxGrid: settings.mode === 'custom' ? CUSTOM.maxGrid : MAX_GRID,
+  };
+  return boardWith({ boards: settings.boards, limits, tiles: settings.startTiles, records: [], over: false }, rng);
 }
 
 /** Taps used so far on this board (each board gets as many taps as it has lit tiles). */
@@ -106,7 +115,7 @@ export function tap(
     // Keep the last board on screen so the answer can be shown.
     return { state: { ...tapped, records, over: true }, outcome, record };
   }
-  const next = boardWith({ boards: state.boards, minGrid: state.minGrid, tiles: nextTiles(state.tiles, record.perfect), records, over: false }, rng);
+  const next = boardWith({ boards: state.boards, limits: state.limits, tiles: nextTiles(state.tiles, record.perfect, state.limits), records, over: false }, rng);
   return { state: next, outcome, record };
 }
 
@@ -139,9 +148,14 @@ export function summarize(records: readonly BoardRecord[]): FlashGridSummary {
   };
 }
 
-/** "r2c3" for a cell. */
+/** "A" for the first column. */
+export function colLetter(col: number): string {
+  return String.fromCharCode(65 + col);
+}
+
+/** "C2" for the cell in the third column of the second row, as in the labels around the grid. */
 export function cellLabel(grid: number, cell: number): string {
-  return `r${Math.floor(cell / grid) + 1}c${(cell % grid) + 1}`;
+  return `${colLetter(cell % grid)}${Math.floor(cell / grid) + 1}`;
 }
 
 export function cellsText(grid: number, cells: readonly number[]): string {

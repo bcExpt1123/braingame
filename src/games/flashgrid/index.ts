@@ -27,10 +27,12 @@ export const flashgrid = defineGame({
     switch (e.type) {
       case 'board_started':
         return `Board ${d.board}/${d.boards} · ${d.tiles} tiles on ${d.grid}×${d.grid}`;
-      case 'board_done':
+      case 'board_done': {
+        const looked = d.studyMs == null ? '' : ` · studied ${(Number(d.studyMs) / 1000).toFixed(1)} s`;
         return d.perfect
-          ? `✓ Board ${d.board} perfect: ${d.tiles} tiles · ${d.timeMs} ms`
-          : `✗ Board ${d.board}: ${d.found}/${d.tiles} right · wrong ${d.wrongCells} · missed ${d.missedCells} · ${d.timeMs} ms`;
+          ? `✓ Board ${d.board} perfect: ${d.tiles} tiles${looked} · ${d.timeMs} ms`
+          : `✗ Board ${d.board}: ${d.found}/${d.tiles} right · wrong ${d.wrongCells} · missed ${d.missedCells}${looked} · ${d.timeMs} ms`;
+      }
       case 'game_over':
         return `Done · ${d.perfectBoards}/${d.boards} perfect · best ${d.bestTiles} tiles · ${d.accuracy}% right`;
       default:

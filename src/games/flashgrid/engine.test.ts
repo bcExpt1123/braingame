@@ -3,9 +3,9 @@ import {
   buildPattern,
   cellLabel,
   cellsText,
+  colLetter,
   createGame,
   gridFor,
-  MAX_FILL,
   MAX_GRID,
   MAX_TILES,
   MIN_TILES,
@@ -15,7 +15,7 @@ import {
   type BoardRecord,
   type FlashGridState,
 } from './engine';
-import { describeSettings, normalizeSettings } from './settings';
+import { describeSettings, MAX_FILL, normalizeSettings, showMsOf, showsLabels } from './settings';
 
 /** Deterministic RNG (mulberry32) so patterns are reproducible. */
 function seeded(seed: number) {
@@ -38,6 +38,8 @@ function solve(s: FlashGridState, rng = seeded(1)) {
 /** First cell that is not lit. */
 const offCell = (s: FlashGridState) => Array.from({ length: s.grid * s.grid }, (_, i) => i).find((i) => !s.pattern.includes(i))!;
 
+const LIMITS = { minTiles: MIN_TILES, maxGrid: MAX_GRID };
+
 describe('gridFor and nextTiles', () => {
   it('keeps at least the starting grid and grows to fit the pattern within the fill limit', () => {
     expect(gridFor(3, 4)).toBe(4);
@@ -53,10 +55,10 @@ describe('gridFor and nextTiles', () => {
     }
   });
   it('adds a tile after a perfect board and removes one after a mistake, within limits', () => {
-    expect(nextTiles(4, true)).toBe(5);
-    expect(nextTiles(4, false)).toBe(3);
-    expect(nextTiles(MIN_TILES, false)).toBe(MIN_TILES);
-    expect(nextTiles(MAX_TILES, true)).toBe(MAX_TILES);
+    expect(nextTiles(4, true, LIMITS)).toBe(5);
+    expect(nextTiles(4, false, LIMITS)).toBe(3);
+    expect(nextTiles(MIN_TILES, false, LIMITS)).toBe(MIN_TILES);
+    expect(nextTiles(MAX_TILES, true, LIMITS)).toBe(MAX_TILES);
   });
 });
 
@@ -125,6 +127,30 @@ describe('tap', () => {
   });
 });
 
+describe('custom games', () => {
+  const game = (r: object, seed = 7) => createGame(normalizeSettings({ mode: 'custom', ...r }), seeded(seed));
+  it('starts on the chosen grid and grows it past the standard limit, up to 10×10', () => {
+    const s = game({ grid: 7, startTiles: 19 });
+    expect(s.grid).toBe(7);
+    const next = solve(s).state;
+    expect(next).toMatchObject({ tiles: 20, grid: 8 });
+    const full = solve(game({ grid: 10, startTiles: 40 })).state;
+    expect(full).toMatchObject({ tiles: 40, grid: 10 });
+    expect(full.pattern).toHaveLength(40);
+  });
+  it('can start below 3 tiles, and mistakes do not go below that start', () => {
+    const s = game({ grid: 3, startTiles: 1 });
+    expect(s).toMatchObject({ tiles: 1, grid: 3 });
+    expect(tap(s, offCell(s), 10).state.tiles).toBe(1);
+    expect(tap(s, s.pattern[0], 10).state.tiles).toBe(2);
+  });
+  it('can be a single board', () => {
+    const r = solve(game({ boards: 1 }));
+    expect(r.state.over).toBe(true);
+    expect(r.state.records).toHaveLength(1);
+  });
+});
+
 describe('summarize', () => {
   const rec = (tiles: number, found: number, wrong: number): BoardRecord => ({
     board: 1, tiles, grid: 4, pattern: [], found: Array(found).fill(0), wrong: Array(wrong).fill(0), perfect: wrong === 0, timeMs: 0,
@@ -145,14 +171,50 @@ describe('summarize', () => {
 
 describe('settings and labels', () => {
   it('normalizes bad input', () => {
-    expect(normalizeSettings({ startTiles: 9, grid: 9, show: 'flash', boards: 99 })).toEqual({ startTiles: 6, grid: 4, show: 'normal', boards: 12 });
-    expect(normalizeSettings({ startTiles: 1, grid: '6', boards: '15', show: 'short' })).toEqual({ startTiles: 3, grid: 6, show: 'short', boards: 15 });
+    expect(normalizeSettings({ startTiles: 9, grid: 9, show: 'flash', boards: 99 })).toEqual({
+      mode: 'standard', startTiles: 6, grid: 4, show: 'normal', showMs: 1200, boards: 12, labels: 'auto',
+    });
+    expect(normalizeSettings({ startTiles: 1, grid: '6', boards: '15', show: 'short' })).toEqual({
+      mode: 'standard', startTiles: 3, grid: 6, show: 'short', showMs: 800, boards: 15, labels: 'auto',
+    });
     expect(describeSettings(normalizeSettings({}))).toBe('12 boards · from 3 tiles · 4×4 · normal show');
   });
-  it('names cells by row and column', () => {
-    expect(cellLabel(4, 0)).toBe('r1c1');
-    expect(cellLabel(5, 7)).toBe('r2c3');
-    expect(cellsText(4, [0, 15])).toBe('r1c1 r4c4');
+  it('clamps custom settings to their own ranges', () => {
+    const custom = (r: object) => normalizeSettings({ mode: 'custom', ...r });
+    expect(custom({ boards: 25, startTiles: 12, grid: 8, showMs: 2500 })).toEqual({
+      mode: 'custom', startTiles: 12, grid: 8, show: 'custom', showMs: 2500, boards: 25, labels: 'auto',
+    });
+    expect(custom({ boards: 0, startTiles: 0, grid: 1, showMs: 1 })).toMatchObject({ boards: 1, startTiles: 1, grid: 3, showMs: 100 });
+    expect(custom({ boards: 999, startTiles: 999, grid: 99, showMs: 1e9 })).toMatchObject({ boards: 50, startTiles: 40, grid: 10, showMs: 30_000 });
+    expect(custom({ startTiles: 10, grid: 4 }).startTiles).toBe(6); // must fit the starting grid
+    expect(custom({ showMs: 'x' }).showMs).toBe(1200);
+    // Standard choices carry over, and custom ones snap back to a standard game.
+    expect(normalizeSettings({ ...normalizeSettings({ show: 'short' }), mode: 'custom' })).toMatchObject({ show: 'custom', showMs: 800 });
+    expect(normalizeSettings({ ...custom({ grid: 10, startTiles: 30, boards: 7 }), mode: 'standard' })).toMatchObject({
+      startTiles: 6, grid: 4, show: 'normal', showMs: 1200, boards: 12,
+    });
+  });
+  it('has an unlimited show time in both modes', () => {
+    expect(showMsOf(normalizeSettings({ show: 'unlimited' }))).toBeNull();
+    expect(showMsOf(normalizeSettings({ mode: 'custom', show: 'unlimited' }))).toBeNull();
+    expect(showMsOf(normalizeSettings({ show: 'long' }))).toBe(1800);
+    // The unused time does not make two equal games look different.
+    expect(normalizeSettings({ mode: 'custom', show: 'unlimited', showMs: 5000 })).toEqual(normalizeSettings({ mode: 'custom', show: 'unlimited', showMs: 300 }));
+  });
+  it('describes custom games', () => {
+    expect(describeSettings(normalizeSettings({ mode: 'custom', boards: 1, startTiles: 1, grid: 8, showMs: 2500 }))).toBe('Custom · 1 board · from 1 tile · 8×8 · 2.5 s show');
+    expect(describeSettings(normalizeSettings({ show: 'unlimited', labels: 'off' }))).toBe('12 boards · from 3 tiles · 4×4 · unlimited show · labels off');
+  });
+  it('labels large grids unless told otherwise', () => {
+    expect([showsLabels('auto', 6), showsLabels('auto', 7), showsLabels('on', 4), showsLabels('off', 10)]).toEqual([false, true, true, false]);
+    expect(normalizeSettings({ labels: 'maybe' }).labels).toBe('auto');
+  });
+  it('names cells by column letter and row number', () => {
+    expect(cellLabel(4, 0)).toBe('A1');
+    expect(cellLabel(5, 7)).toBe('C2');
+    expect(cellsText(4, [0, 15])).toBe('A1 D4');
+    expect(colLetter(9)).toBe('J');
+    expect(cellLabel(10, 99)).toBe('J10');
     expect(cellsText(4, [])).toBe('—');
   });
 });
