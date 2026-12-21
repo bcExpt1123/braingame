@@ -91,6 +91,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Each card is logged with its cue (switch and reversal marked), the pile chosen and the time. At the end the log gives accuracy on switch vs repeat cards, the switch cost (median right-answer time after a switch minus after a repeat), and accuracy on reversed vs normal cards, with how many reversed cards went on the matching pile (forgot to reverse).
   - Scored at 10 per right sort + a speed bonus (10 for an instant answer, falling evenly to 0 at 2.5 s) − 10 per wrong pile or miss. × 0.9 sometimes, × 1.15 very often; × 1.2 with reversals.
   - Win animation at the end: the stage glows and light sweeps across the piles.
+- **Listen Back** (Memory): hear a stream of spoken cards and press Match when a card is the same as the one N steps back. An audio-only N-Back that trains working memory.
+  - Cards are spoken with the browser's own speech voice (`speechSynthesis`), never shown: Ace, Two, Three, Four, Six, Seven, Jack and Queen, picked to sound different from each other. A local English voice is used when there is one. If the browser has no voice, the board says so and the round waits instead of playing silently.
+  - Runs on the N-Back engine: each block has 20 + N cards with exactly 6 matches and no accidental ones; adaptive N goes up after a block with 2 or fewer errors and down after one with 6 or more.
+  - Start at 1-, 2-, 3- or 4-back; 2, 3, 5 or 8 blocks; slow, normal or fast pace (a new card every 3, 2.5 or 2 s); adaptive on or off.
+  - Space, M or J, or the big Match button. Pausing silences the voice, and a card cut off early is spoken again on resume.
+  - Scored like N-Back: 20 × N per hit − 20 × N per false alarm, × 0.9 slow and × 1.2 fast.
+  - Win animation at the end: the stage glows, the speaker's sound waves light up one after another and the Match button glows.
 
 ## [1.31.0] - 2026-12-16
 
