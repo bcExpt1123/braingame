@@ -98,6 +98,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Space, M or J, or the big Match button. Pausing silences the voice, and a card cut off early is spoken again on resume.
   - Scored like N-Back: 20 × N per hit − 20 × N per false alarm, × 0.9 slow and × 1.2 fast.
   - Win animation at the end: the stage glows, the speaker's sound waves light up one after another and the Match button glows.
+- **Card Back** (Memory): playing cards are dealt one at a time. Say whether each one matches the card N back, by suit, by rank, or both. Trains working memory.
+  - Match on **suit** or **rank**: answer Match or No. Match on **suit & rank**: choose between same suit, same rank, both (the same card) and neither.
+  - The first N cards are only shown ("Remember this one"); then every card waits for an answer. There is no clock, but answer times are logged. Cards already dealt sit face down in a pile in the corner.
+  - Each round has exact shares, in random order. Suit or rank rounds: 40% matches, and half of the rest share the other feature (same rank in a suit round, same suit in a rank round) as a lure. Suit & rank rounds: 25% same suit, 25% same rank, 15% the same card, 35% neither. A card never repeats the one just before it unless it is meant to.
+  - Our own four-color deck drawn as SVG: black spades, red hearts, amber diamonds, green clubs.
+  - 1-, 2-, 3- or 4-back; suit, rank or suit & rank; 20, 30 or 40 cards. ← or F for No and → or J for Match; keys 1–4 for Neither / Suit / Rank / Both. After a wrong answer the right button is outlined.
+  - Scored at 10 × N per right answer, × 1.5 for suit & rank. The summary shows accuracy, the median answer time, the best streak and accuracy per kind of card, plus lure errors in suit and rank rounds.
+  - Win animation at the end: the stage glows, the last five cards fan out and light up in turn, and light sweeps along the strip of results.
 
 ## [1.31.0] - 2026-12-16
 
