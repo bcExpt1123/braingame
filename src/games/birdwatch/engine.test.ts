@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../../core/utils/random';
-import { answer, CELL, COLS, createGame, isDone, makeTrial, MAX_FLASH_MS, MIN_FLASH_MS, nextFlash, oddBird, ROWS, spotPoints, summarize } from './engine';
+import { answer, CELL, COLS, createGame, isDone, makeTrial, redeal, MAX_FLASH_MS, MIN_FLASH_MS, nextFlash, oddBird, ROWS, spotPoints, summarize } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 describe('settings', () => {
@@ -73,5 +73,14 @@ describe('answer', () => {
     expect(sum.bestFlashMs).toBe(Math.min(...s.records.filter((r) => r.correct).map((r) => r.flashMs)));
     expect(sum.finalFlashMs).toBe(s.flashMs);
     expect(sum.points).toBe(s.records.reduce((a, r) => a + r.points, 0));
+  });
+
+  it('deals a new flock at the same flash time after a pause', () => {
+    const s0 = createGame(normalizeSettings({ birds: 16 }), seededRng(3));
+    const s1 = redeal(s0, seededRng(4));
+    expect(s1.trial).not.toEqual(s0.trial);
+    expect(s1.trial.birds).toHaveLength(16);
+    expect(s1.trial.flashMs).toBe(s0.trial.flashMs);
+    expect(s1.records).toEqual(s0.records);
   });
 });

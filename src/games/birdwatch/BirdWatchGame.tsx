@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { Board, type Phase } from './Board';
-import { answer, createGame, isDone, PICK_LIMIT_MS, summarize, type BirdWatchState, type Trial, type TrialRecord } from './engine';
+import { answer, createGame, isDone, PICK_LIMIT_MS, redeal, summarize, type BirdWatchState, type Trial, type TrialRecord } from './engine';
 import type { BirdWatchSettings } from './settings';
 import './birdwatch.css';
 
@@ -29,7 +29,7 @@ export function BirdWatchGame({ settings, status, log, setStats, finish }: GameP
     setPhase(p);
   }, []);
 
-  // A pause replays the trial from the fixation cross.
+  // A pause replays the trial from the fixation cross with a new flock (the same one would get a second look).
   useEffect(() => {
     if (status === 'running') {
       if (!logged.current) {
@@ -38,6 +38,9 @@ export function BirdWatchGame({ settings, status, log, setStats, finish }: GameP
       }
       if (phaseRef.current === 'idle' || phaseRef.current === 'hold') goTo('ready', READY_MS);
     } else if (status === 'paused' && ['ready', 'flash', 'mask', 'pick'].includes(phaseRef.current)) {
+      const next = redeal(stateRef.current);
+      stateRef.current = next;
+      setState(next);
       goTo('hold');
     }
   }, [status, log, settings.birds, settings.startMs, settings.trials, goTo]);

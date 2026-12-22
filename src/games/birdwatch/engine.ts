@@ -116,6 +116,12 @@ export function createGame(settings: BirdWatchSettings, rng: Rng = Math.random):
 export const oddBird = (t: Trial) => t.birds.find((b) => b.odd)!;
 export const isDone = (s: BirdWatchState) => s.records.length >= s.settings.trials;
 
+/** A new flock for the current trial at the same flash time (after a pause: the same flock would get a second look). */
+export function redeal(s: BirdWatchState, rng: Rng = Math.random): BirdWatchState {
+  if (isDone(s)) return s;
+  return { ...s, trial: makeTrial(s.settings.birds, s.trial.flashMs, rng) };
+}
+
 /** Answers the current trial with a tapped cell (or null on timeout) and deals the next one. */
 export function answer(s: BirdWatchState, cell: number | null, rtMs: number, rng: Rng = Math.random) {
   const correct = cell != null && cell === oddBird(s.trial).cell;
