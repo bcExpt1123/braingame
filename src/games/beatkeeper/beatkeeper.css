@@ -1,0 +1,43 @@
+/* ---------- Beat Keeper ---------- */
+.bk-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.bk-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.bk-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.bk-note { margin: 0; padding: 6px 12px; border-radius: 10px; background: var(--wrong-bg); font-size: .9rem; }
+.bk-stage {
+  width: 100%; display: grid; gap: 8px; justify-items: center; padding: 14px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.bk-caption { margin: 0; min-height: 2.2rem; display: grid; place-items: center; text-align: center; }
+.bk-big { font: 800 1.6rem var(--font); color: var(--muted); }
+.bk-big.is-turn { color: var(--accent); }
+.bk-verdict { font: 800 1.1rem var(--font); }
+.bk-verdict.is-good { color: var(--match-text); }
+.bk-timeline { width: 100%; height: 48px; }
+.bk-tl-line { stroke: var(--border); stroke-width: .5; }
+.bk-tl-link { stroke-width: .5; }
+.bk-tl-link.is-hit { stroke: var(--success); }
+.bk-tl-link.is-miss { stroke: var(--danger); stroke-dasharray: 1 1; }
+.bk-timeline .is-miss { opacity: .45; }
+.bk-pads { width: 100%; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 10px; }
+.bk-pad {
+  aspect-ratio: 1; max-height: 150px; border-radius: 18px; border: 3px solid color-mix(in srgb, var(--c) 70%, #000); padding: 0;
+  background: color-mix(in srgb, var(--c) 35%, var(--bg-elev)); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: background .12s, transform .08s, box-shadow .12s;
+}
+.bk-pad:disabled { cursor: default; }
+.bk-pad.is-lit { background: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 30%, transparent), 0 0 28px var(--c); transform: scale(1.04); }
+.bk-pad:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.bk-pad-face { display: grid; place-items: center; height: 100%; font: 800 1.6rem var(--font); color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+.bk-strip { min-height: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.bk-strip span { min-width: 24px; padding: 2px 6px; border-radius: 8px; text-align: center; font: 800 .85rem var(--font); color: #fff; animation: fade .2s ease both; }
+.bk-strip .is-perfect { background: var(--success); }
+.bk-strip .is-ok { background: var(--warning); }
+.bk-strip .is-poor { background: var(--danger); }
+.bk-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light runs along the results. */
+.bk-board.is-won .bk-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.bk-board.is-won .bk-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 70ms); }
+.bk-board.is-won .bk-pad { animation: win-glow 1.2s ease both; }

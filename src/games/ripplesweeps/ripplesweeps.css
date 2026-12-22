@@ -1,0 +1,36 @@
+/* ---------- Ripple Sweeps ---------- */
+.rs-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.rs-board .qm-timebar { width: 100%; }
+.rs-stage { width: min(280px, 72vw); aspect-ratio: 1; }
+.rs-canvas { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.rs-tutorial { display: flex; gap: 18px; justify-content: center; }
+.rs-preview { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.rs-preview-disc { position: relative; width: min(150px, 38vw); aspect-ratio: 1; }
+.rs-preview canvas { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.rs-preview figcaption { font-weight: 700; }
+.rs-preview-arrows { position: absolute; inset: 12%; width: 76%; height: 76%; stroke: var(--accent); stroke-width: 2.6; filter: drop-shadow(0 0 2px #fff); }
+.rs-dir { width: 36px; height: 36px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.rs-dir circle { fill: currentColor; stroke: none; color: var(--accent); }
+.rs-status { margin: 0; min-height: 1.5em; text-align: center; font-weight: 600; }
+.rs-status.is-right { color: var(--success); }
+.rs-status.is-wrong { color: var(--danger); }
+.rs-answers { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.rs-answer {
+  position: relative; padding: 12px 8px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--bg-elev);
+  cursor: pointer; touch-action: manipulation; transition: border-color .12s, opacity .2s;
+}
+.rs-answer:not(:disabled):hover { border-color: var(--accent); }
+.rs-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rs-answer:disabled { cursor: default; }
+.rs-answer.is-right { border-color: var(--success); background: var(--match-bg); }
+.rs-answer.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .35s ease both; }
+.rs-answer.is-dim { opacity: .45; }
+.rs-key { position: absolute; top: 4px; left: 8px; font-size: .75rem; color: var(--muted); font-family: var(--mono); }
+.rs-icons { display: inline-flex; gap: 14px; }
+.rs-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.rs-strip span { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-sunk); border: 1px solid var(--border); }
+.rs-strip .is-right { background: var(--success); border-color: transparent; }
+.rs-strip .is-wrong { background: var(--danger); border-color: transparent; }
+/* Win: the disc glows and light runs along the strip of results. */
+.rs-board.is-won .rs-canvas { animation: glow-board 1.4s ease 2; }
+.rs-board.is-won .rs-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
