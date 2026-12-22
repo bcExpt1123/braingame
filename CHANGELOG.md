@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Name Tags** (Memory): meet 3–10 people one at a time, each with a name tag (and optionally a job), then pick the right name (and job) for each as they come back in a different order. Faces are built from simple shapes (shared with Face Recall). Settings for people per round, study time and details to remember; points per right match, minus a penalty per wrong one.
 
 ## [1.32.0] - 2026-12-22
 
