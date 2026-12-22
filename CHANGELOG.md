@@ -5,6 +5,27 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Text Hunter** (Speed): you get a question or a target, like a name, a date or a number, and then a full page of text. Tap the word or phrase that answers it as fast as you can. Trains scanning and skimming.
+  - 15 passages of our own (notices, short articles, a letter and stories; 5 each of about 60, 120 and 220 words) in a content file in the game folder, with 3 to 6 fact questions each. Every answer appears exactly once in its passage, and tapping any word of it counts.
+  - Target types: exact word (a word of 5+ letters that appears only once in the passage and isn’t a common word), fact, or mixed (the two take turns). Passages come round again when there are more rounds than passages, never with the same target twice.
+  - Each round shows the target first; Enter, Space or the button shows the page and starts the clock. A bar shows the time used, with a mark at par. A wrong tap strikes the word out (tapping it again doesn’t count twice). After a find, or when time runs out, the answer is marked for a moment.
+  - Settings: target type, passage length, 5 / 10 / 15 rounds, 10 / 20 / 30 s per round or no limit. The page blurs while paused.
+  - Scored at 50 per find + a speed bonus of up to 50 (25 at par, 0 at twice par) − 15 per wrong tap. Par is 1 s + 20 ms per word of the passage, × 1.5 for a fact question.
+  - Win animation at the end: the card glows and light runs down the list of rounds.
+- **Phrase Flash** (Speed): a phrase flashes for a moment and is covered by a mask. Pick the phrase you saw from four similar ones, or type it. Phrases get longer and the flash gets shorter as you improve. Trains taking in several words at a glance.
+  - 128 phrases of our own from 1 to 8 words, in a content file in the game folder. A phrase is not repeated in a game while fresh ones of its length are left.
+  - Wrong choices are made from the phrase: one word swapped for a real lookalike word (from a list of lookalike groups such as kite / bite / site), a few letters changed (two inner letters swapped, or a vowel changed, in words of 4 letters or more), or two neighboring words swapped. Real lookalike words come first, and each choice changes a different word where it can.
+  - Each trial: a + for 0.6 s, the phrase for the flash time (ended in the frame nearest its time; the real time on screen is logged), then a mask of symbols. A pause before the answer replays the trial with a new phrase.
+  - Answer mode pick (1–4 or tap) or type (case and punctuation don’t matter); starting length 1–6 words; flash time adaptive or fixed at 100, 200, 300, 500, 750 or 1000 ms; 20, 30 or 40 trials. Two right in a row add a word (up to 8), a wrong answer takes one away. Adaptive flash starts at 500 ms and gets 15% shorter after a right answer and 20% longer after a wrong one, between 50 and 1000 ms.
+  - Scored at 10 × √(500 ÷ flash ms) per word read right (7 at 1000 ms, 10 at 500 ms, 16 at 200 ms, 22 at 100 ms). Picking scores the whole phrase or nothing; typing scores each word typed right and in order. × 1.25 for typing.
+  - Win animation at the end: the stage glows and bars for every phrase (height = words, green = right) grow in and light up in turn.
+- **Reading Pacer** (Language): a whole passage is on the page and a guide moves through it line by line at a set speed. Keep up with it, then answer questions. The speed adapts to your answers. Trains steady reading with fewer backward glances.
+  - 12 passages of our own (4 each about 100, 180 and 280 words long), with 3 multiple-choice questions each. A game is 3 passages of the chosen length; the passage is hidden while you answer.
+  - The passage is laid out in lines that fit the board, measured in the page font. Every word gets time in proportion to its length plus one, so the whole passage takes exactly words × 60 000 ÷ wpm ms. The pacer follows the pausable clock frame by frame and starts after a short lead with the first word marked.
+  - Guides: highlight (a soft band on the current line, read words tinted and the current word strongest), fade read lines (everything passed fades out) or free (no guide: read at your own pace and press Done; this measures your normal reading speed).
+  - Starting speed 150, 200, 250, 300 or 400 wpm. Adaptive speed on or off: all three right → one step faster, one wrong → same, more wrong → one step slower, in steps from 100 to 700 wpm.
+  - Scored as average words per minute × share of questions right; free reading counts up to 700 wpm.
+  - Win animation at the end: the card glows, light runs down the passages and their speed bars fill in.
 - **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
   - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
   - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
@@ -43,6 +64,29 @@ All notable changes to this project are documented here. The format follows [Kee
   - 3, 4 or 5 options; 10, 15 or 20 words per game, no word twice; 6, 10 or 15 s per word, shown by a time bar. Tap an option or press 1–5. After a miss the board says which kind of trap you picked, and the summary counts opposites, look-alikes and related words picked.
   - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, − 20 per wrong answer, × 0.9 / 1 / 1.15 for 3 / 4 / 5 options. Running out of time scores nothing.
   - Win animation at the end: the card glows and light sweeps along the strip of results.
+- **Fill the Blank** (Language): a sentence with a missing word and four choices. Pick the word that fits the context best. Trains reading comprehension.
+  - 90 sentences written for the game, 30 per level: easy (everyday things), medium (the rest of the sentence tells you why) and hard (less common words and near-misses that need a careful read). Each has three wrong words of the same kind that are grammatical but don't fit what the sentence means. Mixed takes the levels in turn.
+  - 10, 15 or 20 questions, no sentence twice in a game; 8, 12 or 20 s per question, shown by a time bar. Tap a word or press 1–4. The right word is filled into the sentence after each answer, and stays up longer after a miss so you can read it. Pause hides the sentence and freezes the clock.
+  - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 / 1.1 for easy / medium / hard / mixed. Wrong answers and timeouts score nothing.
+  - Win animation at the end: the card glows and light sweeps along the strip of results.
+- **Odds On** (Math): two bags of colored marbles, two spinners or two piles of cards. Pick which gives the better chance of a given color. Trains probability intuition.
+  - Each choice holds 4–16 items in blue, red, green or yellow. The color to hope for changes every round, and each color also has its own mark (● ▲ ■ ★), so the game works without color vision.
+  - The two chances differ by 20 or more (easy), 8–20 (normal) or 2–8 (hard) percentage points, worked out on exact fractions. Half the rounds are traps: the better choice has no more of the color than the other, only out of a smaller total, so counting the color alone fails.
+  - Bags of marbles, spinners with equal slices, piles of face-down cards, or mixed (the three take turns). 10, 15 or 20 rounds; 10 s to pick, shown by a time bar. ← or 1 for A, → or 2 for B, or tap. After each pick both choices show their odds, e.g. "3 of 5 = 60%". Pause hides the choices and freezes the clock.
+  - Scored at 50 per right pick + a speed bonus of up to 50, falling evenly to 0 at 10 s, × 0.8 / 1 / 1.3 for easy / normal / hard. The summary shows accuracy, traps answered right and the median time.
+  - Win animation at the end: both choices glow and light sweeps along the strip of results.
+- **Best Deal** (Math): two or three groups of coins or price tags appear. Pick the one worth the most, as fast as you can. Trains quick estimation and comparison.
+  - Coins are worth 1, 2, 5, 10, 20, 50 or 100, each its own size and color; price tags run from 0.50 to 9.90 in tenths. Coins, price tags, or mixed (the two take turns).
+  - Every group has the same number of items (3–6), so counting gives nothing away. The best group is ahead of the next by 25–80% (easy), 10–25% (normal) or 2–10% (hard), and is never tied. It sits in any position.
+  - 2 or 3 groups; 10, 15 or 20 rounds. Time to answer is 2 s + 0.8 s per item on screen (11.6 s for 3 groups of 4), shown by a time bar. Tap a group, or press 1–3, or ← → (and ↓ for the middle of three). Each group's total shows after the pick. Pause hides the groups and freezes the clock.
+  - Scored at 50 per right pick + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for easy / normal / hard, × 1.1 for price tags or mixed and × 1.2 for three groups. Wrong picks and timeouts score nothing.
+  - Win animation at the end: the groups glow and light sweeps along the strip of results.
+- **Fair Split** (Math): dots are scattered on a board with a line through it. Decide quickly which side has more dots, or whether the split is even. Trains numerical estimation.
+  - A round board with a straight line through it, tilted up to 35° from upright and up to 12% of the board off center, so the bigger half of the board often holds fewer dots and comparing areas doesn't work. Dots never touch each other or the line.
+  - Dots: few (10–20), some (20–40) or many (40–70). How close: easy (the bigger side has 62–72% of the dots), normal (56–62%) or hard (52–56%), always at least one dot more. About 1 board in 5 is an even split. The bigger side is left or right at random.
+  - 10, 20 or 30 boards; 3, 5 or 8 s to answer each, shown by a time bar. ← / → for the side with more, ↓ or = for Even, or the three buttons. After each answer the dots turn blue and orange by side and both counts show for a moment. Pause hides the board and freezes the clock.
+  - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for an easy / normal / hard split and × 0.9 / 1 / 1.1 for few / some / many dots. Wrong answers and timeouts score nothing. The summary shows accuracy, even boards answered right and the median answer time.
+  - Win animation at the end: the board glows, the line turns green and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
