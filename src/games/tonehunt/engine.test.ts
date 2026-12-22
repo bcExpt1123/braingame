@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../../core/utils/random';
-import { createGame, finishTrial, isDone, makeTrial, MAX_GAP, MIN_GAP, nextGap, scoreTrial, semis, SLOT_MS, sequenceStartMs, slotAt, summarize, targetSlots, trialLengthMs } from './engine';
+import { createGame, finishTrial, redeal, isDone, makeTrial, MAX_GAP, MIN_GAP, nextGap, scoreTrial, semis, SLOT_MS, sequenceStartMs, slotAt, summarize, targetSlots, trialLengthMs } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 describe('settings', () => {
@@ -75,5 +75,14 @@ describe('scoring trials and the staircase', () => {
     expect(s.results[1].gap).toBe(3);
     expect(s.results[2].gap).toBe(2.25);
     expect(s.results[3].gap).toBe(2.93);
+  });
+
+  it('deals a new sequence at the same gap after a pause', () => {
+    const s0 = createGame(normalizeSettings({ length: 16 }), seededRng(2));
+    const s1 = redeal(s0, seededRng(3));
+    expect(s1.trial).not.toEqual(s0.trial);
+    expect(s1.trial.tones).toHaveLength(16);
+    expect(s1.trial.gap).toBe(s0.trial.gap);
+    expect(s1.results).toEqual(s0.results);
   });
 });

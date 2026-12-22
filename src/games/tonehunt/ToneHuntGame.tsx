@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { audioNowMs, audioSupported, getAudio, playTone, stopAll } from './audio';
 import { Board, type Phase } from './Board';
-import { createGame, finishTrial, SLOT_MS, sequenceStartMs, slotAt, summarize, TARGET_MS, TONE_MS, trialLengthMs, type ToneHuntState, type Trial, type TrialResult } from './engine';
+import { createGame, finishTrial, redeal, SLOT_MS, sequenceStartMs, slotAt, summarize, TARGET_MS, TONE_MS, trialLengthMs, type ToneHuntState, type Trial, type TrialResult } from './engine';
 import type { ToneHuntSettings } from './settings';
 import './tonehunt.css';
 
@@ -47,7 +47,8 @@ export function ToneHuntGame({ settings, status, log, setStats, finish }: GamePr
     goTo('trial');
   }, [goTo]);
 
-  // A pause stops the sound and replays the trial from the target tone.
+  // A pause stops the sound and replays the trial from the target tone, with a new sequence
+  // (the same one would be heard twice).
   useEffect(() => {
     if (status === 'running') {
       if (!logged.current) {
@@ -57,6 +58,9 @@ export function ToneHuntGame({ settings, status, log, setStats, finish }: GamePr
       if (phaseRef.current === 'idle' || phaseRef.current === 'hold') startTrial();
     } else if (status === 'paused' && phaseRef.current === 'trial') {
       stopAll();
+      const next = redeal(stateRef.current);
+      stateRef.current = next;
+      setState(next);
       goTo('hold');
     }
   }, [status, log, startTrial, goTo, settings.length, settings.gap, settings.trials]);

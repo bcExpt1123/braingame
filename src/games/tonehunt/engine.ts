@@ -96,6 +96,12 @@ export function scoreTrial(trial: Trial, taps: boolean[]): TrialResult {
   return { gap: trial.gap, targets: hits + misses, hits, misses, falseTaps, taps: trial.isTarget.map((_, i) => !!taps[i]) };
 }
 
+/** A new sequence for the current trial at the same gap (after a pause: the same one would be heard twice). */
+export function redeal(s: ToneHuntState, rng: Rng = Math.random): ToneHuntState {
+  if (s.results.length >= s.settings.trials) return s;
+  return { ...s, trial: makeTrial(s.settings.length, s.trial.gap, rng) };
+}
+
 /** Ends the current trial with the taps given and deals the next one. */
 export function finishTrial(s: ToneHuntState, taps: boolean[], rng: Rng = Math.random) {
   const result = scoreTrial(s.trial, taps);
