@@ -178,6 +178,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - The summary shows right rows, accuracy, right rows a minute, the median time, differences missed and matching rows marked different. Every row is logged with both sides and the kind of change.
   - Scored at 10 per right row − 15 per wrong row, scaled to a minute, × 0.8 for 4 characters and × 1.25 for 8.
   - Win animation at the end: the page glows and light runs down the rows.
+- **Sense or Nonsense** (Language): short sentences appear one at a time. Answer as fast as you can whether each one makes sense, like "An hour is longer than a minute" or "A library has many lions to read". Trains reading for meaning at speed.
+  - 300 sentences of our own in a content file, by length: short (3–5 words), medium (6–8) and long (9–12), half of them nonsense. No trivia: anyone should agree on the answer. Many come in pairs that differ by a word or two, so the wording alone does not give the answer away.
+  - Every 10 sentences are half sense and half nonsense, with never more than 4 of the same answer in a row. No sentence comes up twice in a round; if you read them all, the round ends early.
+  - Settings: short, medium, long or mixed sentences; 60, 90 or 120 s.
+  - The summary shows words read per minute (only sentences answered right count), accuracy and the median time. Every sentence is logged with the answer and time.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute, × 1.3 for medium and mixed sentences and × 1.7 for long ones.
+  - Win animation at the end: the stage glows and light sweeps along the strip of results.
 
 ## [1.31.0] - 2026-12-16
 

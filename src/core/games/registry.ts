@@ -38,6 +38,7 @@ import { rotation } from '../../games/rotation';
 import { samelast } from '../../games/samelast';
 import { sameplace } from '../../games/sameplace';
 import { schulte } from '../../games/schulte';
+import { sense } from '../../games/sense';
 import { sequence } from '../../games/sequence';
 import { shadespot } from '../../games/shadespot';
 import { shapeseq } from '../../games/shapeseq';
@@ -53,7 +54,7 @@ import { typing } from '../../games/typing';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, lanedodger, sameplace, soundalike, feelingmatch, twinwords];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, lanedodger, sameplace, soundalike, feelingmatch, twinwords, sense];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);
