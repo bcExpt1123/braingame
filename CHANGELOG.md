@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
+  - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
+  - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
+  - ← → or A / D, two buttons, or a tap to the left or right of the runner. Each press moves one lane.
+  - A hit makes you stumble for 1 s: no distance counts, and nothing else can hit you. Stepping sideways into an obstacle is a hit too.
+  - Near miss: leaving a blocked lane with 350 ms or less to spare and getting past that row untouched. You must have been in the lane for 300 ms, so hopping in and out doesn't count.
+  - The track moves in fixed time steps on the pausable clock, so it plays the same at any frame rate and freezes while paused. With reduced motion on, it moves at a slow, steady speed and the lane marks stand still.
+  - Scored at 1 per meter + 10 per near miss − 30 per hit, × 1.1 for 4 lanes and × 1.2 for 5.
+  - Win animation at the end: the stage glows and light runs across the lanes.
+
 ## [1.32.0] - 2026-12-22
 
 ### Added
