@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Phrase Flash** (Speed): a phrase flashes for a moment and is covered by a mask. Pick the phrase you saw from four similar ones, or type it. Phrases get longer and the flash gets shorter as you improve. Trains taking in several words at a glance.
+  - 128 phrases of our own from 1 to 8 words, in a content file in the game folder. A phrase is not repeated in a game while fresh ones of its length are left.
+  - Wrong choices are made from the phrase: one word swapped for a real lookalike word (from a list of lookalike groups such as kite / bite / site), a few letters changed (two inner letters swapped, or a vowel changed, in words of 4 letters or more), or two neighboring words swapped. Real lookalike words come first, and each choice changes a different word where it can.
+  - Each trial: a + for 0.6 s, the phrase for the flash time (ended in the frame nearest its time; the real time on screen is logged), then a mask of symbols. A pause before the answer replays the trial with a new phrase.
+  - Answer mode pick (1–4 or tap) or type (case and punctuation don’t matter); starting length 1–6 words; flash time adaptive or fixed at 100, 200, 300, 500, 750 or 1000 ms; 20, 30 or 40 trials. Two right in a row add a word (up to 8), a wrong answer takes one away. Adaptive flash starts at 500 ms and gets 15% shorter after a right answer and 20% longer after a wrong one, between 50 and 1000 ms.
+  - Scored at 10 × √(500 ÷ flash ms) per word read right (7 at 1000 ms, 10 at 500 ms, 16 at 200 ms, 22 at 100 ms). Picking scores the whole phrase or nothing; typing scores each word typed right and in order. × 1.25 for typing.
+  - Win animation at the end: the stage glows and bars for every phrase (height = words, green = right) grow in and light up in turn.
 - **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
   - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
   - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
