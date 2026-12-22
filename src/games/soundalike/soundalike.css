@@ -1,0 +1,48 @@
+/* ---------- Sound Alike ---------- */
+.sa-board { width: min(440px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.sa-warn { margin: 0; color: var(--danger); font-weight: 600; }
+.sa-stage {
+  width: 100%; min-height: clamp(200px, 60vw, 240px); display: grid; place-content: center; justify-items: center; gap: 10px; padding: 14px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.sa-stage.is-ok { animation: stage-hit .35s ease both; }
+.sa-stage.is-bad { animation: shake .4s ease both; }
+.sa-ear { width: min(190px, 50vw); height: auto; overflow: visible; }
+.sa-lobe { fill: none; stroke: var(--muted); stroke-width: 7; stroke-linecap: round; }
+.sa-wave { fill: none; stroke: var(--muted); stroke-width: 6; stroke-linecap: round; opacity: .25; }
+.sa-ear.is-hearing .sa-lobe { stroke: var(--accent); }
+.sa-ear.is-hearing .sa-wave { stroke: var(--accent); animation: sa-ripple .6s ease both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes sa-ripple { 0% { opacity: .2; } 40% { opacity: 1; } 100% { opacity: .3; } }
+.sa-status { margin: 0; min-height: 1.5em; font-weight: 700; text-align: center; }
+.sa-stage.is-ok .sa-status { color: var(--success); }
+.sa-stage.is-bad .sa-status { color: var(--danger); }
+.sa-novoice { display: grid; gap: 8px; text-align: center; max-width: 34ch; }
+.sa-novoice strong { color: var(--danger); font-size: 1.1rem; }
+.sa-choices { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sa-choice {
+  display: grid; justify-items: center; gap: 4px; padding: 18px 8px 12px; border: 2px solid var(--border); border-radius: 14px;
+  background: var(--bg-elev); box-shadow: var(--shadow); color: var(--text); cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, background .2s;
+}
+.sa-choice:not([aria-disabled='true']):hover { border-color: var(--accent); }
+.sa-choice:not([aria-disabled='true']):active { transform: scale(.97); }
+.sa-choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sa-choice[aria-disabled='true'] { cursor: default; }
+.sa-choice:disabled { opacity: .6; }
+.sa-choice.is-answer { border-color: var(--success); background: var(--match-bg); }
+.sa-choice.is-wrong { border-color: var(--danger); background: var(--wrong-bg); }
+.sa-syllable { font: 800 clamp(2rem, 9vw, 2.8rem) / 1 var(--font); }
+.sa-choice kbd { font: 600 .8rem var(--mono); color: var(--muted); }
+.sa-hint { margin: 0; text-align: center; }
+.sa-summary { width: 100%; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sa-summary div { display: grid; justify-items: center; padding: 4px 10px; border-radius: 10px; background: var(--bg-sunk); }
+.sa-summary div.is-full { background: var(--match-bg); }
+.sa-summary dt { font-size: .8rem; color: var(--muted); }
+.sa-summary dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Win: the stage glows, the waves ripple into the ear and light runs along the pairs. */
+.sa-board.is-won .sa-stage { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.sa-board.is-won .sa-status { color: var(--match-text); font-size: 1.2rem; }
+.sa-board.is-won .qm-timebar span { background: var(--success); }
+.sa-board.is-won .sa-lobe { stroke: var(--success); }
+.sa-board.is-won .sa-wave { stroke: var(--success); animation: sa-ripple .8s ease 2 both; animation-delay: calc(200ms + var(--i) * 140ms); }
+.sa-board.is-won .sa-summary div { animation: win-light .7s ease both; animation-delay: calc(300ms + var(--i) * 80ms); }

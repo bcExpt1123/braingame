@@ -20,6 +20,7 @@ import { flock } from '../../games/flock';
 import { gonogo } from '../../games/gonogo';
 import { hiddenrule } from '../../games/hiddenrule';
 import { juggle } from '../../games/juggle';
+import { lanedodger } from '../../games/lanedodger';
 import { leftright } from '../../games/leftright';
 import { lettergrab } from '../../games/lettergrab';
 import { lineup } from '../../games/lineup';
@@ -35,10 +36,12 @@ import { quickmath } from '../../games/quickmath';
 import { reaction } from '../../games/reaction';
 import { rotation } from '../../games/rotation';
 import { samelast } from '../../games/samelast';
+import { sameplace } from '../../games/sameplace';
 import { schulte } from '../../games/schulte';
 import { sequence } from '../../games/sequence';
 import { shadespot } from '../../games/shadespot';
 import { shapeseq } from '../../games/shapeseq';
+import { soundalike } from '../../games/soundalike';
 import { steadytrace } from '../../games/steadytrace';
 import { stepping } from '../../games/stepping';
 import { stroop } from '../../games/stroop';
@@ -49,7 +52,7 @@ import { typing } from '../../games/typing';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, feelingmatch];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, lanedodger, sameplace, soundalike, feelingmatch];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);
