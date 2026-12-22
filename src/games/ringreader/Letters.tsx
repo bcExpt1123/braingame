@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import './letters.css';
 
 /**
  * A letter placed by its center inside a positioned field. `x` and `y` are shares of the half width
