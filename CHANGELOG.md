@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Text Hunter** (Speed): you get a question or a target, like a name, a date or a number, and then a full page of text. Tap the word or phrase that answers it as fast as you can. Trains scanning and skimming.
+  - 15 passages of our own (notices, short articles, a letter and stories; 5 each of about 60, 120 and 220 words) in a content file in the game folder, with 3 to 6 fact questions each. Every answer appears exactly once in its passage, and tapping any word of it counts.
+  - Target types: exact word (a word of 5+ letters that appears only once in the passage and isn’t a common word), fact, or mixed (the two take turns). Passages come round again when there are more rounds than passages, never with the same target twice.
+  - Each round shows the target first; Enter, Space or the button shows the page and starts the clock. A bar shows the time used, with a mark at par. A wrong tap strikes the word out (tapping it again doesn’t count twice). After a find, or when time runs out, the answer is marked for a moment.
+  - Settings: target type, passage length, 5 / 10 / 15 rounds, 10 / 20 / 30 s per round or no limit. The page blurs while paused.
+  - Scored at 50 per find + a speed bonus of up to 50 (25 at par, 0 at twice par) − 15 per wrong tap. Par is 1 s + 20 ms per word of the passage, × 1.5 for a fact question.
+  - Win animation at the end: the card glows and light runs down the list of rounds.
 - **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
   - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
   - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
