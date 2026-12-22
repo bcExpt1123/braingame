@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Phrase Flash** (Speed): a phrase flashes for a moment and is covered by a mask. Pick the phrase you saw from four similar ones, or type it. Phrases get longer and the flash gets shorter as you improve. Trains taking in several words at a glance.
+  - 128 phrases of our own from 1 to 8 words, in a content file in the game folder. A phrase is not repeated in a game while fresh ones of its length are left.
+  - Wrong choices are made from the phrase: one word swapped for a real lookalike word (from a list of lookalike groups such as kite / bite / site), a few letters changed (two inner letters swapped, or a vowel changed, in words of 4 letters or more), or two neighboring words swapped. Real lookalike words come first, and each choice changes a different word where it can.
+  - Each trial: a + for 0.6 s, the phrase for the flash time (ended in the frame nearest its time; the real time on screen is logged), then a mask of symbols. A pause before the answer replays the trial with a new phrase.
+  - Answer mode pick (1–4 or tap) or type (case and punctuation don’t matter); starting length 1–6 words; flash time adaptive or fixed at 100, 200, 300, 500, 750 or 1000 ms; 20, 30 or 40 trials. Two right in a row add a word (up to 8), a wrong answer takes one away. Adaptive flash starts at 500 ms and gets 15% shorter after a right answer and 20% longer after a wrong one, between 50 and 1000 ms.
+  - Scored at 10 × √(500 ÷ flash ms) per word read right (7 at 1000 ms, 10 at 500 ms, 16 at 200 ms, 22 at 100 ms). Picking scores the whole phrase or nothing; typing scores each word typed right and in order. × 1.25 for typing.
+  - Win animation at the end: the stage glows and bars for every phrase (height = words, green = right) grow in and light up in turn.
 - **Reading Pacer** (Language): a whole passage is on the page and a guide moves through it line by line at a set speed. Keep up with it, then answer questions. The speed adapts to your answers. Trains steady reading with fewer backward glances.
   - 12 passages of our own (4 each about 100, 180 and 280 words long), with 3 multiple-choice questions each. A game is 3 passages of the chosen length; the passage is hidden while you answer.
   - The passage is laid out in lines that fit the board, measured in the page font. Every word gets time in proportion to its length plus one, so the whole passage takes exactly words × 60 000 ÷ wpm ms. The pacer follows the pausable clock frame by frame and starts after a short lead with the first word marked.
