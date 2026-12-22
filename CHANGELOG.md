@@ -21,6 +21,30 @@ All notable changes to this project are documented here. The format follows [Kee
   - The track moves in fixed time steps on the pausable clock, so it plays the same at any frame rate and freezes while paused. With reduced motion on, it moves at a slow, steady speed and the lane marks stand still.
   - Scored at 1 per meter + 10 per near miss − 30 per hit, × 1.1 for 4 lanes and × 1.2 for 5.
   - Win animation at the end: the stage glows and light runs across the lanes.
+- **Same Place?** (Speed): shapes flash on a grid. Is each one in the same spot as the one just before, whatever its shape? Trains spatial processing speed.
+  - Each shape flashes for 0.6 s; you can answer while it shows or after it is gone. The first one stays up a little longer because there is nothing to compare it with.
+  - 2×2, 3×3 or 4×4 grid; 45, 60 or 90 s. The spot repeats about half the time, never more than 4 of one kind in a row.
+  - Distractor shapes (on by default): the shape and color stay the same half the time, independently of the spot, so they say nothing about the answer. Off: always the same circle.
+  - ← or No for a different spot, → or Yes for the same one.
+  - With distractors on, the summary compares your median time when the shape misled (same shape elsewhere, or a new shape in the same spot) and when it didn't.
+  - Scored like Same as Last?: 10 per right answer × a streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to 60 s. × 0.9 for 2×2, × 1.1 for 4×4, × 1.2 with distractors.
+  - Win animation at the end: the stage glows and light crosses the grid from corner to corner.
+- **Sound Alike** (Speed): hear one syllable from a pair that sounds nearly the same, like "ba" and "da", and pick the one you heard. Trains fine listening.
+  - Easy pairs start with quite different sounds (ba/la, da/sa, ma/ka), medium pairs differ only in voicing (ba/pa, da/ta, ga/ka), and hard pairs only in where the sound is made (ba/da, pa/ta, ma/na, fa/sa). Play one level or all mixed.
+  - 20, 30 or 40 trials; slow, normal or fast speech. Trials come in shuffled blocks with each syllable of each pair once, so neither button is a better guess.
+  - Tap a syllable, or press ← / → or 1 / 2. After a mistake the right syllable is shown and spoken again. Pausing before you answer plays the trial again.
+  - Spoken with the browser's speech voice (the same voice pick as Listen Back). If there is none, the board and the log say so and the game waits.
+  - The summary shows right answers for each pair, the median answer time and your hardest pair.
+  - Scored at 10 per right answer × 1 / 1.5 / 2 for an easy / medium / hard pair, × 0.9 for slow and × 1.2 for fast speech.
+  - Win animation at the end: the stage glows, sound waves ripple into the ear and light runs along the pairs.
+- **Feeling Match** (Memory): a face shows a feeling for a moment. Pick the face with the same expression from a set of different people. Trains reading emotions.
+  - Faces are drawn from simple shapes: the expression comes only from the brows, eyes and mouth (and a wrinkled nose for disgust). Head shape, skin, hair and nose come from Face Recall and never depend on the feeling.
+  - Every person in a round is different, and every choice shows a different expression, so only the feeling can be matched.
+  - Expression sets: basic (happy, sad, angry, surprised), wide (+ scared, disgusted) and subtle (+ calm, smug, sleepy, worried). When the set has an expression that is easy to mix up with the right one, it is always among the choices.
+  - 3, 4 or 6 choices (up to 4 with the basic set); the face shows for 0.5, 1 or 2 s; 20 rounds.
+  - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
+  - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
+  - Win animation at the end: the stage glows and light runs across the faces.
 
 ## [1.32.0] - 2026-12-22
 
@@ -151,6 +175,30 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 - **Hidden Rule**: the card to sort no longer shows up blank.
+- **Twin Words** (Speed): two columns of look-alike words or numbers, like form / from or 48261 / 48621. Mark each row as same or different, working down as fast as you can. Trains quick, accurate word recognition.
+  - Pages of 8 rows with the current row marked. A new page comes up as soon as the last row is answered.
+  - A different row has one change: two neighbors swapped, a character replaced by a look-alike (b / d, m / n, 3 / 8) or a character dropped. About half the rows match, with never more than 4 of the same answer in a row.
+  - A changed word is mostly not a real word, so half of the matching rows show the same misspelling on both sides. Spotting a typo in one column therefore says nothing about the answer: the two sides have to be compared.
+  - After a wrong answer the row turns red, and in a missed different row the first difference is underlined.
+  - Settings: words, numbers or mixed; 4, 6 or 8 characters; 45, 60 or 90 s. Words come from the Anagram Rush list.
+  - Left / right arrow keys or two big buttons. The clock stops while paused.
+  - The summary shows right rows, accuracy, right rows a minute, the median time, differences missed and matching rows marked different. Every row is logged with both sides and the kind of change.
+  - Scored at 10 per right row − 15 per wrong row, scaled to a minute, × 0.8 for 4 characters and × 1.25 for 8.
+  - Win animation at the end: the page glows and light runs down the rows.
+- **Sense or Nonsense** (Language): short sentences appear one at a time. Answer as fast as you can whether each one makes sense, like "An hour is longer than a minute" or "A library has many lions to read". Trains reading for meaning at speed.
+  - 300 sentences of our own in a content file, by length: short (3–5 words), medium (6–8) and long (9–12), half of them nonsense. No trivia: anyone should agree on the answer. Many come in pairs that differ by a word or two, so the wording alone does not give the answer away.
+  - Every 10 sentences are half sense and half nonsense, with never more than 4 of the same answer in a row. No sentence comes up twice in a round; if you read them all, the round ends early.
+  - Settings: short, medium, long or mixed sentences; 60, 90 or 120 s.
+  - The summary shows words read per minute (only sentences answered right count), accuracy and the median time. Every sentence is logged with the answer and time.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute, × 1.3 for medium and mixed sentences and × 1.7 for long ones.
+- **Real Word?** (Language): strings of letters appear one at a time. Is it a real word or a made-up one, like "planet" or "plomet"? Answer as fast as you can. Trains instant word recognition.
+  - Real words come from the Anagram Rush list. Made-up words are other words from it with 1, 2 or 3 letters changed (close, medium or far), a vowel for a vowel and a consonant for a consonant. Every run of three letters in the result also occurs in a listed word, so it can be pronounced.
+  - No real word is marked as made up: results are checked against a wider list (ENABLE plus the Debian American and British word lists, names included), cut down to the words the generator could reach. `scripts/build-real-word-list.mjs` rebuilds it, and a test fails if the Anagram Rush list changes without that.
+  - Real and made-up words come up at even odds, with never more than 4 of a kind in a row. No word is used twice until all of that length have been.
+  - Settings: 4, 5, 6, 7 or 8 letters or mixed; close, medium or far; 45, 60 or 90 s.
+  - The summary shows the median time for real and for made-up words, and accuracy. Every word is logged, made-up ones with the word they came from.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute.
+  - Win animation at the end: the stage glows and light sweeps along the strip of results.
 
 ## [1.31.0] - 2026-12-16
 
