@@ -1,0 +1,48 @@
+/* ---------- Text Hunter ---------- */
+.th-board { width: min(700px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.th-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.th-top .qm-chip:first-child { margin-right: auto; }
+.th-target {
+  display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 8px 12px; border-radius: var(--radius);
+  background: var(--accent-soft); animation: fade .2s ease both;
+}
+.th-kind { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.th-clock { position: relative; height: 6px; border-radius: 3px; background: var(--bg-sunk); overflow: visible; }
+.th-clock-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--accent); transition: width .1s linear; }
+.th-par { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--success); transform: translateX(-1px); }
+.th-card {
+  min-height: 300px; padding: clamp(12px, 3vw, 20px); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); display: grid; align-content: start;
+}
+.th-intro { text-align: center; align-self: center; }
+.th-brief { display: grid; justify-items: center; gap: 10px; text-align: center; align-self: center; animation: fade .2s ease both; }
+.th-brief p { margin: 0; }
+.th-prompt { margin: 0; font-size: clamp(1.15rem, 4vw, 1.5rem); }
+.th-title { margin: 0 0 8px; font-size: 1.05rem; }
+
+.th-page { font-family: Georgia, 'Times New Roman', serif; font-size: 1.04rem; line-height: 1.7; user-select: none; -webkit-user-select: none; }
+.th-page p { margin: 0 0 .8em; }
+.th-page.is-paused { filter: blur(6px); }
+.th-word { border-radius: 4px; padding: 1px 1px; cursor: pointer; touch-action: manipulation; transition: background-color .12s; }
+@media (hover: hover) { .th-page:not(.is-revealed) .th-word:hover { background: var(--accent-soft); } }
+.th-page.is-revealed .th-word { cursor: default; }
+.th-word.is-wrong { background: var(--wrong-bg); color: var(--danger); text-decoration: line-through; animation: shake .35s ease both; }
+.th-word.is-answer.is-found { background: var(--match-bg); color: var(--match-text); font-weight: 700; box-shadow: 0 0 0 2px var(--success); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.th-word.is-answer.is-missed { background: color-mix(in srgb, #f59e0b 30%, transparent); font-weight: 700; box-shadow: 0 0 0 2px #f59e0b; }
+.th-flash { margin: 0; text-align: center; font-weight: 700; animation: rise .25s ease both; }
+.th-flash.is-ok { color: var(--success); }
+.th-flash.is-bad { color: var(--danger); }
+.th-hint { margin: 0; text-align: center; }
+
+.th-done { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.th-results { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.th-results li {
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px; text-align: left;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-sunk);
+}
+.th-r-prompt { flex: 1; min-width: 0; }
+.th-results li.is-par { border-color: var(--success); }
+.th-results li.is-missed { opacity: .65; }
+/* Win: the card glows and light runs down the list of rounds. */
+.th-board.is-won .th-card { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.th-board.is-won .th-results li { animation: win-light .7s ease both; animation-delay: calc(300ms + var(--i) * 90ms); }

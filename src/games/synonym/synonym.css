@@ -1,0 +1,39 @@
+/* ---------- Synonym Pick ---------- */
+.sp-board { width: min(600px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.sp-card {
+  position: relative; width: 100%; min-height: clamp(130px, 30vw, 170px); display: grid; place-items: center; padding: 26px 18px 18px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.sp-card.is-right { animation: stage-hit .5s ease both; }
+.sp-card.is-wrong { animation: stage-miss .5s ease both; }
+.sp-prompt { position: absolute; top: 12px; left: 0; right: 0; text-align: center; }
+.sp-target { margin: 0; font: 800 clamp(2rem, 9vw, 3rem) / 1.1 var(--font); letter-spacing: .01em; animation: target-in .25s cubic-bezier(.3,1.6,.5,1) both; }
+.sp-options { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sp-option {
+  position: relative; display: grid; place-items: center; min-height: 54px; padding: 10px 26px; border: 2px solid var(--border); border-radius: 12px;
+  background: var(--bg-elev); box-shadow: var(--shadow); font: 700 1.1rem var(--font); color: var(--text); cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .1s, border-color .2s, opacity .2s;
+}
+.sp-option:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.sp-option:hover:not(:disabled) { border-color: var(--accent); }
+.sp-option:active:not(:disabled) { transform: scale(.97); }
+.sp-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sp-option:disabled { cursor: default; }
+.sp-option.is-answer { border-color: var(--success); color: var(--success); }
+.sp-option.is-miss { border-color: var(--danger); animation: shake .35s ease both; }
+.sp-option.is-other { opacity: .5; }
+.sp-key { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font: 600 .75rem var(--mono); color: var(--muted); }
+.sp-word { animation: deal .16s ease-out both; }
+.sp-last { margin: 0; min-height: 1.4em; font-family: var(--mono); color: var(--muted); text-align: center; }
+.sp-last.is-correct { color: var(--success); }
+.sp-last.is-wrong { color: var(--danger); }
+.sp-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.sp-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.sp-strip .is-correct { background: var(--success); }
+.sp-strip .is-wrong { background: var(--danger); }
+.sp-strip .is-timeout { background: var(--warning); }
+/* Win: the card glows and light sweeps along the strip of results. */
+.sp-board.is-won .sp-card { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.sp-board.is-won .sp-last { color: var(--match-text); font-weight: 700; }
+.sp-board.is-won .sp-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 40ms); }
