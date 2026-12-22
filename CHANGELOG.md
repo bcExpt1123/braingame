@@ -189,6 +189,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Shows found / possible for each root, and after it some of the words you missed.
   - Scored at 5 per letter + 15 per affix for each new word ("unhelpful" 75).
   - Win animation at the end: the bench glows and light runs over the words found.
+- **Recipe Scaler** (Math): a recipe for a number of servings; work out each amount for a new number of servings (halve, double, ×1½, ×¾ …). Trains fractions and proportional reasoning.
+  - 12 of our own recipes (pancakes, lentil soup, lemonade, banana bread, …) with 4–5 ingredients each, in cups, spoons, grams, millilitres or whole items.
+  - Amounts are picked so every one scales neatly: whole items and whole grams stay whole, cups and spoons land on halves, thirds, quarters or eighths (fractions) or on at most two decimals (decimals). Servings stay whole too. The math uses exact fractions.
+  - Type each amount and press Enter (or Check). Any way of writing a number counts: 1 1/2, 1½, 3/2, 1.5 or 1,5. Wrong amounts show the right one, and the factor is revealed after checking.
+  - Settings: simple (×2, ×½, ×3), mixed (adds ×1½, ×⅓, ×4, ×¼) or tricky (adds ×¾, ×⅔, ×1¼, ×2½) factors; fractions or decimals; 5, 8 or 12 recipes. No timer, but the summary shows the median time per recipe.
+  - Scored at 10 per right amount − 5 per wrong or empty one, × 1.2 for mixed and × 1.5 for tricky factors.
+  - Win animation at the end: the card glows and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 
