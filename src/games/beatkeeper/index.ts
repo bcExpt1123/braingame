@@ -28,7 +28,7 @@ export const beatkeeper = defineGame({
       case 'rhythm_played':
         return `Rhythm ${d.round} · ${d.length} notes · pad@ms ${d.pattern}`;
       case 'rhythm_replayed':
-        return `Rhythm ${d.round} played again after a pause`;
+        return `Rhythm ${d.round} dealt again after a pause`;
       case 'playback':
         return `${d.hits === d.length ? '✓' : '·'} Rhythm ${d.round}: ${d.hits} / ${d.length} hit · ±${d.medianErrMs} ms · +${d.points} · off by ${d.errors}`;
       case 'game_over':

@@ -119,7 +119,7 @@ export function BeatKeeperGame({ settings, status, log, setStats, finish }: Game
     later(RESULT_MS, afterResult);
   }, [tol, log, afterResult]);
 
-  // Start. Pause stops everything: on resume the rhythm plays again (or, after a result, the game goes on).
+  // Start. Pause stops everything: on resume a new rhythm of the same length plays (or, after a result, the game goes on).
   useEffect(() => {
     const cur = r.current;
     if (status === 'running' && cur.phase === 'idle') {
@@ -133,11 +133,12 @@ export function BeatKeeperGame({ settings, status, log, setStats, finish }: Game
       cur.redo = false;
       if (cur.phase === 'result') afterResult();
       else {
+        // A new rhythm of the same length: the same one again would be a second listen.
         log('rhythm_replayed', { round: cur.round });
-        play();
+        newRound();
       }
     }
-  }, [status, newRound, play, log, afterResult]);
+  }, [status, newRound, log, afterResult]);
 
   useEffect(() => () => clearTimers(), []);
 
