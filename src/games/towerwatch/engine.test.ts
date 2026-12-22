@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../../core/utils/random';
-import { createGame, currentTower, isDone, makeTower, speedBonus, STYLES, studyMs, summarize, tap, timeout, windowName } from './engine';
+import { createGame, currentTower, isDone, makeTower, redeal, speedBonus, STYLES, studyMs, summarize, tap, timeout, windowName } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 describe('settings', () => {
@@ -70,5 +70,24 @@ describe('rounds', () => {
     expect(timeout(s)).toBeNull();
     expect(summarize(s)).toEqual({ rounds: 10, found: 9, missed: 1, wrongTaps: 1, accuracy: 90, speedBonus: 38 + 8 * 25, medianRtMs: 5000 });
     expect(speedBonus(0, 5000)).toBe(50);
+  });
+
+  it('deals a new tower for the round after a pause, keeping its wrong taps', () => {
+    const s0 = createGame(normalizeSettings({ windows: 30, rounds: 10 }), seededRng(4));
+    const t0 = currentTower(s0)!;
+    const wrong = (t0.changed + 1) % t0.before.length;
+    const s1 = tap(s0, wrong, 100).state;
+    const s2 = redeal(s1, seededRng(9));
+    const t2 = currentTower(s2)!;
+    expect(t2).not.toEqual(t0);
+    expect([t2.cols, t2.rows]).toEqual([t0.cols, t0.rows]);
+    expect(s2.towers.slice(1)).toEqual(s0.towers.slice(1));
+    expect(s2.wrongTapped).toEqual([]);
+    expect(summarize(s2).wrongTaps).toBe(1);
+    const r = tap(s2, t2.changed, 1000);
+    expect(r.outcome).toBe('found');
+    if (r.outcome !== 'found') return;
+    expect(r.record.wrongTaps).toBe(1);
+    expect(r.state.carriedWrong).toBe(0);
   });
 });

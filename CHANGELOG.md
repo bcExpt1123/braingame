@@ -62,7 +62,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **Tower Watch** (Attention): a tower full of windows is shown, then briefly blanked and shown again with one window changed. Tap the changed window. Trains change detection.
   - Windows come in six looks of our own: dark, lit, curtains, blinds, a plant on the sill or a glowing lamp. Exactly one window changes to a different look. The blank in between hides the flicker of the change, so it has to be found from memory of the tower.
   - 12 (3 × 4), 20 (4 × 5) or 30 (5 × 6) windows; blank 200, 500 or 1000 ms; 10, 15 or 20 rounds; 5, 10 or 15 s to find it, shown by a time bar. The first view stays up 1.5 s + 60 ms per window.
-  - A wrong window is marked red and you keep looking; it counts once. A missed change is shown with what it changed from and to. Arrow keys move between windows and Enter or Space taps. Pausing replays the round from the first view.
+  - A wrong window is marked red and you keep looking; it counts once. A missed change is shown with what it changed from and to. Arrow keys move between windows and Enter or Space taps. Pausing replays the round from the first view with a new tower; wrong taps already made still count.
   - Scored at 50 per change found + a speed bonus of up to 50, falling evenly to 0 at the time limit, − 20 per wrong window, × 0.8 / 1 / 1.25 for 12 / 20 / 30 windows and × 1 / 1.1 / 1.2 for a 200 / 500 / 1000 ms blank.
   - Win animation at the end: the windows light up floor by floor and light sweeps along the strip of results.
 - **Word Scale** (Language): arrange a few words in order of intensity, e.g. cold → mild → hot → boiling. Trains semantic precision.

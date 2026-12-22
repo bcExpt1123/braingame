@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { Board, type Phase } from './Board';
-import { createGame, currentTower, isDone, studyMs, summarize, tap, timeout, windowName, type RoundRecord, type TowerWatchState } from './engine';
+import { createGame, currentTower, isDone, redeal, studyMs, summarize, tap, timeout, windowName, type RoundRecord, type TowerWatchState } from './engine';
 import type { TowerWatchSettings } from './settings';
 import './towerwatch.css';
 
@@ -43,7 +43,8 @@ export function TowerWatchGame({ settings, status, log, setStats, finish }: Game
     goTo('study', studyMs(settings.windows));
   }, [goTo, settings.windows]);
 
-  // Start, and pause: a pause replays the round from the first view, since the tower has to be seen again.
+  // Start, and pause: a pause replays the round from the first view with a new tower, since the
+  // tower has to be seen again (the same one would give a second look).
   useEffect(() => {
     if (status === 'running') {
       if (!logged.current) {
@@ -52,6 +53,7 @@ export function TowerWatchGame({ settings, status, log, setStats, finish }: Game
       }
       if (phaseRef.current === 'hold') startRound();
     } else if (status === 'paused' && ['study', 'blank', 'search'].includes(phaseRef.current)) {
+      commit(redeal(stateRef.current));
       goTo('hold');
     }
   }, [status, log, settings.windows, settings.blankMs, settings.rounds, settings.limitSec, startRound, goTo]);

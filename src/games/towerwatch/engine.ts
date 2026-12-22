@@ -43,6 +43,8 @@ export interface TowerWatchState {
   towers: Tower[];
   /** Windows tapped wrongly in the current round. */
   wrongTapped: number[];
+  /** Wrong taps of the current round made on a tower that a pause swapped out (they still count). */
+  carriedWrong: number;
   records: RoundRecord[];
 }
 
@@ -60,7 +62,7 @@ export function makeTower(cols: number, rows: number, rng: Rng = Math.random): T
 
 export function createGame(settings: TowerWatchSettings, rng: Rng = Math.random): TowerWatchState {
   const { cols, rows } = sizeOf(settings.windows);
-  return { limitMs: settings.limitSec * 1000, towers: Array.from({ length: settings.rounds }, () => makeTower(cols, rows, rng)), wrongTapped: [], records: [] };
+  return { limitMs: settings.limitSec * 1000, towers: Array.from({ length: settings.rounds }, () => makeTower(cols, rows, rng)), wrongTapped: [], carriedWrong: 0, records: [] };
 }
 
 export const currentTower = (s: TowerWatchState): Tower | undefined => s.towers[s.records.length];
@@ -78,11 +80,11 @@ function finishRound(state: TowerWatchState, found: boolean, rtMs: number): { st
     changed: t.changed,
     from: t.before[t.changed],
     to: t.after[t.changed],
-    wrongTaps: state.wrongTapped.length,
+    wrongTaps: state.wrongTapped.length + state.carriedWrong,
     rtMs: rt,
     speedBonus: found ? speedBonus(rt, state.limitMs) : 0,
   };
-  return { state: { ...state, wrongTapped: [], records: [...state.records, record] }, record };
+  return { state: { ...state, wrongTapped: [], carriedWrong: 0, records: [...state.records, record] }, record };
 }
 
 export type TapResult = { outcome: 'found'; state: TowerWatchState; record: RoundRecord } | { outcome: 'wrong' | 'ignored'; state: TowerWatchState };
@@ -94,6 +96,18 @@ export function tap(state: TowerWatchState, index: number, rtMs: number): TapRes
   if (index === t.changed) return { outcome: 'found', ...finishRound(state, true, rtMs) };
   if (state.wrongTapped.includes(index)) return { outcome: 'ignored', state };
   return { outcome: 'wrong', state: { ...state, wrongTapped: [...state.wrongTapped, index] } };
+}
+
+/**
+ * After a pause the round starts again from the first view, with a new tower: replaying the same one
+ * would give a second look at it. Wrong taps already made still count.
+ */
+export function redeal(state: TowerWatchState, rng: Rng = Math.random): TowerWatchState {
+  const t = currentTower(state);
+  if (!t) return state;
+  const towers = state.towers.slice();
+  towers[state.records.length] = makeTower(t.cols, t.rows, rng);
+  return { ...state, towers, wrongTapped: [], carriedWrong: state.carriedWrong + state.wrongTapped.length };
 }
 
 export function timeout(state: TowerWatchState): { state: TowerWatchState; record: RoundRecord } | null {
@@ -117,7 +131,7 @@ export function summarize(state: TowerWatchState): TowerWatchSummary {
     rounds: r.length,
     found: found.length,
     missed: r.length - found.length,
-    wrongTaps: r.reduce((a, x) => a + x.wrongTaps, 0) + state.wrongTapped.length,
+    wrongTaps: r.reduce((a, x) => a + x.wrongTaps, 0) + state.wrongTapped.length + state.carriedWrong,
     accuracy: r.length ? round((found.length / r.length) * 100) : 0,
     speedBonus: found.reduce((a, x) => a + x.speedBonus, 0),
     medianRtMs: Math.round(median(found.map((x) => x.rtMs))),
