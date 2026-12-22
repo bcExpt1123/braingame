@@ -1,0 +1,34 @@
+/* ---------- Quick Spot ---------- */
+.qs-board { width: min(620px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.qs-window { width: 100%; height: auto; display: block; border-radius: 14px; }
+.qs-belt { fill: var(--bg-elev); stroke: var(--border); stroke-width: 2; }
+.qs-rail { stroke: var(--border); stroke-width: 3; stroke-dasharray: 10 8; }
+.qs-ready { fill: var(--muted); font: 600 20px var(--font); }
+.qs-done { fill: var(--match-text); font: 800 34px var(--font); }
+.qs-question { display: grid; gap: 10px; justify-items: center; animation: fade .2s ease both; }
+.qs-q { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; text-align: center; }
+.qs-probe { width: 52px; height: 52px; flex: none; }
+.qs-swatch { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+.qs-answers { display: grid; grid-template-columns: repeat(2, minmax(110px, 160px)); gap: 10px; }
+.qs-answers.is-count { grid-template-columns: repeat(4, minmax(60px, 90px)); }
+.qs-answer {
+  padding: 14px 10px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--bg-elev); color: var(--text);
+  font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; touch-action: manipulation; transition: border-color .12s, opacity .2s;
+}
+.qs-answer:not(:disabled):hover { border-color: var(--accent); }
+.qs-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qs-answer:disabled { cursor: default; }
+.qs-answer.is-right { border-color: var(--success); background: var(--match-bg); }
+.qs-answer.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .35s ease both; }
+.qs-answer.is-dim { opacity: .45; }
+.qs-status { margin: 0; min-height: 1.5em; font-weight: 600; }
+.qs-status.is-right { color: var(--success); }
+.qs-status.is-wrong { color: var(--danger); }
+.qs-hint { margin: 0; text-align: center; min-height: 3em; }
+.qs-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.qs-strip span { width: 12px; height: 12px; border-radius: 50%; background: var(--bg-sunk); border: 1px solid var(--border); }
+.qs-strip .is-right { background: var(--success); border-color: transparent; }
+.qs-strip .is-wrong { background: var(--danger); border-color: transparent; }
+/* Win: the window glows and light runs along the strip of results. */
+.qs-board.is-won .qs-window { animation: glow-board 1.4s ease 2; }
+.qs-board.is-won .qs-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 40ms); }
