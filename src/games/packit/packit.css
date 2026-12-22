@@ -1,0 +1,41 @@
+/* ---------- Pack It ---------- */
+.pk-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.pk-case { width: min(100%, 380px); height: auto; justify-self: center; display: block; }
+.pk-handle { fill: none; stroke: #8a6a4a; stroke-width: 8; }
+.pk-shell { fill: #b88a5c; stroke: #8a6a4a; stroke-width: 4; }
+.pk-item rect { stroke: none; }
+.pk-item.c0 rect { fill: #5eead4; }
+.pk-item.c1 rect { fill: #fca5a5; }
+.pk-item.c2 rect { fill: #fde68a; }
+.pk-item.c3 rect { fill: #c4b5fd; }
+.pk-item.c4 rect { fill: #93c5fd; }
+.pk-gap rect { fill: #5b4230; stroke: #f5e6d3; stroke-width: 2; stroke-dasharray: 5 4; transition: fill .25s; }
+.pk-gap.is-filled rect { fill: var(--accent); stroke: none; animation: hit-pop .35s ease both; transform-box: fill-box; transform-origin: center; }
+.pk-status { margin: 0; min-height: 1.5em; text-align: center; font-weight: 600; }
+.pk-status.is-right, .pk-status.is-done { color: var(--success); }
+.pk-status.is-wrong { color: var(--danger); animation: shake .35s ease both; }
+.pk-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pk-choice {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 8px;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); cursor: pointer;
+  touch-action: manipulation; transition: border-color .15s, transform .1s, opacity .2s;
+}
+.pk-choice:not(:disabled):hover { border-color: var(--accent); }
+.pk-choice:not(:disabled):active { transform: scale(.97); }
+.pk-choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pk-choice:disabled { cursor: default; }
+.pk-choice.is-answer { border-color: var(--success); background: var(--match-bg); }
+.pk-choice.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .35s ease both; }
+.pk-choice.is-dim { opacity: .45; }
+.pk-key { position: absolute; top: 4px; left: 8px; font-size: .75rem; color: var(--muted); font-family: var(--mono); }
+.pk-piece { width: 100%; height: 100%; }
+.pk-piece rect { fill: var(--accent); stroke: rgba(0, 0, 0, .2); stroke-width: 1.5; }
+.pk-idle { min-height: 240px; display: grid; place-items: center; text-align: center; padding: 0 12px; }
+.pk-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.pk-strip span { width: 12px; height: 12px; border-radius: 3px; background: var(--bg-sunk); border: 1px solid var(--border); }
+.pk-strip .is-right { background: var(--success); border-color: transparent; }
+.pk-strip .is-wrong { background: var(--danger); border-color: transparent; }
+/* Win: the suitcase glows, the packed items light up in a sweep and light runs along the strip. */
+.pk-board.is-won .pk-case { border-radius: 16px; animation: glow-board 1.4s ease 2; }
+.pk-board.is-won .pk-item { transform-box: fill-box; transform-origin: center; animation: win-light .6s ease both; animation-delay: calc(150ms + var(--i) * 40ms); }
+.pk-board.is-won .pk-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 30ms); }

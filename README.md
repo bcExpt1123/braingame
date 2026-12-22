@@ -80,6 +80,7 @@ pnpm build      # static site in dist/ (hash routing, works from any static host
 | What's New | Memory | Study a scene of objects on a 6 × 5 grid; it hides for 0.8 s and comes back with one new object; tap the new one. Every object stays where it is and the new one stays too, so the scene grows by one each round, right or wrong. No two objects alike (8 shapes × 6 colors of our own). Start with 3, 5 or 7 objects; long, normal or short study (0.6, 0.4 or 0.25 s per object, at least 1.5 s); 10, 15 or 20 rounds; 10 s to pick. A missed new object is shown. Pausing replays the round from the study view with a different new object. | 10 per object in the scene for each right pick (60 with 6 objects, 200 with 20), × 0.8 / 1 / 1.25 for long / normal / short study |
 | ✋ Hold the Target | Attention | Remember one target image. Images then appear one at a time at uneven speeds; press for every image except the target. Trains sustained attention. |
 | 🐦 Bird Watch | Speed | A flock of birds flashes briefly; all but one look the same. Tap where the odd bird was. The flash gets shorter as you improve. Trains visual search speed. |
+| 🧳 Pack It | Spatial | A suitcase has one empty gap. Pick the piece that fills it exactly; pieces may be shown turned. Trains spatial visualization under time pressure. |
 
 Every game page has Start / Pause / Resume / Stop. Pause blurs the board, and hiding the tab pauses automatically. Each page also shows a live session log, the best scores, and a "How scoring works" panel.
 
