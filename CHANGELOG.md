@@ -121,6 +121,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - 10, 20 or 30 boards; 3, 5 or 8 s to answer each, shown by a time bar. ← / → for the side with more, ↓ or = for Even, or the three buttons. After each answer the dots turn blue and orange by side and both counts show for a moment. Pause hides the board and freezes the clock.
   - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for an easy / normal / hard split and × 0.9 / 1 / 1.1 for few / some / many dots. Wrong answers and timeouts score nothing. The summary shows accuracy, even boards answered right and the median answer time.
   - Win animation at the end: the board glows, the line turns green and light sweeps along the strip of results.
+- **Unique Picks** (Memory): a tray of items. Each turn, tap one you haven't picked before; then the tray reshuffles and sometimes gains a new item. Picking a repeat ends the round. Trains self-ordered working memory.
+  - 24 items: 12 simple shapes (circle, star, moon, bolt, …), each in two colors that are far apart.
+  - Items sit in a grid with some empty cells, and at least one moves after every pick, so the layout never helps. A new item is marked "new" for one turn.
+  - With growth on, the tray stops growing once every item has been picked, so a round can be cleared: 7 items from 4 with a new one every 2 picks, up to 15 from 8.
+  - Settings: 3, 4, 5, 6 or 8 starting items; a new item every 2 or 3 picks or never; 3, 5 or 8 rounds. No timer.
+  - At the end of a round every picked item shows its pick number, and a repeat is marked with when it was first picked.
+  - Scored at 5 × the items in the tray for each unique pick + 100 per cleared round.
+  - Win animation at the end: the tray glows and light runs along the round results.
 
 ## [1.32.0] - 2026-12-22
 
