@@ -112,6 +112,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - 10, 20 or 30 boards; 3, 5 or 8 s to answer each, shown by a time bar. ← / → for the side with more, ↓ or = for Even, or the three buttons. After each answer the dots turn blue and orange by side and both counts show for a moment. Pause hides the board and freezes the clock.
   - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for an easy / normal / hard split and × 0.9 / 1 / 1.1 for few / some / many dots. Wrong answers and timeouts score nothing. The summary shows accuracy, even boards answered right and the median answer time.
   - Win animation at the end: the board glows, the line turns green and light sweeps along the strip of results.
+- **Wide View** (Attention): a symbol flashes in the center while a star flashes near the edge. Say which symbol was in the center and where the star was. The flash gets shorter as you improve. Trains your useful field of view.
+  - Keep your eyes on the dot. One of 4 symbols (circle, square, triangle, diamond) flashes in the middle, and a star flashes at one of 8 spots on the outer ring, never the same spot twice in a row.
+  - A mask of random strokes follows every flash, so it can't linger as an afterimage. The flash is timed by animation frames from the first frame it is on screen.
+  - Pick the symbol (buttons or 1–4), then the spot (tap it or press 1–8, clockwise from the top). Afterwards the right spot and symbol are shown.
+  - Settings: adaptive or fixed flash time; start (or fixed) at 400, 250, 150 or 80 ms; distractors on or off; 20, 30 or 40 trials. Adaptive: 15% shorter after a fully right trial, 25% longer after a miss, from 20 to 800 ms.
+  - Distractors: 23 triangles flash on three rings around the star.
+  - The summary reports the final flash time, the shortest one with both answers right, where the staircase settled (median of the last 10 trials) and each answer's accuracy.
+  - Scored at 10 + 4000 ÷ flash ms per trial with both answers right, × 1.3 with distractors.
+  - Win animation at the end: the field glows and light runs along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 

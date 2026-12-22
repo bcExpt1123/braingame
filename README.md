@@ -86,6 +86,7 @@ pnpm build      # static site in dist/ (hash routing, works from any static host
 | 🎵 Tone Hunt | Memory | Hear a target tone, then a sequence of tones. Tap each time the target tone plays. The tones get closer in pitch as you improve. Trains auditory memory and discrimination. Sound on. |
 | 〰️ Pitch Sweeps | Speed | Hear two quick tone sweeps, each rising or falling in pitch. Tap the pattern you heard. The sweeps get shorter as you improve. Trains auditory processing speed. Sound on. |
 | 🔉 Sound Pairs | Memory | A grid of face-down cards, each hiding a sound: a tone or a syllable. Flip two at a time to find the matching sounds. Trains auditory memory. Sound on. |
+| Wide View | Attention | Eyes on the dot: one of 4 symbols flashes in the center while a star flashes at one of 8 spots near the edge, followed by a mask of random strokes. Pick the symbol (1–4), then the star's spot (tap it or press 1–8, clockwise from the top). Adaptive (−15% after a fully right trial, +25% after a miss, 20–800 ms) or fixed flash time; start or fixed at 400, 250, 150 or 80 ms. Distractors: 23 triangles flash on three rings around the star. 20, 30 or 40 trials. Reports the final flash time and where it settled (median of the last 10). | 10 + 4000 ÷ flash ms per fully right trial, × 1.3 with distractors |
 
 Every game page has Start / Pause / Resume / Stop. Pause blurs the board, and hiding the tab pauses automatically. Each page also shows a live session log, the best scores, and a "How scoring works" panel.
 
