@@ -59,6 +59,28 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Pantry Count** (Memory): items drop into a closed pantry box and others are taken out, one at a time. At the end, say how many of one item are inside. Trains updating working memory.
+  - The box starts empty and never holds more than 9 of one item, so every answer is one key. About 1 move in 3 takes something out (fewer while the box is nearly empty). The question favors an item that was also taken out.
+  - Items are a tomato, lemon, egg, can and loaf, drawn from simple shapes. Each move also shows in words ("+ Egg in", "− Can out"), so it reads the same with reduced motion.
+  - Settings: 2–5 item types; 6, 10, 14 or 20 moves; slow, normal or fast; 6, 10 or 15 rounds.
+  - Answer with the 0–9 keypad or the number keys. The box then opens to show its contents. Pausing during the moves deals a new round, so a pause can't be used to rehearse.
+  - The summary shows right answers, median answer time and near misses (one off). Every round is logged with its moves.
+  - Scored at 10 × moves + 25 × item types per right count, × 0.8 slow, × 1.3 fast.
+  - Win animation at the end: the stage glows and light runs along the strip of results.
+- **Ripple Sweeps** (Speed): two canvas ring patterns flash in a row, each moving outward or inward; pick the pattern (out-out, out-in, in-out, in-in). Patterns shorten after right answers and lengthen after misses. Settings for starting duration, pattern contrast and trials; more points at shorter durations. With reduced motion, the tutorial shows a still preview with arrows.
+- **Sound Pairs** (Memory): a memory-matching grid where every card hides a sound instead of a picture: short tone patterns or simple syllables, all synthesized with Web Audio. Grids from 2×3 to 5×6; points per pair plus an efficiency bonus against par flips.
+- **Pitch Sweeps** (Speed): hear two quick tone sweeps (synthesized with Web Audio), each rising or falling, and pick the pattern: up-up, up-down, down-up or down-down. Sweeps shorten after right answers and lengthen after misses. Settings for starting sweep length, frequency range and trials; more points at shorter sweeps; reports the final sweep length in ms.
+- **Tone Hunt** (Memory): hear a target tone, then tap every time it plays in a sequence of look-alike tones. Tones are synthesized with Web Audio; the pitch gap narrows after a perfect trial and widens after mistakes. Settings for sequence length, starting pitch gap and trials; points per hit minus a penalty per false tap; reports the final gap in cents.
+- **Quick Spot** (Speed): a busy strip of shapes scrolls past once; then answer whether a given object went by (look-alike "no" probes) or how many of one shape or color went by. Settings for scroll speed, strip length, question type and rounds; points per right answer × a speed multiplier.
+- **Name Tags** (Memory): meet 3–10 people one at a time, each with a name tag (and optionally a job), then pick the right name (and job) for each as they come back in a different order. Faces are built from simple shapes (shared with Face Recall). Settings for people per round, study time and details to remember; points per right match, minus a penalty per wrong one.
+- **Pack It** (Spatial): pick, from four pieces, the one that fills the gap in a packed suitcase; pieces are shown turned, and optionally flipped. With flips off, the mirror image of the gap is a trap. Settings for piece size (3–6 squares), flips, rounds and time per puzzle; scored per fit with a speed bonus, minus a penalty per wrong pick.
+- **Bird Watch** (Speed): a flock of 8–24 birds flashes; one differs in color, facing or wings. Tap where it was. The flash shortens 15% after each right spot and lengthens 25% after a miss; right spots score more at shorter flashes.
+- **Hold the Target** (Attention): remember one target image, then press (Space, J or tap) for every image except the target as images appear one at a time at uneven speeds. Settings for trials, how often the target shows and timing variability; scored per correct response, with a larger penalty for pressing on the target.
+- **What's New** (Memory): study a scene of objects. It hides for a moment and comes back with one new object. Tap the new one. The scene keeps growing each round. Trains visual memory.
+  - Objects sit on a 6 × 5 grid of spots; no two are alike (8 shapes × 6 colors, our own simple shapes). Every object stays where it is, and each round's new object stays too, right or wrong, so the scene grows by one every round.
+  - Start with 3, 5 or 7 objects; 10, 15 or 20 rounds. The study view lasts 0.6 s (long), 0.4 s (normal) or 0.25 s (short) per object on screen, at least 1.5 s, then the scene hides for 0.8 s. You have 10 s to pick, shown by a time bar. A missed new object is pointed out. Pausing replays the round from the study view with a different new object.
+  - Scored at 10 points per object in the scene for each right pick, the new one included (60 with 6 objects, 200 with 20), × 0.8 / 1 / 1.25 for long / normal / short study. The summary shows the biggest scene in which you found the new object.
+  - Win animation at the end: the scene glows, the objects light up in a sweep and light runs along the strip of results.
 - **Tower Watch** (Attention): a tower full of windows is shown, then briefly blanked and shown again with one window changed. Tap the changed window. Trains change detection.
   - Windows come in six looks of our own: dark, lit, curtains, blinds, a plant on the sill or a glowing lamp. Exactly one window changes to a different look. The blank in between hides the flicker of the change, so it has to be found from memory of the tower.
   - 12 (3 × 4), 20 (4 × 5) or 30 (5 × 6) windows; blank 200, 500 or 1000 ms; 10, 15 or 20 rounds; 5, 10 or 15 s to find it, shown by a time bar. The first view stays up 1.5 s + 60 ms per window.
@@ -108,6 +130,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - The walkers move in fixed time steps on the pausable clock, so the game plays the same at any frame rate and freezes while paused.
   - Scored at 10 per walker that reaches its exit − 25 per collision, × 0.8 slow, × 1.3 fast.
   - Win animation at the end: the board glows and its grid lights up.
+- **Unique Picks** (Memory): a tray of items. Each turn, tap one you haven't picked before; then the tray reshuffles and sometimes gains a new item. Picking a repeat ends the round. Trains self-ordered working memory.
+  - 24 items: 12 simple shapes (circle, star, moon, bolt, …), each in two colors that are far apart.
+  - Items sit in a grid with some empty cells, and at least one moves after every pick, so the layout never helps. A new item is marked "new" for one turn.
+  - With growth on, the tray stops growing once every item has been picked, so a round can be cleared: 7 items from 4 with a new one every 2 picks, up to 15 from 8.
+  - Settings: 3, 4, 5, 6 or 8 starting items; a new item every 2 or 3 picks or never; 3, 5 or 8 rounds. No timer.
+  - At the end of a round every picked item shows its pick number, and a repeat is marked with when it was first picked.
+  - Scored at 5 × the items in the tray for each unique pick + 100 per cleared round.
+  - Win animation at the end: the tray glows and light runs along the round results.
 
 ## [1.32.0] - 2026-12-22
 
