@@ -30,6 +30,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - The summary shows right answers for each pair, the median answer time and your hardest pair.
   - Scored at 10 per right answer × 1 / 1.5 / 2 for an easy / medium / hard pair, × 0.9 for slow and × 1.2 for fast speech.
   - Win animation at the end: the stage glows, sound waves ripple into the ear and light runs along the pairs.
+- **Feeling Match** (Memory): a face shows a feeling for a moment. Pick the face with the same expression from a set of different people. Trains reading emotions.
+  - Faces are drawn from simple shapes: the expression comes only from the brows, eyes and mouth (and a wrinkled nose for disgust). Head shape, skin, hair and nose come from Face Recall and never depend on the feeling.
+  - Every person in a round is different, and every choice shows a different expression, so only the feeling can be matched.
+  - Expression sets: basic (happy, sad, angry, surprised), wide (+ scared, disgusted) and subtle (+ calm, smug, sleepy, worried). When the set has an expression that is easy to mix up with the right one, it is always among the choices.
+  - 3, 4 or 6 choices (up to 4 with the basic set); the face shows for 0.5, 1 or 2 s; 20 rounds.
+  - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
+  - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
+  - Win animation at the end: the stage glows and light runs across the faces.
 
 ## [1.32.0] - 2026-12-22
 
