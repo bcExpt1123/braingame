@@ -289,6 +289,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: starting width (1–6 words), pace (relaxed 1.5 s, steady 1.1 s or brisk 0.8 s a line), passage length (short, medium or long; the passages are shared with Word Stream), adaptive on/off.
   - Scored as 50 × average words per line × share of questions right × pace (0.8 / 1 / 1.25). The end screen shows the widest column with at least 2 of 3 right.
   - Win animation at the end: the card glows, light runs down the results and the width bars fill in.
+- **Word Span** (Attention): keep your eyes on a dot in the middle while two short words flash at the same time, one on each side; say whether they were the same, or pick the two you saw. The gap widens as you improve. Trains a wider reading span.
+  - Different from Wide View and Edge Flash: real words on one line, as in reading, not symbols around the edge.
+  - Words of 3–6 letters: the longer ones come from the Typing list, plus a new list of short everyday words, since Typing has almost none of three or four letters.
+  - Same or different: half the pairs are the same word; a different word has the same length and, where possible, the same first letter. Which words: pick the two you saw from six of the same length.
+  - The gap is measured in letter widths of a monospace font between the inner ends of the words. Two right in a row widen it one step (2 up to 40), a miss narrows it one step. The field is measured on screen so the gap never runs off a phone.
+  - Each flash is timed by animation frames and followed by a mask of symbols. A pause during a flash deals new words.
+  - Settings: question (same or different / which words), word length (3–6 letters), flash time (80–200 ms), flashes (20, 30 or 40).
+  - Scored at 10 per right answer plus 2 per letter width of gap, × flash time (80 ms ×1.3 down to 200 ms ×0.85) × 1.25 for which words. The end screen shows the widest gap read reliably (2 of 3 right over at least 3 flashes at that gap or wider).
+  - Win animation at the end: a bar opens out from the dot to the widest reliable span, and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 

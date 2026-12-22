@@ -1,0 +1,51 @@
+/* ---------- Word Span ---------- */
+.wsp-board { width: min(760px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.wsp-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+/* The field: the words sit at --g letter widths apart, measured from their inner ends, centered on the dot. */
+.wsp-field {
+  position: relative; width: 100%; height: 130px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: #23273b; overflow: hidden; user-select: none; -webkit-user-select: none;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(1.1rem, 3.4vw, 1.6rem); color: #f4f6ff;
+}
+.wsp-probe { position: absolute; visibility: hidden; white-space: pre; }
+.wsp-dot {
+  position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #ffcf3f;
+}
+.wsp-dot.is-on { background: #fff; }
+.wsp-word { position: absolute; top: 50%; transform: translateY(-50%); white-space: pre; letter-spacing: 0; }
+.wsp-word.is-left { right: calc(50% + var(--g) * .5ch); }
+.wsp-word.is-right { left: calc(50% + var(--g) * .5ch); }
+.wsp-word.is-mask { color: #9aa0bd; }
+.wsp-word.is-ok { color: #6ee7b7; animation: fade .2s ease both; }
+.wsp-word.is-bad { color: #fda4af; animation: fade .2s ease both; }
+.wsp-prompt { margin: 0; min-height: 1.5em; text-align: center; font-size: 1.05rem; }
+.wsp-ok { color: var(--match-text); font-weight: 800; }
+.wsp-bad { color: var(--danger); font-weight: 800; }
+.wsp-answers { display: flex; gap: 12px; }
+.wsp-answer { min-width: 140px; touch-action: manipulation; }
+.wsp-answer kbd { margin-left: 6px; font-size: .8em; opacity: .7; }
+.wsp-options { width: min(520px, 100%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wsp-option {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 46px; border-radius: 12px; border: 2px solid var(--border);
+  background: var(--bg-elev); color: var(--text); font: 600 1.05rem ui-monospace, Menlo, Consolas, monospace; cursor: pointer;
+  touch-action: manipulation; transition: border-color .15s, transform .1s;
+}
+.wsp-option:hover:not(:disabled) { border-color: var(--accent); }
+.wsp-option:active:not(:disabled) { transform: scale(.96); }
+.wsp-option:disabled { cursor: default; }
+.wsp-option.is-picked { border-color: var(--accent); background: var(--accent-soft, var(--bg-sunk)); }
+.wsp-option.is-shown { border-color: var(--success); background: var(--match-bg); animation: stage-hit .35s ease both; }
+.wsp-option.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .35s ease both; }
+.wsp-key { font: 700 .75rem var(--font); color: var(--muted); }
+.wsp-strip { min-height: 26px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 3px; }
+.wsp-strip span { width: 8px; border-radius: 3px; animation: fade .2s ease both; }
+.wsp-strip .is-correct { background: var(--success); }
+.wsp-strip .is-wrong { background: var(--danger); opacity: .7; }
+/* Win: a bar opens out from the dot to the widest gap read reliably, and light runs along the results. */
+.wsp-span {
+  position: absolute; left: 50%; top: 50%; height: 10px; width: calc((var(--g) + 2 * var(--l)) * 1ch); border-radius: 5px;
+  transform: translate(-50%, -50%); background: linear-gradient(90deg, #ffcf3f, #6ee7b7, #ffcf3f); animation: wsp-open .9s cubic-bezier(.3,1.3,.5,1) both;
+}
+@keyframes wsp-open { from { transform: translate(-50%, -50%) scaleX(0); } }
+.wsp-board.is-won .wsp-field { animation: glow-board 1.4s ease 2; }
+.wsp-board.is-won .wsp-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
