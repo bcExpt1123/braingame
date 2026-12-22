@@ -1,0 +1,43 @@
+/* ---------- Ring Reader ---------- */
+.rr-board { width: min(600px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.rr-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.rr-progress span { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease; }
+.rr-field { position: relative; width: 100%; aspect-ratio: 1; border-radius: 14px; background: #f4f1e8; border: 1px solid var(--border); overflow: hidden; user-select: none; -webkit-user-select: none; }
+.rr-field.is-paused { filter: blur(8px); }
+.rr-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rr-guide { fill: none; stroke: rgb(40 44 60 / .12); stroke-width: .006; stroke-dasharray: .02 .02; }
+.rr-marker { stroke: #e2453b; stroke-width: .014; stroke-linecap: round; animation: fade .12s ease both; }
+.rr-spot { fill: rgb(226 69 59 / .1); stroke: #e2453b; stroke-width: .01; animation: fade .12s ease both; }
+.rr-dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: #e2453b; box-shadow: 0 0 0 4px rgb(226 69 59 / .18); }
+/* Shared with Tight Letters. */
+.fl-letter { position: absolute; translate: -50% -50%; font: 800 1em / 1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; color: #1f2333; pointer-events: none; }
+.fl-letter.is-mask { color: #5b6170; }
+.fl-letter.is-dim { color: rgb(31 35 51 / .3); }
+.fl-letter.is-right { color: #0e9f6e; animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.fl-letter.is-wrong { color: #e2453b; animation: shake .3s ease both; }
+.fl-letter.is-win { color: #0e9f6e; background: #f4f1e8; padding: 0 .12em; border-radius: 4px; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(400ms + var(--i) * 70ms); }
+.rr-overlay { position: absolute; inset: 7% 10% auto; display: grid; place-content: center; gap: 8px; text-align: center; font-weight: 600; color: #1f2333; }
+.rr-done { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 4px; color: #1f2333; }
+.rr-done.is-top { top: 8%; translate: -50% 0; }
+.rr-done strong { font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1 var(--font); color: #0e9f6e; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.rr-status { min-height: 1.5em; font-weight: 700; text-align: center; }
+.rr-choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.rr-choice { min-width: 52px; min-height: 52px; font: 800 1.3rem ui-monospace, Menlo, Consolas, monospace; touch-action: manipulation; }
+.rr-choice.is-blank { opacity: .35; pointer-events: none; }
+.rr-results { display: grid; gap: 6px; justify-items: center; }
+.rr-results ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.rr-results li { display: grid; justify-items: center; padding: 6px 12px; border-radius: 10px; background: var(--match-bg); color: var(--match-text); animation: rise .4s ease both; }
+.rr-hint { margin: 0; text-align: center; }
+/* Win: the widest ring read reliably draws itself, then its letters pop in. */
+.rr-board.is-won .rr-field { animation: glow-board 1.4s ease 2; }
+.rr-board.is-won .rr-progress span { background: var(--success); }
+.rr-win-ring { fill: none; stroke: #0e9f6e; stroke-width: .012; stroke-dasharray: 1; stroke-dashoffset: 1; animation: rr-draw .6s ease forwards; }
+@keyframes rr-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-color-scheme: dark) {
+  .rr-field { background: #1d2132; }
+  .fl-letter, .rr-overlay, .rr-done { color: #eef1fa; }
+  .fl-letter.is-mask { color: #9aa3c7; }
+  .fl-letter.is-win { background: #1d2132; color: #6ee7b7; }
+  .fl-letter.is-dim { color: rgb(238 241 250 / .3); }
+  .rr-guide { stroke: rgb(255 255 255 / .12); }
+}

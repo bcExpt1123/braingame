@@ -1,0 +1,14 @@
+/* ---------- Viewing setup (shared) ---------- */
+.vs-panel { display: grid; gap: 10px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 10px; background: var(--bg-sunk); }
+.vs-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.vs-body { display: grid; gap: 10px; }
+.vs-body p { margin: 0; }
+.vs-card-wrap { overflow-x: auto; padding: 4px 0; }
+.vs-card {
+  position: relative; border-radius: 3.5% / 5.6%; background: linear-gradient(135deg, #5b6cf0, #2bb5a5); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .5);
+}
+.vs-chip { position: absolute; left: 10%; top: 34%; width: 14%; height: 20%; border-radius: 4px; background: #ffd23f; opacity: .85; }
+.vs-row { display: grid; gap: 4px; }
+.vs-row input[type='range'] { width: 100%; }
+.vs-distance input { width: 5em; }
+.vs-actions { display: flex; gap: 8px; justify-content: flex-end; }
