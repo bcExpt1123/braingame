@@ -1,0 +1,55 @@
+/* ---------- Phrase Flash ---------- */
+.pf-board { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.pf-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pf-top .qm-chip:last-child { margin-left: auto; }
+.pf-stage {
+  min-height: 200px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); display: grid; place-items: center; text-align: center;
+}
+.pf-intro p { margin: 4px 0; }
+.pf-fix { font: 300 2.4rem/1 var(--font); color: var(--muted); }
+/* The phrase: no fade in or out, so the flash time is the time on screen. */
+.pf-phrase { font: 600 clamp(1.3rem, 5vw, 2rem)/1.3 var(--font); letter-spacing: .01em; overflow-wrap: anywhere; }
+.pf-mask { font-family: var(--mono); color: var(--muted); letter-spacing: 0; }
+.pf-feedback { display: grid; justify-items: center; gap: 6px; animation: fade .15s ease both; }
+.pf-mark { font-size: 1.6rem; font-weight: 800; }
+.pf-feedback.is-ok .pf-mark { color: var(--success); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.pf-feedback.is-bad .pf-mark { color: var(--danger); animation: shake .4s ease both; }
+.pf-reveal { font-size: clamp(1.1rem, 4vw, 1.5rem); }
+.pf-points { font-weight: 800; color: var(--success); animation: rise .3s ease both; }
+.pf-w-ok { color: var(--success); font-weight: 700; }
+.pf-w-bad { color: var(--danger); text-decoration: line-through; }
+
+.pf-options { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.pf-option {
+  width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; font: 600 1.05rem/1.3 var(--font); color: inherit;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); cursor: pointer;
+  touch-action: manipulation; transition: border-color .15s, opacity .2s, transform .1s;
+}
+.pf-option:not([aria-disabled='true']):hover { border-color: var(--accent); }
+.pf-option:not([aria-disabled='true']):active { transform: scale(.98); }
+.pf-option[aria-disabled='true'] { cursor: default; }
+.pf-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pf-key {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--bg-elev);
+  font-size: .8rem; font-weight: 700; color: var(--muted);
+}
+.pf-option.is-right { border-color: var(--success); background: var(--match-bg); }
+.pf-option.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .4s ease both; }
+.pf-option.is-dim { opacity: .45; }
+.pf-type { display: flex; gap: 8px; }
+.pf-type input {
+  flex: 1; min-width: 0; padding: 10px 12px; font: 600 1.05rem var(--font); color: inherit;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk);
+}
+.pf-type input:focus { outline: none; border-color: var(--accent); }
+.pf-hint { margin: 0; text-align: center; }
+
+.pf-done { display: grid; justify-items: center; gap: 12px; width: 100%; }
+.pf-track { list-style: none; margin: 0; padding: 0; height: 64px; width: 100%; display: flex; align-items: flex-end; gap: 3px; }
+.pf-track li { flex: 1; min-width: 3px; height: calc(12% + var(--h) * 88%); border-radius: 3px 3px 0 0; background: var(--danger); opacity: .55; }
+.pf-track li.is-ok { background: var(--success); opacity: 1; }
+/* Win: the stage glows and light runs along the bars of the phrases. */
+.pf-board.is-won .pf-stage { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.pf-board.is-won .pf-track li { animation: pf-grow .5s ease both, win-light .7s ease both; animation-delay: calc(var(--i) * 40ms), calc(500ms + var(--i) * 40ms); transform-origin: bottom; }
+@keyframes pf-grow { from { transform: scaleY(0); } }

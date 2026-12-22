@@ -63,7 +63,7 @@ export function useSpeech() {
     };
   }, []);
 
-  const speak = useCallback((text: string) => {
+  const speak = useCallback((text: string, rate = 1.1) => {
     if (!hasSpeechApi()) return;
     const synth = window.speechSynthesis;
     // Drop anything still queued, so a slow voice never falls behind the trials.
@@ -71,7 +71,7 @@ export function useSpeech() {
     const u = new SpeechSynthesisUtterance(text);
     if (voice.current) u.voice = voice.current;
     u.lang = voice.current?.lang ?? 'en-US';
-    u.rate = 1.1;
+    u.rate = rate;
     synth.speak(u);
   }, []);
 
