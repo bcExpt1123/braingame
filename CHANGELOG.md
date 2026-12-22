@@ -5,6 +5,23 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
+  - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
+  - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
+  - ← → or A / D, two buttons, or a tap to the left or right of the runner. Each press moves one lane.
+  - A hit makes you stumble for 1 s: no distance counts, and nothing else can hit you. Stepping sideways into an obstacle is a hit too.
+  - Near miss: leaving a blocked lane with 350 ms or less to spare and getting past that row untouched. You must have been in the lane for 300 ms, so hopping in and out doesn't count.
+  - The track moves in fixed time steps on the pausable clock, so it plays the same at any frame rate and freezes while paused. With reduced motion on, it moves at a slow, steady speed and the lane marks stand still.
+  - Scored at 1 per meter + 10 per near miss − 30 per hit, × 1.1 for 4 lanes and × 1.2 for 5.
+  - Win animation at the end: the stage glows and light runs across the lanes.
+- **Same Place?** (Speed): shapes flash on a grid. Is each one in the same spot as the one just before, whatever its shape? Trains spatial processing speed.
+  - Each shape flashes for 0.6 s; you can answer while it shows or after it is gone. The first one stays up a little longer because there is nothing to compare it with.
+  - 2×2, 3×3 or 4×4 grid; 45, 60 or 90 s. The spot repeats about half the time, never more than 4 of one kind in a row.
+  - Distractor shapes (on by default): the shape and color stay the same half the time, independently of the spot, so they say nothing about the answer. Off: always the same circle.
+  - ← or No for a different spot, → or Yes for the same one.
+  - With distractors on, the summary compares your median time when the shape misled (same shape elsewhere, or a new shape in the same spot) and when it didn't.
+  - Scored like Same as Last?: 10 per right answer × a streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to 60 s. × 0.9 for 2×2, × 1.1 for 4×4, × 1.2 with distractors.
+  - Win animation at the end: the stage glows and light crosses the grid from corner to corner.
 - **Sound Alike** (Speed): hear one syllable from a pair that sounds nearly the same, like "ba" and "da", and pick the one you heard. Trains fine listening.
   - Easy pairs start with quite different sounds (ba/la, da/sa, ma/ka), medium pairs differ only in voicing (ba/pa, da/ta, ga/ka), and hard pairs only in where the sound is made (ba/da, pa/ta, ma/na, fa/sa). Play one level or all mixed.
   - 20, 30 or 40 trials; slow, normal or fast speech. Trials come in shuffled blocks with each syllable of each pair once, so neither button is a better guess.

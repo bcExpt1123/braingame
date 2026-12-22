@@ -1,0 +1,55 @@
+/* ---------- Lane Dodger ---------- */
+.ld-board {
+  --ld-lane: #e6e2f3; --ld-lane-odd: #dcd7ee; --ld-dash: #ffffff;
+  width: min(420px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center;
+}
+@media (prefers-color-scheme: dark) {
+  .ld-board { --ld-lane: #2a2840; --ld-lane-odd: #312e4a; --ld-dash: #57527a; }
+}
+.ld-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.ld-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.ld-stage {
+  position: relative; width: 100%; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  background: var(--bg-elev); box-shadow: var(--shadow); user-select: none; -webkit-user-select: none;
+}
+.ld-stage.is-hit { animation: shake .35s ease; box-shadow: 0 0 0 3px var(--danger); }
+.ld-field { display: block; width: 100%; aspect-ratio: 300 / 420; touch-action: manipulation; }
+.ld-lane { fill: var(--ld-lane); }
+.ld-lane.is-odd { fill: var(--ld-lane-odd); }
+.ld-dash { stroke: var(--ld-dash); stroke-width: 3; }
+.ld-crate rect { fill: #b7793f; stroke: #6e4520; stroke-width: 2; }
+.ld-crate path { fill: none; stroke: #6e4520; stroke-width: 2; }
+.ld-cone rect, .ld-cone path { fill: #e8622c; stroke: #8f3512; stroke-width: 1.5; stroke-linejoin: round; }
+.ld-cone .ld-stripe { stroke: #fff; stroke-width: 4; }
+.ld-log rect { fill: #7d6a55; stroke: #463a2d; stroke-width: 2; }
+.ld-log circle { fill: #d9c3a3; stroke: #463a2d; stroke-width: 1.5; }
+.ld-broken { opacity: .45; }
+.ld-broken rect, .ld-broken path, .ld-broken circle { stroke: var(--danger); }
+.ld-runner { transition: transform .09s ease-out; }
+.ld-shadow { fill: rgb(0 0 0 / .22); }
+.ld-body { fill: var(--accent); stroke: rgb(0 0 0 / .35); stroke-width: 1; }
+.ld-head { fill: #f0c49c; stroke: rgb(0 0 0 / .35); stroke-width: 1; }
+.ld-band { stroke: var(--accent-2); stroke-width: 4; stroke-linecap: round; }
+.ld-runner.is-stumbling { opacity: .55; }
+.ld-near, .ld-ouch { font: 800 17px var(--font); paint-order: stroke; stroke: var(--bg-elev); stroke-width: 4; stroke-linejoin: round; animation: fade .15s ease both; }
+.ld-near { fill: var(--success); }
+.ld-ouch { fill: var(--danger); }
+.ld-tip { position: absolute; top: 34%; left: 0; right: 0; margin: 0; padding: 6px 16px; text-align: center; font-weight: 700; }
+.ld-warning { color: var(--warning); font-weight: 600; margin: 0; }
+.ld-capped { position: absolute; bottom: 8px; left: 8px; padding: 2px 8px; border-radius: 8px; background: color-mix(in srgb, var(--bg-elev) 85%, transparent); }
+.ld-done {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 12px;
+  background: color-mix(in srgb, var(--match-bg) 78%, transparent);
+}
+.ld-done strong { font: 800 clamp(1.8rem, 8vw, 2.8rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.ld-pad { display: flex; gap: 12px; }
+.ld-btn { width: 96px; height: 54px; padding: 0; font-size: 1.4rem; touch-action: manipulation; }
+.ld-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light runs across the lanes. Reduced motion is handled globally. */
+@keyframes ld-lane-win { 45% { fill: var(--success); } }
+.ld-board.is-won .ld-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.ld-board.is-won .ld-progress span { background: var(--success); }
+.ld-board.is-won .ld-lane { animation: ld-lane-win .7s ease 2 both; animation-delay: calc(150ms + var(--i) * 130ms); }
