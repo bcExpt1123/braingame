@@ -1,0 +1,51 @@
+/* ---------- Odds On ---------- */
+.oo-board { width: min(600px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.oo-legend { margin: 0; min-height: 1.6em; text-align: center; animation: fade .2s ease both; }
+.oo-target { display: inline-block; padding: 1px 10px; border-radius: 99px; background: var(--c); color: #111; font-weight: 800; }
+.oo-options { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.oo-option {
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 8px; min-height: clamp(200px, 48vw, 270px); padding: 10px;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow); color: var(--text);
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .1s, border-color .2s, opacity .2s;
+}
+.oo-option:hover:not(:disabled) { border-color: var(--accent); }
+.oo-option:active:not(:disabled) { transform: scale(.97); }
+.oo-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.oo-option:disabled { cursor: default; }
+.oo-option.is-answer { border-color: var(--success); animation: stage-hit .5s ease both; }
+.oo-option.is-miss { border-color: var(--danger); animation: shake .35s ease both; }
+.oo-option.is-other { opacity: .6; }
+.oo-name { font: 700 .8rem var(--font); color: var(--muted); }
+.oo-content { display: grid; place-items: center; width: 100%; animation: fade .2s ease both; }
+.oo-blank { font: 800 2rem var(--font); opacity: .5; }
+.oo-bag {
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 4px; width: min(100%, 170px); min-height: 120px; padding: 18px 10px 10px;
+  border: 2px solid var(--border); border-radius: 22px 22px 36px 36px; background: var(--bg-sunk);
+}
+.oo-marble, .oo-card {
+  display: grid; place-items: center; background: var(--c); color: rgb(255 255 255 / .85); font-size: .7rem; line-height: 1;
+  text-shadow: 0 0 2px rgb(0 0 0 / .5); animation: deal .18s ease-out both; animation-delay: calc(var(--i) * 15ms);
+}
+.oo-marble { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset -3px -4px 0 rgb(0 0 0 / .18), inset 3px 3px 0 rgb(255 255 255 / .3); }
+.oo-cards { display: grid; grid-template-columns: repeat(4, 30px); gap: 5px; justify-content: center; }
+.oo-card { width: 30px; height: 42px; border-radius: 5px; border: 2px solid rgb(255 255 255 / .7); box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
+.oo-spinner { width: min(100%, 170px); aspect-ratio: 1; }
+.oo-slice { stroke: var(--bg-elev); stroke-width: .8; }
+.oo-glyph { font-size: 7px; fill: rgb(255 255 255 / .85); text-anchor: middle; dominant-baseline: central; }
+.oo-hub { fill: var(--text); }
+.oo-needle { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
+.oo-odds { min-height: 1.3em; font: 800 1rem var(--mono); }
+.oo-option.is-answer .oo-odds { color: var(--success); }
+.oo-last { margin: 0; min-height: 1.4em; font-family: var(--mono); color: var(--muted); text-align: center; }
+.oo-last.is-correct { color: var(--success); }
+.oo-last.is-wrong { color: var(--danger); }
+.oo-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.oo-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.oo-strip .is-correct { background: var(--success); }
+.oo-strip .is-wrong { background: var(--danger); }
+.oo-strip .is-timeout { background: var(--warning); }
+/* Win: both choices glow and light sweeps along the strip of results. */
+.oo-board.is-won .oo-option { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.oo-board.is-won .oo-last { color: var(--match-text); font-weight: 700; }
+.oo-board.is-won .oo-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 40ms); }
