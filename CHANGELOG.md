@@ -121,6 +121,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - 10, 20 or 30 boards; 3, 5 or 8 s to answer each, shown by a time bar. ← / → for the side with more, ↓ or = for Even, or the three buttons. After each answer the dots turn blue and orange by side and both counts show for a moment. Pause hides the board and freezes the clock.
   - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for an easy / normal / hard split and × 0.9 / 1 / 1.1 for few / some / many dots. Wrong answers and timeouts score nothing. The summary shows accuracy, even boards answered right and the median answer time.
   - Win animation at the end: the board glows, the line turns green and light sweeps along the strip of results.
+- **Beat Keeper** (Attention): a short rhythm plays on a few pads. Play it back with the same timing. Rhythms get longer and trickier. Trains timing and auditory attention.
+  - Each rhythm starts with a two-beat count-in. Every note lights its pad and plays its tone, scheduled on the Web Audio clock for tight timing. The lights show every note, so it works with sound off.
+  - Rhythms sit on an eighth-note grid. Short ones use quarter and eighth gaps, and longer ones add dotted quarters. The same pad never sounds three times in a row, and from 4 notes on every pad is used.
+  - Tap the pads or press 1–4. Timing is counted from your first tap, so only the rhythm matters. A note is hit when the right pad comes within the timing window.
+  - A perfect playback adds a note, hitting fewer than half takes one away (3 to 12 notes). After each turn a timeline shows the due notes against your taps.
+  - Settings: 2, 3 or 4 pads; first rhythm of 3–6 notes; 80, 100 or 120 bpm; loose, normal or tight timing (±160, 110 or 70 ms). 10 rhythms.
+  - Pausing plays the rhythm again on resume.
+  - Scored at 10 per hit + up to 10 more for timing (full at 0 ms), × 0.8 loose and × 1.3 tight.
+  - Win animation at the end: the stage glows, the pads light up and light runs along the results.
 - **Collision Course** (Attention): walkers cross the board on paths that meet. Tap a walker to stop it for a moment so no two collide. More walkers join over time. Trains divided attention.
   - Each walker shows its path and exit. A new walker enters on a path that crosses one already on the board, away from other walkers.
   - Paths that would meet head-on or follow close behind another are never dealt, because a stop can't fix those.
