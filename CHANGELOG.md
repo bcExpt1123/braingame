@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Bird Watch** (Speed): a flock of 8–24 birds flashes; one differs in color, facing or wings. Tap where it was. The flash shortens 15% after each right spot and lengthens 25% after a miss; right spots score more at shorter flashes.
 
 ## [1.32.0] - 2026-12-22
 
