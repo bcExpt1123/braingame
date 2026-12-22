@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Pack It** (Spatial): pick, from four pieces, the one that fills the gap in a packed suitcase; pieces are shown turned, and optionally flipped. With flips off, the mirror image of the gap is a trap. Settings for piece size (3–6 squares), flips, rounds and time per puzzle; scored per fit with a speed bonus, minus a penalty per wrong pick.
 
 ## [1.32.0] - 2026-12-22
 
