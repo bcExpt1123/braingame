@@ -281,6 +281,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: starting speed (150–600 wpm), words at a time (1–3), passages per game (3–5), difficulty, adaptive on/off.
   - Scored as average words per minute × share of questions right. The end screen shows the fastest speed with at least 2 of 3 right.
   - Win animation at the end: the card glows, light runs down the results and the speed bars fill in.
+- **Column Reader** (Language): a passage appears line by line in a narrow column with a dot above the middle of each line; look only at the dots, take in each whole line, then answer questions. The column widens as you improve. Trains using a wider view to read with fewer eye stops.
+  - Different from Reading Pacer: the line width adapts, not only the speed, and the eyes move straight down the column instead of along the lines.
+  - Lines hold the set number of words, give or take one, and break between phrases where they can: after a comma or full stop, before words like "and", "of" or "the", and never after "the" or "of".
+  - The current line shows in full, lines already read fade, and lines still to come show only their dot. After six lines the column starts again at the top.
+  - Adaptive width: all three right → one word wider, one wrong → same, more wrong → one word narrower (1–8 words).
+  - Settings: starting width (1–6 words), pace (relaxed 1.5 s, steady 1.1 s or brisk 0.8 s a line), passage length (short, medium or long; the passages are shared with Word Stream), adaptive on/off.
+  - Scored as 50 × average words per line × share of questions right × pace (0.8 / 1 / 1.25). The end screen shows the widest column with at least 2 of 3 right.
+  - Win animation at the end: the card glows, light runs down the results and the width bars fill in.
 
 ## [1.32.0] - 2026-12-22
 
