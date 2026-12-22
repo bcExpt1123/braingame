@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Pitch Sweeps** (Speed): hear two quick tone sweeps (synthesized with Web Audio), each rising or falling, and pick the pattern: up-up, up-down, down-up or down-down. Sweeps shorten after right answers and lengthen after misses. Settings for starting sweep length, frequency range and trials; more points at shorter sweeps; reports the final sweep length in ms.
 
 ## [1.32.0] - 2026-12-22
 
