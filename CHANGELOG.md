@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Tone Hunt** (Memory): hear a target tone, then tap every time it plays in a sequence of look-alike tones. Tones are synthesized with Web Audio; the pitch gap narrows after a perfect trial and widens after mistakes. Settings for sequence length, starting pitch gap and trials; points per hit minus a penalty per false tap; reports the final gap in cents.
 
 ## [1.32.0] - 2026-12-22
 
