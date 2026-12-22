@@ -168,6 +168,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 - **Hidden Rule**: the card to sort no longer shows up blank.
+- **Twin Words** (Speed): two columns of look-alike words or numbers, like form / from or 48261 / 48621. Mark each row as same or different, working down as fast as you can. Trains quick, accurate word recognition.
+  - Pages of 8 rows with the current row marked. A new page comes up as soon as the last row is answered.
+  - A different row has one change: two neighbors swapped, a character replaced by a look-alike (b / d, m / n, 3 / 8) or a character dropped. About half the rows match, with never more than 4 of the same answer in a row.
+  - A changed word is mostly not a real word, so half of the matching rows show the same misspelling on both sides. Spotting a typo in one column therefore says nothing about the answer: the two sides have to be compared.
+  - After a wrong answer the row turns red, and in a missed different row the first difference is underlined.
+  - Settings: words, numbers or mixed; 4, 6 or 8 characters; 45, 60 or 90 s. Words come from the Anagram Rush list.
+  - Left / right arrow keys or two big buttons. The clock stops while paused.
+  - The summary shows right rows, accuracy, right rows a minute, the median time, differences missed and matching rows marked different. Every row is logged with both sides and the kind of change.
+  - Scored at 10 per right row − 15 per wrong row, scaled to a minute, × 0.8 for 4 characters and × 1.25 for 8.
+  - Win animation at the end: the page glows and light runs down the rows.
 
 ## [1.31.0] - 2026-12-16
 
