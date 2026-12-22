@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../../core/utils/random';
-import { createGame, currentAdded, isDone, itemName, MIN_STUDY_MS, pick, sceneBefore, SLOTS, studyMs, summarize } from './engine';
+import { createGame, currentAdded, isDone, itemName, MIN_STUDY_MS, pick, redeal, sceneBefore, SLOTS, studyMs, summarize } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 describe('settings', () => {
@@ -60,5 +60,21 @@ describe('picks', () => {
   });
   it('names objects by color and shape', () => {
     expect(itemName({ shape: 'star', color: '#3b82f6' })).toBe('blue star');
+  });
+
+  it('swaps the new object for an unused one on a free spot after a pause', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const s0 = createGame(normalizeSettings({ start: 7, rounds: 20 }), seededRng(seed));
+      const s1 = redeal(s0, seededRng(seed + 100));
+      const before = currentAdded(s0)!;
+      const after = currentAdded(s1)!;
+      expect(after.slot).not.toBe(before.slot);
+      expect(`${after.shape}${after.color}`).not.toBe(`${before.shape}${before.color}`);
+      const all = [...s1.initial, ...s1.added];
+      expect(new Set(all.map((it) => it.slot)).size).toBe(all.length);
+      expect(new Set(all.map((it) => `${it.shape}${it.color}`)).size).toBe(all.length);
+      expect(s1.added.slice(1)).toEqual(s0.added.slice(1));
+      expect(sceneBefore(s1)).toEqual(sceneBefore(s0));
+    }
   });
 });

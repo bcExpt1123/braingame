@@ -78,6 +78,24 @@ export function createGame(settings: WhatsNewSettings, rng: Rng = Math.random): 
   return { study: settings.study, initial: items.slice(0, settings.start), added: items.slice(settings.start), records: [] };
 }
 
+/**
+ * After a pause the round starts again from the study view with a different new object on a
+ * different free spot: the same one would be found by comparing the replayed study view with the
+ * pick view already seen. Keeps every object unique.
+ */
+export function redeal(state: WhatsNewState, rng: Rng = Math.random): WhatsNewState {
+  const added = currentAdded(state);
+  if (!added) return state;
+  const all = [...state.initial, ...state.added];
+  const kinds = SHAPES.flatMap((shape) => COLORS.map((color) => ({ shape, color }))).filter((k) => !all.some((it) => it.shape === k.shape && it.color === k.color));
+  const slots = Array.from({ length: SLOTS }, (_, i) => i).filter((i) => !all.some((it) => it.slot === i));
+  if (!kinds.length || !slots.length) return state;
+  const next = { ...shuffle(kinds, rng)[0], slot: shuffle(slots, rng)[0] };
+  const list = state.added.slice();
+  list[state.records.length] = next;
+  return { ...state, added: list };
+}
+
 /** Picks the object at `slot` (null: time ran out). Empty spots and taps off the grid are ignored. */
 export function pick(state: WhatsNewState, slot: number | null, rtMs: number): { state: WhatsNewState; record: RoundRecord } | null {
   const added = currentAdded(state);

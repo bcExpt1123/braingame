@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { Board, type Phase } from './Board';
-import { BLANK_MS, createGame, currentAdded, isDone, itemName, pick, PICK_LIMIT_MS, sceneBefore, studyMs, summarize, type RoundRecord, type WhatsNewState } from './engine';
+import { BLANK_MS, createGame, currentAdded, isDone, itemName, pick, PICK_LIMIT_MS, redeal, sceneBefore, studyMs, summarize, type RoundRecord, type WhatsNewState } from './engine';
 import type { WhatsNewSettings } from './settings';
 import './whatsnew.css';
 
@@ -36,7 +36,8 @@ export function WhatsNewGame({ settings, status, log, setStats, finish }: GamePr
     goTo('study', studyMs(s.study, sceneBefore(s).length));
   }, [goTo]);
 
-  // A pause replays the round from the study view.
+  // A pause replays the round from the study view, with a different new object (the same one could
+  // be found by comparing the replayed study view with the pick view already seen).
   useEffect(() => {
     if (status === 'running') {
       if (!logged.current) {
@@ -45,6 +46,9 @@ export function WhatsNewGame({ settings, status, log, setStats, finish }: GamePr
       }
       if (phaseRef.current === 'hold') startRound();
     } else if (status === 'paused' && ['study', 'blank', 'pick'].includes(phaseRef.current)) {
+      const next = redeal(stateRef.current);
+      stateRef.current = next;
+      setState(next);
       goTo('hold');
     }
   }, [status, log, settings.start, settings.study, settings.rounds, startRound, goTo]);
