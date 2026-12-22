@@ -1,0 +1,56 @@
+/* ---------- Edge Motion ---------- */
+.em-board { width: min(600px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.em-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.em-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.em-stage {
+  position: relative; width: 100%; padding: 8px 8px 40px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; display: grid; justify-items: center;
+}
+.em-field { position: relative; width: 100%; aspect-ratio: 1; border-radius: 12px; background: #1d2132; overflow: hidden; touch-action: manipulation; }
+.em-canvas, .em-arrows { position: absolute; inset: 0; width: 100%; height: 100%; }
+.em-arrows { pointer-events: none; }
+.em-arrows g { color: #9aa3c7; animation: fade .2s ease both; }
+.em-arrows g.is-odd { color: #6ee7b7; }
+.em-arrows line { stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.em-arrows path { fill: currentColor; }
+.em-fix { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: #ffcf3f; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 0 0 3px rgb(255 207 63 / .2); }
+.em-patch {
+  position: absolute; translate: -50% -50%; padding: 0; border-radius: 50%; min-width: 40px; min-height: 40px;
+  border: 2px solid transparent; background: transparent; color: #cfd5ee; font: 800 1rem var(--font); cursor: pointer; touch-action: manipulation;
+}
+.em-patch:disabled { cursor: default; }
+.em-patch.is-target { border-color: rgb(255 255 255 / .28); background: rgb(255 255 255 / .05); animation: fade .15s ease both; }
+.em-patch.is-target:hover { border-color: var(--accent); }
+.em-patch.is-answer { border-color: var(--success); box-shadow: 0 0 0 3px rgb(16 185 129 / .3); color: #6ee7b7; }
+.em-patch.is-wrong { border-color: var(--danger); color: #fca5a5; animation: shake .3s ease both; }
+.em-overlay {
+  position: absolute; inset: 18%; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 8px;
+  padding: 18px; text-align: center; font-weight: 600; color: #eef1fa; background: rgb(29 33 50 / .9);
+}
+.em-intro { font-size: .9rem; place-content: start center; padding-top: 12%; }
+.em-warning { color: #fbbf24; font-weight: 600; margin: 0; }
+.em-done { background: rgb(16 185 129 / .18); }
+.em-done .muted { color: #cfd5ee; }
+.em-done strong { font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1 var(--font); color: #6ee7b7; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.em-status { position: absolute; left: 0; right: 0; bottom: 10px; padding: 0 12px; text-align: center; min-height: 1.6em; font-weight: 700; }
+.em-feedback { font-size: 1.05rem; animation: fade .15s ease both; }
+.em-feedback.is-correct { color: var(--success); animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.em-feedback.is-wrong { color: var(--danger); }
+.em-feedback.is-timeout { color: var(--warning); }
+.em-nudge { color: var(--warning); display: inline-block; animation: shake .3s ease both; }
+.em-chart { width: 100%; margin: 0; display: grid; gap: 4px; justify-items: center; }
+.em-chart svg { width: 100%; height: 72px; border-radius: 8px; background: var(--bg-sunk); }
+.em-chart-line { fill: none; stroke: var(--accent); stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: .55; }
+.em-chart-dot.is-correct { fill: var(--success); }
+.em-chart-dot.is-wrong { fill: var(--danger); }
+.em-chart-dot.is-timeout { fill: var(--warning); }
+.em-hint { margin: 0; text-align: center; }
+/* Win: the stage glows, the last trial's patches light up in turn and light sweeps along the chart. */
+.em-board.is-won .em-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.em-board.is-won .em-progress span { background: var(--success); }
+.em-board.is-won .em-patch { animation: win-glow .6s ease both; animation-delay: calc(var(--n, 0) * 70ms); }
+.em-board.is-won .em-chart-dot { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 20ms); }
+.em-warning-form { color: var(--warning); font-weight: 600; margin: 0; }

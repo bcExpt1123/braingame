@@ -341,6 +341,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: match on (shape, color, both), starting gap (narrow, medium, wide), change speed (slow 1000 ms, medium 750 ms, fast 520 ms), sides (left–right, top–bottom, mixed: they swap after each match), round length (45, 60 or 90 s).
   - Scored at 10 per catch plus up to 18 more for wider gaps, −5 per false alarm, × change speed (slow ×0.85, fast ×1.2). The end screen shows the widest gap caught and your median reaction time.
   - Win animation at the end: a bar opens out from the middle to the widest gap you reached.
+- **Edge Motion** (Speed): patches of drifting dots sit in a ring around the middle of the screen. All drift the same way except one; keep your eyes on the middle and tap the odd patch. Trains noticing movement in side vision, so you need fewer eye stops per line.
+  - Different from Drift Dots, which shows one cloud in the middle: here the dots in each patch all move together, and the task is to spot the patch whose direction is off.
+  - The odd patch is turned 90° from the rest at first, down to 12°. The ring starts at 38%, 54% or 70% of the way out and moves out to 86%. Two right answers in a row move a level up, alternately further out or a smaller angle; a wrong answer or none moves a level down.
+  - The ring turns from trial to trial and the shared direction is random, so neither the spot nor the direction can be guessed. The odd patch lands on each spot equally often, never twice running.
+  - Tap the patch or press its number. After each answer, arrows show which way every patch drifted.
+  - With reduced motion on, the board explains before you start that the game needs movement, and the dots move at half speed.
+  - Settings: patches (4, 5, 6 or 8), viewing time (1000, 600, 400 or 200 ms), starting distance (near, middle, far), trials (20, 30 or 40). A pause replays the trial with new patches.
+  - Scored at 10 + 20 × distance + (90° − angle) ÷ 3 per right patch (18 at the start, 53 at the hardest), −5 per wrong patch or no answer, × patches (4 ×0.85 … 8 ×1.15) × viewing time (1000 ms ×0.8 … 200 ms ×1.4).
+  - Win animation at the end: the stage glows, the last patches light up in turn and light sweeps along the level chart.
 
 ## [1.32.0] - 2026-12-22
 
