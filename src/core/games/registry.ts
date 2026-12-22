@@ -56,6 +56,7 @@ import { sequence } from '../../games/sequence';
 import { shadespot } from '../../games/shadespot';
 import { shapeseq } from '../../games/shapeseq';
 import { soundalike } from '../../games/soundalike';
+import { soundpairs } from '../../games/soundpairs';
 import { steadytrace } from '../../games/steadytrace';
 import { stepping } from '../../games/stepping';
 import { stroop } from '../../games/stroop';
@@ -73,7 +74,7 @@ import { wordscale } from '../../games/wordscale';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, lanedodger, sameplace, soundalike, feelingmatch, twinwords, sense, realword, pacer, phraseflash, texthunter, fairsplit, bestdeal, oddson, fillblank, synonym, wordscale, towerwatch, whatsnew, holdtarget, birdwatch, packit, nametags, quickspot, tonehunt, pitchsweeps];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, lanedodger, sameplace, soundalike, feelingmatch, twinwords, sense, realword, pacer, phraseflash, texthunter, fairsplit, bestdeal, oddson, fillblank, synonym, wordscale, towerwatch, whatsnew, holdtarget, birdwatch, packit, nametags, quickspot, tonehunt, pitchsweeps, soundpairs];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);
