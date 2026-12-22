@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { Board, type Phase } from './Board';
 import { drawBlank, drawRipple } from './draw';
-import { ANSWER_LIMIT_MS, answer, createGame, dirs, gapMs, summarize, type Pattern, type RippleSweepsState, type TrialRecord } from './engine';
+import { ANSWER_LIMIT_MS, answer, createGame, dirs, gapMs, redeal, summarize, type Pattern, type RippleSweepsState, type TrialRecord } from './engine';
 import type { RippleSweepsSettings } from './settings';
 import './ripplesweeps.css';
 
@@ -29,7 +29,7 @@ export function RippleSweepsGame({ settings, status, log, setStats, finish }: Ga
     setPhase(p);
   }, []);
 
-  // A pause replays the trial from the start.
+  // A pause replays the trial from the start with a new pattern (the same one would be seen twice).
   useEffect(() => {
     if (status === 'running') {
       if (!logged.current) {
@@ -38,6 +38,9 @@ export function RippleSweepsGame({ settings, status, log, setStats, finish }: Ga
       }
       if (phaseRef.current === 'idle' || phaseRef.current === 'hold') goTo('ready');
     } else if (status === 'paused' && ['ready', 'stim1', 'gap', 'stim2', 'answer'].includes(phaseRef.current)) {
+      const next = redeal(stateRef.current);
+      stateRef.current = next;
+      setState(next);
       goTo('hold');
     }
   }, [status, log, goTo, settings.startMs, settings.contrast, settings.trials]);

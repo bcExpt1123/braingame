@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../../core/utils/random';
-import { answer, answerPoints, createGame, dirs, gapMs, isDone, MAX_MS, MIN_MS, nextDuration, PATTERNS, ringBands, ringOffset, summarize } from './engine';
+import { answer, answerPoints, createGame, dirs, gapMs, isDone, MAX_MS, MIN_MS, nextDuration, PATTERNS, redeal, ringBands, ringOffset, summarize } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 describe('settings', () => {
@@ -60,5 +60,17 @@ describe('engine', () => {
     const sum = summarize(s);
     expect(sum).toMatchObject({ correct: 18, wrong: 1, timeouts: 1, accuracy: 90, finalMs: s.durationMs, medianRtMs: 650 });
     expect(sum.bestMs).toBe(Math.min(...s.records.filter((r) => r.correct).map((r) => r.durationMs)));
+  });
+
+  it('deals a new pattern at the same duration after a pause', () => {
+    const s0 = createGame(normalizeSettings({}), seededRng(1));
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 20; seed++) {
+      const s1 = redeal(s0, seededRng(seed));
+      expect(s1.trial.durationMs).toBe(s0.trial.durationMs);
+      expect(s1.records).toEqual(s0.records);
+      seen.add(s1.trial.pattern);
+    }
+    expect(seen.size).toBeGreaterThan(1);
   });
 });

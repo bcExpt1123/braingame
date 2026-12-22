@@ -65,6 +65,12 @@ export function createGame(settings: RippleSweepsSettings, rng: Rng = Math.rando
 
 export const isDone = (s: RippleSweepsState) => s.records.length >= s.settings.trials;
 
+/** A new pattern for the current trial at the same duration (after a pause: the same one would be seen twice). */
+export function redeal(s: RippleSweepsState, rng: Rng = Math.random): RippleSweepsState {
+  if (isDone(s)) return s;
+  return { ...s, trial: makeTrial(s.trial.durationMs, rng) };
+}
+
 export function answer(s: RippleSweepsState, given: Pattern | null, rtMs: number, rng: Rng = Math.random) {
   const correct = given === s.trial.pattern;
   const record: TrialRecord = { pattern: s.trial.pattern, given, correct, durationMs: s.trial.durationMs, points: correct ? answerPoints(s.trial.durationMs) : 0, rtMs: Math.round(rtMs) };
