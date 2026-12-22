@@ -1,0 +1,35 @@
+/* ---------- Odd Feature ---------- */
+.of-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.of-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.of-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.of-timebar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.of-timebar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .1s linear; }
+.of-field {
+  width: 100%; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 6px; padding: 10px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.of-cell, .of-obj { aspect-ratio: 1; }
+.of-obj {
+  display: grid; place-items: center; padding: 8%; border: 2px solid transparent; border-radius: 12px; background: transparent;
+  cursor: pointer; touch-action: manipulation; transition: transform .1s, background .15s; animation: fade .2s ease both;
+}
+.of-obj:hover:not(:disabled) { background: var(--bg-sunk); }
+.of-obj:active:not(:disabled) { transform: scale(.92); }
+.of-obj:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.of-obj:disabled { cursor: default; }
+.of-glyph { width: 100%; height: 100%; }
+.of-obj.is-twin { border-color: var(--warning); background: rgb(245 158 11 / .12); }
+.of-obj.is-wrong { animation: shake .35s ease; }
+.of-obj.is-odd { border-color: var(--success); background: var(--match-bg); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.of-caption { margin: 0; min-height: 1.5em; text-align: center; font-weight: 600; }
+.of-strip { min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.of-strip span { width: 14px; height: 14px; border-radius: 4px; animation: fade .2s ease both; }
+.of-strip .is-found { background: var(--success); }
+.of-strip .is-some { background: var(--warning); }
+.of-strip .is-missed { background: var(--danger); }
+/* Win: the field glows and light runs along the results. */
+.of-board.is-won .of-field { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.of-board.is-won .of-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 60ms); }
