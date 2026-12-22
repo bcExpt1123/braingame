@@ -38,6 +38,12 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Odds On** (Math): two bags of colored marbles, two spinners or two piles of cards. Pick which gives the better chance of a given color. Trains probability intuition.
+  - Each choice holds 4–16 items in blue, red, green or yellow. The color to hope for changes every round, and each color also has its own mark (● ▲ ■ ★), so the game works without color vision.
+  - The two chances differ by 20 or more (easy), 8–20 (normal) or 2–8 (hard) percentage points, worked out on exact fractions. Half the rounds are traps: the better choice has no more of the color than the other, only out of a smaller total, so counting the color alone fails.
+  - Bags of marbles, spinners with equal slices, piles of face-down cards, or mixed (the three take turns). 10, 15 or 20 rounds; 10 s to pick, shown by a time bar. ← or 1 for A, → or 2 for B, or tap. After each pick both choices show their odds, e.g. "3 of 5 = 60%". Pause hides the choices and freezes the clock.
+  - Scored at 50 per right pick + a speed bonus of up to 50, falling evenly to 0 at 10 s, × 0.8 / 1 / 1.3 for easy / normal / hard. The summary shows accuracy, traps answered right and the median time.
+  - Win animation at the end: both choices glow and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
