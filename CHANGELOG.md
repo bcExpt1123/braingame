@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Reading Pacer** (Language): a whole passage is on the page and a guide moves through it line by line at a set speed. Keep up with it, then answer questions. The speed adapts to your answers. Trains steady reading with fewer backward glances.
+  - 12 passages of our own (4 each about 100, 180 and 280 words long), with 3 multiple-choice questions each. A game is 3 passages of the chosen length; the passage is hidden while you answer.
+  - The passage is laid out in lines that fit the board, measured in the page font. Every word gets time in proportion to its length plus one, so the whole passage takes exactly words × 60 000 ÷ wpm ms. The pacer follows the pausable clock frame by frame and starts after a short lead with the first word marked.
+  - Guides: highlight (a soft band on the current line, read words tinted and the current word strongest), fade read lines (everything passed fades out) or free (no guide: read at your own pace and press Done; this measures your normal reading speed).
+  - Starting speed 150, 200, 250, 300 or 400 wpm. Adaptive speed on or off: all three right → one step faster, one wrong → same, more wrong → one step slower, in steps from 100 to 700 wpm.
+  - Scored as average words per minute × share of questions right; free reading counts up to 700 wpm.
+  - Win animation at the end: the card glows, light runs down the passages and their speed bars fill in.
 - **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
   - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
   - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
