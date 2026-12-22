@@ -233,6 +233,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 4, 5, 6, 7 or 8 cards; starting flash 800, 500, 300 or 150 ms; 15, 20 or 30 trials.
   - Scored at 10 + 3000 ÷ flash ms per right pair, × cards ÷ 6. The summary reports the final flash time and where it settled.
   - Win animation at the end: the field glows and light runs along the results, drawn as bars that grow as the flash gets shorter.
+- **Sweep Order** (Memory): a series of ripple patterns plays one after another; then put them in the order you saw them. Trains visual working memory.
+  - 12 patterns: rings moving outward or inward, wide or narrow, in blue, green or plum. They use the Ripple Sweeps ring renderer, which now also takes any two colors and spacing (`drawRings`, `drawBlankWith`).
+  - After the show, the patterns appear as small moving discs in shuffled order (never already in order). Tap them into the numbered slots (or press 1–8), tap a slot or press Backspace to take one back, and check with Enter. With reduced motion the discs are still, with direction arrows.
+  - Feedback marks each slot right or wrong and shows the shown order when something was out of place.
+  - Adaptive length: a perfect round adds a pattern, fewer than half right takes one away (2–8). Pausing during the show deals a new sequence that plays on resume.
+  - Settings: length 2–8 (the start when adaptive); slow, normal or fast; adaptive or fixed; 6, 10 or 14 rounds.
+  - Scored at 5 × the sequence length per pattern in its right place, × 0.85 for slow and × 1.2 for fast.
+  - Win animation at the end: the slots glow and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 
