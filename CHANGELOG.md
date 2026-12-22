@@ -180,6 +180,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - At the end it shows how many words the list has for that start and a few everyday words you could also have had.
   - Scored at 10 per letter beyond two for each new word.
   - Win animation at the end: the entry glows and light runs over the words found.
+- **Root Builder** (Language): combine a word root with prefixes and suffixes (re-, un-, -able, -ment …) to build as many real words as you can. Trains morphology and vocabulary.
+  - 43 everyday roots (help, use, care, place, comfort, …). A root is only dealt when it makes at least 4 words with the chosen affixes.
+  - Type a word, or tap the chips: a prefix goes in front and a suffix at the end. Spelling changes count: a final e dropped (usable), y to i, a doubled consonant (wrapped), and joined suffixes like -ably and -fully.
+  - Words are checked against a list built by `scripts/build-root-builder-list.mjs` from SCOWL. It keeps only words that split exactly into the root plus affixes, along with the affixes used, so "helpline" doesn't count. A few look-alikes that aren't built from the root (career, former) are left out.
+  - Affix sets: core (un- re- dis-, -able -ment -ful -less -ness -er), extended (adds pre- mis- over- out-, -ly -ive -ion -al) or all (adds -s -ed -ing).
+  - Settings: 3, 5 or 8 roots; 45, 60 or 90 s per root; affix set. Next skips to the next root early.
+  - Shows found / possible for each root, and after it some of the words you missed.
+  - Scored at 5 per letter + 15 per affix for each new word ("unhelpful" 75).
+  - Win animation at the end: the bench glows and light runs over the words found.
 
 ## [1.32.0] - 2026-12-22
 
