@@ -81,6 +81,7 @@ pnpm build      # static site in dist/ (hash routing, works from any static host
 | ✋ Hold the Target | Attention | Remember one target image. Images then appear one at a time at uneven speeds; press for every image except the target. Trains sustained attention. |
 | 🐦 Bird Watch | Speed | A flock of birds flashes briefly; all but one look the same. Tap where the odd bird was. The flash gets shorter as you improve. Trains visual search speed. |
 | 🧳 Pack It | Spatial | A suitcase has one empty gap. Pick the piece that fills it exactly; pieces may be shown turned. Trains spatial visualization under time pressure. |
+| 🏷️ Name Tags | Memory | Meet a series of people, each with a name (and optionally a job). Later they come back in a different order: pick the right name for each. Trains associative memory. |
 
 Every game page has Start / Pause / Resume / Stop. Pause blurs the board, and hiding the tab pauses automatically. Each page also shows a live session log, the best scores, and a "How scoring works" panel.
 
