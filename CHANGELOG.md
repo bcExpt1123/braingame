@@ -5,6 +5,27 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Text Hunter** (Speed): you get a question or a target, like a name, a date or a number, and then a full page of text. Tap the word or phrase that answers it as fast as you can. Trains scanning and skimming.
+  - 15 passages of our own (notices, short articles, a letter and stories; 5 each of about 60, 120 and 220 words) in a content file in the game folder, with 3 to 6 fact questions each. Every answer appears exactly once in its passage, and tapping any word of it counts.
+  - Target types: exact word (a word of 5+ letters that appears only once in the passage and isn’t a common word), fact, or mixed (the two take turns). Passages come round again when there are more rounds than passages, never with the same target twice.
+  - Each round shows the target first; Enter, Space or the button shows the page and starts the clock. A bar shows the time used, with a mark at par. A wrong tap strikes the word out (tapping it again doesn’t count twice). After a find, or when time runs out, the answer is marked for a moment.
+  - Settings: target type, passage length, 5 / 10 / 15 rounds, 10 / 20 / 30 s per round or no limit. The page blurs while paused.
+  - Scored at 50 per find + a speed bonus of up to 50 (25 at par, 0 at twice par) − 15 per wrong tap. Par is 1 s + 20 ms per word of the passage, × 1.5 for a fact question.
+  - Win animation at the end: the card glows and light runs down the list of rounds.
+- **Phrase Flash** (Speed): a phrase flashes for a moment and is covered by a mask. Pick the phrase you saw from four similar ones, or type it. Phrases get longer and the flash gets shorter as you improve. Trains taking in several words at a glance.
+  - 128 phrases of our own from 1 to 8 words, in a content file in the game folder. A phrase is not repeated in a game while fresh ones of its length are left.
+  - Wrong choices are made from the phrase: one word swapped for a real lookalike word (from a list of lookalike groups such as kite / bite / site), a few letters changed (two inner letters swapped, or a vowel changed, in words of 4 letters or more), or two neighboring words swapped. Real lookalike words come first, and each choice changes a different word where it can.
+  - Each trial: a + for 0.6 s, the phrase for the flash time (ended in the frame nearest its time; the real time on screen is logged), then a mask of symbols. A pause before the answer replays the trial with a new phrase.
+  - Answer mode pick (1–4 or tap) or type (case and punctuation don’t matter); starting length 1–6 words; flash time adaptive or fixed at 100, 200, 300, 500, 750 or 1000 ms; 20, 30 or 40 trials. Two right in a row add a word (up to 8), a wrong answer takes one away. Adaptive flash starts at 500 ms and gets 15% shorter after a right answer and 20% longer after a wrong one, between 50 and 1000 ms.
+  - Scored at 10 × √(500 ÷ flash ms) per word read right (7 at 1000 ms, 10 at 500 ms, 16 at 200 ms, 22 at 100 ms). Picking scores the whole phrase or nothing; typing scores each word typed right and in order. × 1.25 for typing.
+  - Win animation at the end: the stage glows and bars for every phrase (height = words, green = right) grow in and light up in turn.
+- **Reading Pacer** (Language): a whole passage is on the page and a guide moves through it line by line at a set speed. Keep up with it, then answer questions. The speed adapts to your answers. Trains steady reading with fewer backward glances.
+  - 12 passages of our own (4 each about 100, 180 and 280 words long), with 3 multiple-choice questions each. A game is 3 passages of the chosen length; the passage is hidden while you answer.
+  - The passage is laid out in lines that fit the board, measured in the page font. Every word gets time in proportion to its length plus one, so the whole passage takes exactly words × 60 000 ÷ wpm ms. The pacer follows the pausable clock frame by frame and starts after a short lead with the first word marked.
+  - Guides: highlight (a soft band on the current line, read words tinted and the current word strongest), fade read lines (everything passed fades out) or free (no guide: read at your own pace and press Done; this measures your normal reading speed).
+  - Starting speed 150, 200, 250, 300 or 400 wpm. Adaptive speed on or off: all three right → one step faster, one wrong → same, more wrong → one step slower, in steps from 100 to 700 wpm.
+  - Scored as average words per minute × share of questions right; free reading counts up to 700 wpm.
+  - Win animation at the end: the card glows, light runs down the passages and their speed bars fill in.
 - **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
   - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
   - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
