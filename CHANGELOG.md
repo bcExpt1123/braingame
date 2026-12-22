@@ -325,6 +325,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: objects (3–12), grid or free placement, study time per object (0.6, 1 or 1.5 s, at least 2 s in all), rounds (3, 5 or 8), adaptive count (one more after a perfect round, one fewer after two or more misses). A pause during the look deals a new layout.
   - Scored at 10 per object in its square (free placement: 10 within 6 units, falling to 0 at 25), × the count (0.85 for 3 up to 1.3 for 12).
   - Win animation at the end: every object of the last round hops back home in turn.
+- **Number Pyramid** (Attention): rows of numbers form a pyramid, each row wider than the one above. Look only down the middle; each row shows briefly, then type the items at its left and right ends. Trains taking in a whole line at once, as in fast reading.
+  - Different from Word Span: the gap widens row by row within one pyramid as your eyes move down, and you report both ends.
+  - The gap is measured in letter widths of a monospace font. Rows widen evenly from 2 up to the widest gap that fits your screen (at most 44).
+  - Only the current row is shown: a dot on the middle line, its two ends for the set time, then a mask. Rows already done keep only their dot, colored by how many ends were right.
+  - Type the left end, then the right (the cursor moves on by itself; Backspace goes back) and press Enter. Letters skip look-alikes such as I, O and Q.
+  - Settings: content (digits, letters or two-digit numbers), rows (5–10), time per row (150, 250, 400 or 600 ms), pyramids per game (2, 3 or 5). A pause during a row shows it again with new items.
+  - Scored at 5 per right end plus 1 for every 4 letter widths of gap, +5 when both ends of a row are right, × row time (150 ms ×1.3 down to 600 ms ×0.85). The end screen shows the widest row with both ends right.
+  - Win animation at the end: the whole last pyramid builds up row by row as a recap.
 
 ## [1.32.0] - 2026-12-22
 
