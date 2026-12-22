@@ -38,6 +38,11 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **What's New** (Memory): study a scene of objects. It hides for a moment and comes back with one new object. Tap the new one. The scene keeps growing each round. Trains visual memory.
+  - Objects sit on a 6 × 5 grid of spots; no two are alike (8 shapes × 6 colors, our own simple shapes). Every object stays where it is, and each round's new object stays too, right or wrong, so the scene grows by one every round.
+  - Start with 3, 5 or 7 objects; 10, 15 or 20 rounds. The study view lasts 0.6 s (long), 0.4 s (normal) or 0.25 s (short) per object on screen, at least 1.5 s, then the scene hides for 0.8 s. You have 10 s to pick, shown by a time bar. A missed new object is pointed out. Pausing replays the round from the study view.
+  - Scored at 10 points per object in the scene for each right pick, the new one included (60 with 6 objects, 200 with 20), × 0.8 / 1 / 1.25 for long / normal / short study. The summary shows the biggest scene in which you found the new object.
+  - Win animation at the end: the scene glows, the objects light up in a sweep and light runs along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
