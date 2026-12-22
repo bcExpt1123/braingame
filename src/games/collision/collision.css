@@ -1,0 +1,32 @@
+/* ---------- Collision Course ---------- */
+.cc-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 8px; justify-items: center; }
+.cc-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.cc-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.cc-good { color: var(--match-text); }
+.cc-bad { color: var(--danger); }
+.cc-timebar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.cc-timebar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.cc-arena {
+  position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); background: var(--bg-elev); box-shadow: var(--shadow); touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.cc-arena svg { display: block; width: 100%; height: 100%; }
+.cc-gridline { stroke: var(--border); }
+.cc-path { opacity: .55; pointer-events: none; }
+.cc-walker { cursor: pointer; }
+.cc-flash { pointer-events: none; transform-box: fill-box; transform-origin: center; animation: cc-flash .8s ease-out both; }
+.cc-flash.is-exit { fill: none; stroke: var(--success); stroke-width: 1; }
+.cc-flash.is-bump { fill: var(--danger); opacity: .6; }
+@keyframes cc-flash { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+.cc-overlay {
+  position: absolute; inset: auto 12px 12px; margin: 0; padding: 10px 12px; border-radius: 10px; text-align: center;
+  background: rgb(255 255 255 / .9); color: #1c1f2e; border: 1px solid var(--border);
+}
+.cc-hint { margin: 0; text-align: center; }
+/* Win: the board glows and its grid lights up. */
+.cc-board.is-won .cc-arena { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.cc-board.is-won .cc-gridline { stroke: var(--success); transition: stroke .6s; }
+.cc-board.is-won .cc-timebar span { background: var(--success); }

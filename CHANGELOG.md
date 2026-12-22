@@ -121,6 +121,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - 10, 20 or 30 boards; 3, 5 or 8 s to answer each, shown by a time bar. ← / → for the side with more, ↓ or = for Even, or the three buttons. After each answer the dots turn blue and orange by side and both counts show for a moment. Pause hides the board and freezes the clock.
   - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for an easy / normal / hard split and × 0.9 / 1 / 1.1 for few / some / many dots. Wrong answers and timeouts score nothing. The summary shows accuracy, even boards answered right and the median answer time.
   - Win animation at the end: the board glows, the line turns green and light sweeps along the strip of results.
+- **Collision Course** (Attention): walkers cross the board on paths that meet. Tap a walker to stop it for a moment so no two collide. More walkers join over time. Trains divided attention.
+  - Each walker shows its path and exit. A new walker enters on a path that crosses one already on the board, away from other walkers.
+  - Paths that would meet head-on or follow close behind another are never dealt, because a stop can't fix those.
+  - A tap stops a walker for 1.5 s, with a ring that runs down. Tap again to keep it stopped. Two walkers that touch both leave the board.
+  - One more walker joins every 20 s, up to 4 more than at the start.
+  - Settings: 2, 3, 4 or 5 starting walkers; slow, normal or fast (10, 7.5 or 5.5 s to cross the board); 60, 90, 120 or 180 s.
+  - The walkers move in fixed time steps on the pausable clock, so the game plays the same at any frame rate and freezes while paused.
+  - Scored at 10 per walker that reaches its exit − 25 per collision, × 0.8 slow, × 1.3 fast.
+  - Win animation at the end: the board glows and its grid lights up.
 - **Unique Picks** (Memory): a tray of items. Each turn, tap one you haven't picked before; then the tray reshuffles and sometimes gains a new item. Picking a repeat ends the round. Trains self-ordered working memory.
   - 24 items: 12 simple shapes (circle, star, moon, bolt, …), each in two colors that are far apart.
   - Items sit in a grid with some empty cells, and at least one moves after every pick, so the layout never helps. A new item is marked "new" for one turn.
