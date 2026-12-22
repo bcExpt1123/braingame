@@ -1,0 +1,40 @@
+/* ---------- Tone Hunt ---------- */
+.th-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.th-sound {
+  width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 10px 12px;
+  border: 1px dashed var(--accent); border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev));
+}
+.th-sound-icon { font-size: 1.5rem; }
+.th-warn { width: 100%; text-align: center; color: var(--danger); font-weight: 600; }
+.th-target {
+  width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 0;
+  background: var(--bg-elev); border: 3px solid var(--border); color: var(--muted); transition: border-color .15s, color .15s, transform .15s;
+}
+.th-target span { font-size: 2.2rem; line-height: 1; }
+.th-target small { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.th-target.is-playing { border-color: var(--accent); color: var(--accent); transform: scale(1.08); animation: breathe .7s ease-in-out infinite; }
+.th-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 100%; }
+.th-slot { width: 22px; height: 22px; border-radius: 50%; background: var(--bg-sunk); border: 2px solid var(--border); transition: background .12s, border-color .12s, transform .12s; }
+.th-slot.is-past { background: color-mix(in srgb, var(--muted) 25%, var(--bg-sunk)); }
+.th-slot.is-now { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 35%, var(--bg-sunk)); transform: scale(1.2); }
+.th-slot.is-tapped { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+.th-slot.is-hit { background: var(--success); border-color: transparent; animation: hit-pop .35s ease both; animation-delay: calc(var(--i) * 30ms); }
+.th-slot.is-miss { background: var(--bg-sunk); border-color: var(--warning); border-width: 3px; }
+.th-slot.is-false { background: var(--danger); border-color: transparent; }
+.th-tap {
+  width: min(280px, 100%); min-height: 110px; border-radius: 999px; border: 2px solid var(--border); background: var(--bg-elev); color: var(--text);
+  font: inherit; font-size: 1.15rem; font-weight: 700; box-shadow: var(--shadow); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.th-tap:not(:disabled):active { border-color: var(--accent); }
+.th-tap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.th-tap:disabled { cursor: default; color: var(--muted); }
+.th-tap.flash-hit { animation: stage-hit .3s ease both; border-color: var(--success); }
+.th-tap.flash-false { animation: shake .35s ease both; border-color: var(--danger); background: var(--wrong-bg); }
+.th-status { margin: 0; min-height: 1.5em; text-align: center; font-weight: 600; }
+.th-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.th-strip span { width: 12px; height: 12px; border-radius: 50%; background: var(--bg-sunk); border: 1px solid var(--border); }
+.th-strip .is-right { background: var(--success); border-color: transparent; }
+.th-strip .is-wrong { background: var(--warning); border-color: transparent; }
+/* Win: the tap button glows and light runs along the strip of trial results. */
+.th-board.is-won .th-tap { background: var(--match-bg); border-color: var(--success); color: var(--match-text); animation: glow-board 1.4s ease 2; }
+.th-board.is-won .th-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 50ms); }

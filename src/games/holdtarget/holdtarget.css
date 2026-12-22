@@ -1,0 +1,38 @@
+/* ---------- Hold the Target ---------- */
+.ht-board { width: min(480px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.ht-board .qm-timebar { width: 100%; }
+.ht-stage {
+  position: relative; width: 100%; min-height: clamp(260px, 74vw, 330px); padding: 0; display: grid;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow); color: var(--text);
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.ht-stage:disabled { cursor: default; }
+.ht-stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ht-inner { position: relative; display: grid; place-items: center; border-radius: inherit; }
+.ht-inner.flash-hit { animation: stage-hit .3s ease both; }
+.ht-inner.flash-slip { animation: shake .4s ease both; background: var(--wrong-bg); transition: background .4s; }
+.ht-inner.flash-miss { animation: stage-miss .45s ease both; }
+.ht-item { width: clamp(120px, 40vw, 170px); height: clamp(120px, 40vw, 170px); animation: target-in .1s cubic-bezier(.3,1.6,.5,1) both; }
+.ht-mini { width: 1.5em; height: 1.5em; vertical-align: middle; }
+.ht-fix { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); opacity: .6; }
+.ht-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.ht-intro { display: grid; justify-items: center; gap: 8px; animation: fade .3s ease both; }
+.ht-intro-label { font-weight: 800; font-size: 1.1rem; }
+.ht-target { animation: breathe 1.6s ease-in-out infinite; }
+.ht-done { display: grid; justify-items: center; gap: 6px; }
+.ht-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.ht-done-target { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.ht-feedback { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: .9rem; font-weight: 700; animation: fade .2s ease both; }
+.ht-feedback.is-held { color: var(--success); }
+.ht-feedback.is-slip { color: var(--danger); }
+.ht-feedback.is-miss { color: var(--warning); }
+.ht-strip { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.ht-strip span { width: 7px; height: 13px; border-radius: 3px; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .2s; }
+.ht-strip .is-hit { background: color-mix(in srgb, var(--success) 45%, var(--bg-sunk)); border-color: transparent; }
+.ht-strip .is-held { background: var(--success); border-color: transparent; height: 17px; }
+.ht-strip .is-slip { background: var(--danger); border-color: transparent; height: 17px; }
+.ht-strip .is-miss { background: var(--warning); border-color: transparent; }
+.ht-hint { margin: 0; text-align: center; }
+/* Win: the stage glows and light sweeps along the strip of trial results. */
+.ht-board.is-won .ht-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.ht-board.is-won .ht-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 12ms); }
