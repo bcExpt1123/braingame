@@ -1,0 +1,47 @@
+/* ---------- Fill the Blank ---------- */
+.fb-board { width: min(600px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.fb-card {
+  position: relative; width: 100%; min-height: clamp(130px, 30vw, 170px); display: grid; place-items: center; padding: 26px 18px 18px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.fb-card.is-right { animation: stage-hit .5s ease both; }
+.fb-card.is-wrong { animation: stage-miss .5s ease both; }
+.fb-sentence { margin: 0; font: 600 clamp(1.1rem, 4.2vw, 1.45rem) / 1.5 var(--font); text-align: center; animation: fade .2s ease both; }
+.fb-blank {
+  display: inline-block; min-width: 5.5em; margin: 0 .15em; padding: 0 .3em; border-bottom: 3px solid var(--accent); color: var(--accent);
+  text-align: center; transition: color .2s, border-color .2s;
+}
+.fb-blank.is-filled { border-color: var(--success); color: var(--success); animation: target-in .25s cubic-bezier(.3,1.6,.5,1) both; }
+.fb-card.is-wrong .fb-blank.is-filled { color: var(--text); }
+.fb-level {
+  position: absolute; top: 8px; right: 10px; padding: 1px 8px; border-radius: 99px; background: var(--bg-sunk);
+  font: 600 .72rem var(--font); color: var(--muted); text-transform: uppercase; letter-spacing: .04em;
+}
+.fb-options { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fb-option {
+  position: relative; display: grid; place-items: center; min-height: 54px; padding: 10px 26px; border: 2px solid var(--border); border-radius: 12px;
+  background: var(--bg-elev); box-shadow: var(--shadow); font: 700 1.1rem var(--font); color: var(--text); cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .1s, border-color .2s, opacity .2s;
+}
+.fb-option:hover:not(:disabled) { border-color: var(--accent); }
+.fb-option:active:not(:disabled) { transform: scale(.97); }
+.fb-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fb-option:disabled { cursor: default; }
+.fb-option.is-answer { border-color: var(--success); color: var(--success); }
+.fb-option.is-miss { border-color: var(--danger); animation: shake .35s ease both; }
+.fb-option.is-other { opacity: .5; }
+.fb-key { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font: 600 .75rem var(--mono); color: var(--muted); }
+.fb-word { animation: deal .16s ease-out both; }
+.fb-last { margin: 0; min-height: 1.4em; font-family: var(--mono); color: var(--muted); text-align: center; }
+.fb-last.is-correct { color: var(--success); }
+.fb-last.is-wrong { color: var(--danger); }
+.fb-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.fb-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.fb-strip .is-correct { background: var(--success); }
+.fb-strip .is-wrong { background: var(--danger); }
+.fb-strip .is-timeout { background: var(--warning); }
+/* Win: the card glows and light sweeps along the strip of results. */
+.fb-board.is-won .fb-card { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.fb-board.is-won .fb-last { color: var(--match-text); font-weight: 700; }
+.fb-board.is-won .fb-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 40ms); }
