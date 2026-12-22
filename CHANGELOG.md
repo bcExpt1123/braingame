@@ -59,6 +59,12 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Fair Split** (Math): dots are scattered on a board with a line through it. Decide quickly which side has more dots, or whether the split is even. Trains numerical estimation.
+  - A round board with a straight line through it, tilted up to 35° from upright and up to 12% of the board off center, so the bigger half of the board often holds fewer dots and comparing areas doesn't work. Dots never touch each other or the line.
+  - Dots: few (10–20), some (20–40) or many (40–70). How close: easy (the bigger side has 62–72% of the dots), normal (56–62%) or hard (52–56%), always at least one dot more. About 1 board in 5 is an even split. The bigger side is left or right at random.
+  - 10, 20 or 30 boards; 3, 5 or 8 s to answer each, shown by a time bar. ← / → for the side with more, ↓ or = for Even, or the three buttons. After each answer the dots turn blue and orange by side and both counts show for a moment. Pause hides the board and freezes the clock.
+  - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for an easy / normal / hard split and × 0.9 / 1 / 1.1 for few / some / many dots. Wrong answers and timeouts score nothing. The summary shows accuracy, even boards answered right and the median answer time.
+  - Win animation at the end: the board glows, the line turns green and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
