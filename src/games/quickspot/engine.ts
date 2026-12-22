@@ -136,6 +136,15 @@ export function scrollMs(round: Round, settings: QuickSpotSettings): number {
 export const currentRound = (s: QuickSpotState): Round | undefined => s.rounds[s.records.length];
 export const isDone = (s: QuickSpotState) => s.records.length >= s.rounds.length;
 
+/** A new strip for the current round, with the same kind of question (after a pause: the same strip would be seen twice). */
+export function redeal(s: QuickSpotState, rng: Rng = Math.random): QuickSpotState {
+  const r = currentRound(s);
+  if (!r) return s;
+  const rounds = s.rounds.slice();
+  rounds[s.records.length] = makeRound(s.settings, r.question.kind, rng);
+  return { ...s, rounds };
+}
+
 export function answer(s: QuickSpotState, given: boolean | number | null, rtMs: number) {
   const r = currentRound(s);
   if (!r) return null;

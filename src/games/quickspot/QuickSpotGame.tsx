@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { usePausableClock } from '../../core/session/usePausableClock';
 import { Board, type Phase } from './Board';
-import { ANSWER_LIMIT_MS, answer, createGame, currentRound, isDone, itemName, scrollMs, summarize, VIEW_W, type QuickSpotState, type RoundRecord } from './engine';
+import { ANSWER_LIMIT_MS, answer, createGame, currentRound, isDone, itemName, redeal, scrollMs, summarize, VIEW_W, type QuickSpotState, type RoundRecord } from './engine';
 import { speedOf, type QuickSpotSettings } from './settings';
 import './quickspot.css';
 
@@ -33,7 +33,7 @@ export function QuickSpotGame({ settings, status, log, setStats, finish }: GameP
     [now],
   );
 
-  // A pause replays the strip from the start.
+  // A pause replays the round from the start with a new strip (the same one would be seen twice).
   useEffect(() => {
     if (status === 'running') {
       if (!logged.current) {
@@ -42,6 +42,9 @@ export function QuickSpotGame({ settings, status, log, setStats, finish }: GameP
       }
       if (phaseRef.current === 'idle' || phaseRef.current === 'hold') goTo('ready');
     } else if (status === 'paused' && (phaseRef.current === 'ready' || phaseRef.current === 'scroll')) {
+      const next = redeal(stateRef.current);
+      stateRef.current = next;
+      setState(next);
       goTo('hold');
     }
   }, [status, log, goTo, settings.speed, settings.length, settings.questions, settings.rounds]);

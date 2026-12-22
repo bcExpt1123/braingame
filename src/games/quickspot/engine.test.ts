@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../../core/utils/random';
-import { answer, createGame, currentRound, GAP_MAX, GAP_MIN, isDone, makeRound, questionText, sameItem, scrollMs, summarize, VIEW_W } from './engine';
+import { answer, createGame, currentRound, GAP_MAX, GAP_MIN, isDone, makeRound, questionText, redeal, sameItem, scrollMs, summarize, VIEW_W } from './engine';
 import { describeSettings, normalizeSettings } from './settings';
 
 describe('settings', () => {
@@ -76,5 +76,13 @@ describe('createGame and answer', () => {
     const sum = summarize(s);
     expect(sum).toMatchObject({ correct: 6, wrong: 1, timeouts: 1, accuracy: 75 });
     expect(sum.seenTotal + sum.countTotal).toBe(8);
+  });
+
+  it('deals a new strip with the same kind of question after a pause', () => {
+    const s0 = createGame(normalizeSettings({ questions: 'mixed', rounds: 8 }), seededRng(5));
+    const s1 = redeal(s0, seededRng(6));
+    expect(currentRound(s1)).not.toEqual(currentRound(s0));
+    expect(currentRound(s1)!.question.kind).toBe(currentRound(s0)!.question.kind);
+    expect(s1.rounds.slice(1)).toEqual(s0.rounds.slice(1));
   });
 });
