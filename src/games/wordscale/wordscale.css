@@ -1,0 +1,51 @@
+/* ---------- Word Scale ---------- */
+.ws-board { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.ws-card {
+  width: 100%; display: grid; gap: 12px; justify-items: center; padding: 16px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.ws-card.is-right { animation: stage-hit .5s ease both; }
+.ws-card.is-wrong { animation: stage-miss .5s ease both; }
+.ws-prompt { margin: 0; min-height: 1.5em; text-align: center; animation: fade .2s ease both; }
+.ws-slots { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
+.ws-arrow { color: var(--muted); font-weight: 700; }
+.ws-slot {
+  min-width: 96px; min-height: 46px; padding: 8px 10px; border: 2px dashed var(--border); border-radius: 10px; background: var(--bg-sunk);
+  font: 700 1rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: border-color .2s, background .2s, transform .1s;
+}
+.ws-slot.is-filled { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.ws-slot.is-filled > span { display: inline-block; animation: target-in .2s cubic-bezier(.3,1.6,.5,1) both; }
+.ws-slot:disabled { cursor: default; }
+.ws-slot:active:not(:disabled) { transform: scale(.96); }
+.ws-slot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ws-slot.is-right { border-color: var(--success); background: color-mix(in srgb, var(--success) 15%, transparent); }
+.ws-slot.is-wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); animation: shake .35s ease both; }
+.ws-answer { margin: 0; min-height: 1.4em; font-family: var(--mono); color: var(--muted); text-align: center; }
+.ws-card.is-right .ws-answer { color: var(--success); }
+.ws-pool { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ws-word {
+  position: relative; min-width: 110px; padding: 12px 14px 12px 26px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg-elev);
+  box-shadow: var(--shadow); font: 700 1.05rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, opacity .2s;
+}
+.ws-word > span:last-child { display: inline-block; animation: deal .16s ease-out both; }
+.ws-word:hover:not(:disabled) { border-color: var(--accent); }
+.ws-word:active:not(:disabled) { transform: scale(.96); }
+.ws-word:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ws-word:disabled { cursor: default; }
+.ws-word.is-used { opacity: .35; }
+.ws-key { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font: 600 .72rem var(--mono); color: var(--muted); }
+.ws-last { margin: 0; min-height: 1.4em; font-family: var(--mono); color: var(--muted); text-align: center; }
+.ws-last.is-correct { color: var(--success); }
+.ws-last.is-wrong { color: var(--warning); }
+.ws-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.ws-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.ws-strip .is-correct { background: var(--success); }
+.ws-strip .is-part { background: var(--warning); }
+.ws-strip .is-wrong { background: var(--danger); }
+/* Win: the card glows, the slots light up in order and light sweeps along the strip. */
+.ws-board.is-won .ws-card { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.ws-board.is-won .ws-slot { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 120ms); }
+.ws-board.is-won .ws-last { color: var(--match-text); font-weight: 700; }
+.ws-board.is-won .ws-strip span { animation: win-light .6s ease both; animation-delay: calc(400ms + var(--i) * 40ms); }
