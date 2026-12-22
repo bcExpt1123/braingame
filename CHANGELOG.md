@@ -129,6 +129,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - At the end of a round every picked item shows its pick number, and a repeat is marked with when it was first picked.
   - Scored at 5 × the items in the tray for each unique pick + 100 per cleared round.
   - Win animation at the end: the tray glows and light runs along the round results.
+- **Rule Swap Tiles** (Attention): match a tile to one of two choices, by shape or by color, depending on a cue that changes from trial to trial. Trains cognitive flexibility.
+  - One choice always has the target's shape in another color, and the other its color in another shape, so the rule decides the answer.
+  - The cue says MATCH BY SHAPE (purple) or MATCH BY COLOR (green). Answer with ← / → or by tapping.
+  - Settings: 24, 40 or 60 trials; rule switches rare (20% of trials), sometimes (35%) or often (50%, never more than 4 alike in a row); cue shown or hidden.
+  - Hidden cue: the rule must be worked out from the feedback. It holds for a run of trials (8–12, 5–8 or 3–5) and then changes.
+  - Switch cost: the summary and live stats compare the median time on switch trials with repeat trials (right answers only), and count errors on each. The strip of results shows switch trials taller.
+  - Scored at 20 per right match + a speed bonus of up to 10 (full at 0.6 s, none at 2 s) − 15 per error, × 1.25 with the cue hidden.
+  - Win animation at the end: the stage glows and light runs along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
