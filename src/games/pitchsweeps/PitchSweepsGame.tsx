@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../core/games/types';
 import { audioNowMs, audioSupported, getAudio, playSweep, stopAll } from './audio';
 import { Board, type Phase } from './Board';
-import { ANSWER_LIMIT_MS, answer, createGame, dirs, gapMs, playMs, summarize, type Pattern, type PitchSweepsState, type TrialRecord } from './engine';
+import { ANSWER_LIMIT_MS, answer, createGame, dirs, gapMs, playMs, redeal, summarize, type Pattern, type PitchSweepsState, type TrialRecord } from './engine';
 import { bandOf, type PitchSweepsSettings } from './settings';
 import './pitchsweeps.css';
 
@@ -45,7 +45,7 @@ export function PitchSweepsGame({ settings, status, log, setStats, finish }: Gam
     goTo('play');
   }, [band.lowHz, band.highHz, goTo]);
 
-  // A pause stops the sound and replays the trial.
+  // A pause stops the sound and replays the trial with a new pattern.
   useEffect(() => {
     if (status === 'running') {
       if (!logged.current) {
@@ -54,7 +54,11 @@ export function PitchSweepsGame({ settings, status, log, setStats, finish }: Gam
       }
       if (phaseRef.current === 'idle' || phaseRef.current === 'hold') goTo('ready');
     } else if (status === 'paused' && ['ready', 'play', 'answer'].includes(phaseRef.current)) {
+      // Replay with a new pattern: the same one would be heard twice.
       stopAll();
+      const next = redeal(stateRef.current);
+      stateRef.current = next;
+      setState(next);
       goTo('hold');
     }
   }, [status, log, goTo, settings.startMs, settings.band, settings.trials]);

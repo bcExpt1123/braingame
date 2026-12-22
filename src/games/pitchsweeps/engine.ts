@@ -59,6 +59,12 @@ export function createGame(settings: PitchSweepsSettings, rng: Rng = Math.random
 
 export const isDone = (s: PitchSweepsState) => s.records.length >= s.settings.trials;
 
+/** A new pattern for the current trial at the same length (after a pause: the same one would be heard twice). */
+export function redeal(s: PitchSweepsState, rng: Rng = Math.random): PitchSweepsState {
+  if (isDone(s)) return s;
+  return { ...s, trial: makeTrial(s.trial.sweepMs, rng) };
+}
+
 export function answer(s: PitchSweepsState, given: Pattern | null, rtMs: number, rng: Rng = Math.random) {
   const correct = given === s.trial.pattern;
   const record: TrialRecord = { pattern: s.trial.pattern, given, correct, sweepMs: s.trial.sweepMs, points: correct ? answerPoints(s.trial.sweepMs) : 0, rtMs: Math.round(rtMs) };
