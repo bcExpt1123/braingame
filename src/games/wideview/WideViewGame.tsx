@@ -76,7 +76,12 @@ export function WideViewGame({ settings, status, log, setStats, finish }: GamePr
     } else if (status === 'running' && cur.redo) {
       cur.redo = false;
       if (cur.phase === 'feedback') next();
-      else runTrial();
+      else {
+        // A new symbol and spot at the same flash time: the same trial again would be a second look.
+        cur.trial = createTrial(cur.trial.flashMs, cur.trial);
+        setTrial(cur.trial);
+        runTrial();
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
