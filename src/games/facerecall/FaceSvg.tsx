@@ -2,12 +2,12 @@ import { memo } from 'react';
 import type { Face, View } from './engine';
 
 // Our own palettes, chosen to read clearly in light and dark themes.
-const SKIN = ['#f6d7bf', '#eac09a', '#d7a27a', '#b97f57', '#946140', '#704a32'];
+export const SKIN = ['#f6d7bf', '#eac09a', '#d7a27a', '#b97f57', '#946140', '#704a32'];
 /** Skins from this index on get lighter nose and lip lines so they stay visible. */
-const DARK_FROM = 4;
-const HAIR = ['#140e0c', '#6b4a2f', '#b5793c', '#e2c27a', '#9a9a9f'];
+export const DARK_FROM = 4;
+export const HAIR = ['#140e0c', '#6b4a2f', '#b5793c', '#e2c27a', '#9a9a9f'];
 /** Face outline half-widths and heights: oval, round, long, square-ish. */
-const SHAPES: { rx: number; ry: number; r: number }[] = [
+export const SHAPES: { rx: number; ry: number; r: number }[] = [
   { rx: 30, ry: 38, r: 0 },
   { rx: 34, ry: 35, r: 0 },
   { rx: 27, ry: 42, r: 0 },
@@ -17,7 +17,7 @@ const SHAPES: { rx: number; ry: number; r: number }[] = [
 const CX = 60;
 const CY = 66;
 
-function Hair({ style, color, shape, dx }: { style: number; color: string; shape: (typeof SHAPES)[number]; dx: number }) {
+export function Hair({ style, color, shape, dx }: { style: number; color: string; shape: (typeof SHAPES)[number]; dx: number }) {
   const top = CY - shape.ry;
   const l = CX - shape.rx - 3 + dx * 0.4;
   const r = CX + shape.rx + 3 + dx * 0.4;
@@ -95,7 +95,7 @@ function Brow({ x, y, style, side }: { x: number; y: number; style: number; side
   }
 }
 
-function Nose({ x, y, style, dark }: { x: number; y: number; style: number; dark: boolean }) {
+export function Nose({ x, y, style, dark }: { x: number; y: number; style: number; dark: boolean }) {
   const s = { stroke: dark ? 'rgba(255,225,200,.6)' : 'rgba(60,30,20,.55)', strokeWidth: 2, fill: 'none', strokeLinecap: 'round' as const };
   switch (style) {
     case 0:
