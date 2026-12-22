@@ -1,0 +1,46 @@
+/* ---------- Unique Picks ---------- */
+.up-board { width: min(480px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.up-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.up-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.up-tray {
+  width: 100%; display: grid; gap: 8px; padding: 12px; grid-template-columns: repeat(var(--cols), 1fr);
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); box-shadow: var(--shadow);
+}
+.up-cell, .up-item { aspect-ratio: 1; border-radius: 12px; }
+.up-cell { border: 1px dashed var(--border); opacity: .5; }
+.up-item {
+  position: relative; display: grid; place-items: center; padding: 0; border: 1px solid var(--border); background: var(--bg-elev);
+  box-shadow: var(--shadow); cursor: pointer; touch-action: manipulation; animation: up-in .22s ease both; animation-delay: calc(var(--d) * 8ms);
+  transition: transform .1s, border-color .2s;
+}
+.up-item svg { width: 70%; height: 70%; }
+.up-item:hover:not(:disabled) { border-color: var(--accent); }
+.up-item:active:not(:disabled) { transform: scale(.93); }
+.up-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.up-item:disabled { cursor: default; }
+.up-item.is-new { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.up-item.is-picked { background: var(--match-bg); border-color: var(--success); }
+.up-item.is-repeat { background: var(--wrong-bg); border-color: var(--danger); animation: shake .35s ease; }
+@keyframes up-in { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.up-new, .up-order {
+  position: absolute; top: 3px; right: 4px; padding: 0 5px; border-radius: 99px; font: 800 .7rem/1.4 var(--font);
+  background: var(--accent); color: var(--accent-text);
+}
+.up-order { background: var(--success); }
+.up-item.is-repeat .up-order { background: var(--danger); }
+.up-caption { margin: 0; min-height: 1.5em; text-align: center; }
+.up-verdict { font-weight: 800; }
+.up-verdict.is-good { color: var(--match-text); }
+.up-verdict.is-bad { color: var(--danger); }
+.up-rounds { min-height: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.up-rounds span {
+  min-width: 24px; padding: 2px 6px; border-radius: 8px; text-align: center; font: 800 .85rem var(--font);
+  background: var(--bg-elev); border: 1px solid var(--border); animation: fade .2s ease both;
+}
+.up-rounds .is-cleared { background: var(--match-bg); border-color: var(--success); color: var(--match-text); }
+/* Win: the tray glows and light runs along the round results. */
+.up-board.is-won .up-tray { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.up-board.is-won .up-rounds span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 80ms); }
