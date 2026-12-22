@@ -172,6 +172,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - The summary reports the switch cost (median time on switch trials − repeat trials, from `src/core/trials/` stats) and accuracy when pointing and moving disagree. Switch trials are drawn taller in the strip of results.
   - Scored at 20 per right answer + a speed bonus of up to 10 + 10 more for a right answer right after a switch, × 0.9 slow and × 1.15 fast.
   - Win animation at the end: the field glows and light runs along the strip of results.
+- **Word Starts** (Language): you get the first letters of a word, like "PRE". Type as many real words starting with them as you can before time runs out. Trains verbal fluency.
+  - Prefixes are the 16 two-letter and 30 three-letter starts with the most words in the Anagram Rush list, so each one has plenty of answers.
+  - Answers are checked against a list built by `scripts/build-word-starts-list.mjs` from SCOWL (Debian's American and British lists, lowercase words of 3–10 letters) plus the Anagram Rush words. Rude words are left out. A test fails if the Anagram Rush list changes without a rebuild.
+  - Type the rest of the word, or the whole word, and press Enter. Feedback says why a word didn't count (already found, too short, not in the list). None of these cost points.
+  - Settings: 60, 90, 120 or 180 s; 2- or 3-letter starts; shortest word 3, 4, 5 or 6 letters (always longer than the start).
+  - At the end it shows how many words the list has for that start and a few everyday words you could also have had.
+  - Scored at 10 per letter beyond two for each new word.
+  - Win animation at the end: the entry glows and light runs over the words found.
 
 ## [1.32.0] - 2026-12-22
 
