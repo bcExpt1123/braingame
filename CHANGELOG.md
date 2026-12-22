@@ -38,6 +38,12 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Word Scale** (Language): arrange a few words in order of intensity, e.g. cold → mild → hot → boiling. Trains semantic precision.
+  - 36 scales of our own, five words each, picked with clear steps so the order isn't a matter of taste: temperature, size, speed, light, loudness, mood, anger, hunger, wetness, wind, rain, chance, how often, amount, quality, difficulty, price and more, plus concrete ones like puddle → pond → lake → sea → ocean.
+  - Each puzzle takes 3, 4 or 5 words from a scale, in scale order, and offers them jumbled (never already in order), with the topic and both ends shown: "Order by temperature: coldest → hottest". Tap the words from least to most, or press 1–5; tap a placed word or press Backspace to take it back. Placing the last word checks the order. After a miss the right order is shown.
+  - 8, 12 or 16 puzzles, no scale twice; no time limit, 30 s or 15 s per puzzle. When time runs out, the words placed so far are checked.
+  - Scored at 10 per word in its right place (partial credit) + 30 per scale put fully in order, × 1.1 for a 30 s limit and × 1.25 for 15 s.
+  - Win animation at the end: the card glows, the slots light up in order and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
