@@ -1,5 +1,6 @@
-import { memo, useCallback, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { nextTiles, summarize, tapsUsed, type BoardRecord, type FlashGridState } from './engine';
+import { Fragment, memo, useCallback, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
+import { colLetter, nextTiles, summarize, tapsUsed, type BoardRecord, type FlashGridState } from './engine';
+import { showsLabels, type LabelMode } from './settings';
 
 export type Phase = 'lead' | 'show' | 'input' | 'feedback' | 'done';
 
@@ -22,6 +23,10 @@ interface Props {
   phase: Phase;
   tap: Tap | null;
   onPick: (cell: number) => void;
+  labels: LabelMode;
+  /** The pattern stays lit until the player presses Ready. */
+  unlimited: boolean;
+  onReady: () => void;
 }
 
 const ARROWS: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
@@ -29,9 +34,9 @@ const ARROWS: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: 
 const MARK_TEXT: Record<Exclude<Mark, null>, string> = { lit: 'lit', found: 'right', wrong: 'wrong', missed: 'missed' };
 
 const Cell = memo(function Cell({
-  cell, grid, mark, pop, locked, onPick, onArrow,
+  cell, grid, mark, pop, locked, labelled, onPick, onArrow,
 }: {
-  cell: number; grid: number; mark: Mark; pop?: 'ok' | 'bad'; locked: boolean;
+  cell: number; grid: number; mark: Mark; pop?: 'ok' | 'bad'; locked: boolean; labelled: boolean;
   onPick: (c: number) => void; onArrow: (c: number, e: KeyboardEvent) => void;
 }) {
   const r = Math.floor(cell / grid);
@@ -40,11 +45,11 @@ const Cell = memo(function Cell({
     <button
       type="button"
       className={`fl-cell${mark ? ` is-${mark}` : ''}${pop ? ` pop-${pop}` : ''}`}
-      style={{ '--d': r + c } as CSSProperties}
+      style={{ '--r': r, '--c': c, '--d': r + c } as CSSProperties}
       data-cell={cell}
       // aria-disabled rather than disabled, so keyboard focus stays on the grid while the pattern shows.
       aria-disabled={locked}
-      aria-label={`Row ${r + 1}, column ${c + 1}${mark ? `, ${MARK_TEXT[mark]}` : ''}`}
+      aria-label={`Row ${r + 1}, column ${labelled ? colLetter(c) : c + 1}${mark ? `, ${MARK_TEXT[mark]}` : ''}`}
       onPointerDown={(e) => {
         // Every tap is final, so only the main button counts (a right-click must not use one up).
         if (e.button !== 0) return;
@@ -54,37 +59,39 @@ const Cell = memo(function Cell({
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          onPick(cell);
+          if (!e.repeat) onPick(cell); // a key held down from Ready must not use up a tap
         } else onArrow(cell, e);
       }}
     />
   );
 });
 
-function statusText({ state, shown, started, won, phase }: Props): string {
+function statusText({ state, shown, started, won, phase, unlimited }: Props): string {
   if (won) {
     const s = summarize(state.records);
     return `Done! ${s.perfectBoards}/${s.boards} perfect · best ${s.bestTiles} tiles`;
   }
   if (!started) return 'Press Start';
+  if (phase === 'show' && unlimited) return 'Memorize the tiles, then press Ready';
   if (phase === 'lead' || phase === 'show') return 'Watch…';
   if (phase === 'input') {
     const left = state.tiles - tapsUsed(state);
     return `Your turn · ${left} ${left === 1 ? 'tap' : 'taps'} left`;
   }
   if (shown) {
-    const next = nextTiles(shown.tiles, shown.perfect);
-    if (shown.perfect) return `✓ Perfect!${state.over ? '' : ` Next: ${next} tiles`}`;
+    const next = nextTiles(shown.tiles, shown.perfect, state.limits);
+    if (shown.perfect) return `✓ Perfect!${state.over ? '' : ` Next: ${next} ${next === 1 ? 'tile' : 'tiles'}`}`;
     const n = shown.wrong.length;
-    return `✗ ${n} wrong${state.over ? '' : ` · next: ${next} tiles`}`;
+    return `✗ ${n} wrong${state.over ? '' : ` · next: ${next} ${next === 1 ? 'tile' : 'tiles'}`}`;
   }
   return '';
 }
 
 export function Board(props: Props) {
-  const { state, shown, started, won, phase, tap, onPick } = props;
+  const { state, shown, started, won, phase, tap, onPick, labels, unlimited, onReady } = props;
   const gridRef = useRef<HTMLDivElement>(null);
   const grid = shown ? shown.grid : state.grid;
+  const labelled = showsLabels(labels, grid);
   const locked = !started || won || phase !== 'input';
 
   const markOf = (cell: number): Mark => {
@@ -128,6 +135,12 @@ export function Board(props: Props) {
     gridRef.current.querySelector<HTMLButtonElement>(`[data-cell="${r * grid + c}"]`)?.focus();
   }, [grid]);
 
+  // Ready pressed with the keyboard: move focus on to the grid, as the button is about to be disabled.
+  const readyClick = (detail: number) => {
+    onReady();
+    if (detail === 0) gridRef.current?.querySelector<HTMLButtonElement>('[data-cell="0"]')?.focus();
+  };
+
   const boardNo = shown ? shown.board : Math.min(state.records.length + 1, state.boards);
   const tiles = shown ? shown.tiles : state.tiles;
   const tapsDone = shown ? shown.tiles : phase === 'input' ? tapsUsed(state) : 0;
@@ -137,7 +150,7 @@ export function Board(props: Props) {
     <div className={`fl-board${won ? ' is-won' : ''}${locked ? ' is-locked' : ''}`} style={{ '--g': grid } as CSSProperties}>
       <div className="fl-top">
         <span className="qm-chip">Board {boardNo}/{state.boards}</span>
-        <span className="qm-chip">{tiles} tiles</span>
+        <span className="qm-chip">{tiles} {tiles === 1 ? 'tile' : 'tiles'}</span>
       </div>
       <p className={`fl-status${shown && !won ? (shown.perfect ? ' is-ok' : ' is-bad') : ''}`} aria-live="polite">
         {statusText(props)}
@@ -149,10 +162,17 @@ export function Board(props: Props) {
       </div>
       <div
         ref={gridRef}
-        className={`fl-grid${bad && !won ? ' is-wrong' : ''}`}
+        className={`fl-grid${labelled ? ' has-labels' : ''}${grid >= 8 ? ' is-large' : ''}${bad && !won ? ' is-wrong' : ''}`}
         role="group"
         aria-label={`Tiles, ${grid} by ${grid}`}
       >
+        {labelled &&
+          Array.from({ length: grid }, (_, i) => (
+            <Fragment key={`label-${i}`}>
+              <span className="fl-label is-col" style={{ '--c': i } as CSSProperties} aria-hidden>{colLetter(i)}</span>
+              <span className="fl-label is-row" style={{ '--r': i } as CSSProperties} aria-hidden>{i + 1}</span>
+            </Fragment>
+          ))}
         {Array.from({ length: grid * grid }, (_, i) => (
           <Cell
             key={i}
@@ -161,11 +181,17 @@ export function Board(props: Props) {
             mark={started ? markOf(i) : null}
             pop={tap?.cell === i && !shown ? tap.kind : undefined}
             locked={locked}
+            labelled={labelled}
             onPick={onPick}
             onArrow={onArrow}
           />
         ))}
       </div>
+      {unlimited && (
+        <button type="button" className="btn primary fl-ready" disabled={!started || won || phase !== 'show'} onClick={(e) => readyClick(e.detail)}>
+          Ready
+        </button>
+      )}
       <p className="fl-hint muted small">Tap the tiles that lit up, in any order. Arrow keys and Enter work too.</p>
     </div>
   );

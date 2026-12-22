@@ -22,6 +22,15 @@
 .fl-board:not(.is-locked) .fl-cell:active { transform: scale(.94); }
 .fl-board.is-locked .fl-cell { cursor: default; }
 .fl-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Large grids: tighter gaps, so tiles stay big enough to tap on a phone. */
+.fl-grid.is-large { gap: clamp(3px, 1vw, 6px); padding: clamp(6px, 2vw, 12px); }
+/* Column letters on top and row numbers on the left, in a narrow first row and column. */
+.fl-grid.has-labels { grid-template-columns: 1.1rem repeat(var(--g), minmax(0, 1fr)); grid-template-rows: 1.1rem repeat(var(--g), minmax(0, 1fr)); }
+.fl-grid.has-labels .fl-cell { grid-column: calc(var(--c) + 2); grid-row: calc(var(--r) + 2); }
+.fl-label { display: grid; place-items: center; font-size: .75rem; font-weight: 700; line-height: 1; color: var(--muted); user-select: none; -webkit-user-select: none; }
+.fl-label.is-col { grid-row: 1; grid-column: calc(var(--c) + 2); }
+.fl-label.is-row { grid-column: 1; grid-row: calc(var(--r) + 2); }
+.fl-ready { min-width: 160px; }
 .fl-cell.is-lit {
   background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent;
   box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 50%, transparent); animation: target-in .16s cubic-bezier(.3,1.6,.5,1) both;

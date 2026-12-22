@@ -1,0 +1,81 @@
+/* ---------- Card Back ---------- */
+.cb-board { width: min(460px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.cb-top { width: 100%; display: flex; gap: 10px; align-items: center; }
+.cb-progress { flex: 1; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.cb-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease;
+}
+.cb-count { white-space: nowrap; }
+.cb-legend { margin: 0; text-align: center; font-weight: 600; }
+.cb-stage {
+  position: relative; width: 100%; min-height: clamp(230px, 64vw, 280px); display: grid; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.cb-inner { position: relative; display: grid; place-items: center; border-radius: inherit; padding: 12px; }
+.cb-stage > .cb-inner, .cb-stage > .cb-flash { grid-area: 1 / 1; }
+.cb-flash { border-radius: inherit; pointer-events: none; }
+.cb-flash.flash-correct { animation: stage-hit .3s ease both; }
+.cb-flash.flash-wrong { animation: cb-wrong .35s ease both; }
+@keyframes cb-wrong { from { background: var(--wrong-bg); box-shadow: inset 0 0 0 3px var(--danger); } to { background: transparent; box-shadow: none; } }
+/* Face-down pile in the corner: the cards already dealt. */
+.cb-pile { position: absolute; left: 14px; top: 14px; width: 40px; height: 56px; }
+.cb-back {
+  position: absolute; inset: 0; border-radius: 6px; border: 2px solid var(--bg-elev);
+  background: repeating-linear-gradient(45deg, var(--accent) 0 5px, color-mix(in srgb, var(--accent) 70%, var(--bg-elev)) 5px 10px);
+  transform: translate(calc(var(--i) * 6px), calc(var(--i) * 3px)) rotate(calc(var(--i) * 5deg - 4deg));
+  animation: fade .2s ease both; opacity: .8;
+}
+.cb-card-wrap { display: grid; justify-items: center; gap: 8px; }
+.cb-deal { display: block; width: clamp(120px, 34vw, 148px); animation: deal .18s ease-out both; }
+.cb-card { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .15)); }
+.cb-card-bg { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+.cb-rank { font: 800 19px var(--font); fill: currentColor; }
+/* Our own four-color deck, so suits are easy to tell apart at a glance. */
+.cb-card, .cb-suit { fill: currentColor; }
+.cb-card.is-spades, .cb-suit.is-spades { color: var(--n7); }
+.cb-card.is-hearts, .cb-suit.is-hearts { color: var(--n3); }
+.cb-card.is-diamonds, .cb-suit.is-diamonds { color: var(--n5); }
+.cb-card.is-clubs, .cb-suit.is-clubs { color: var(--n2); }
+.cb-caption { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.cb-ready { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; }
+.cb-feedback { font: 800 1.3rem var(--font); animation: fade .15s ease both; }
+.cb-feedback.is-correct { color: var(--success); animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
+.cb-feedback.is-wrong { color: var(--danger); }
+.cb-answers { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cb-answers.is-four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cb-answer {
+  display: grid; justify-items: center; gap: 2px; padding: clamp(10px, 3vw, 14px) 4px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow);
+  color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .2s, opacity .2s;
+}
+.cb-answer-label { font: 700 1.15rem var(--font); }
+.cb-answers.is-four .cb-answer-label { font-size: clamp(.85rem, 3.4vw, 1.05rem); }
+.cb-answer kbd { font: 600 .7rem var(--mono); color: var(--muted); opacity: .8; }
+.cb-answer:hover:not(:disabled) { border-color: var(--accent); }
+.cb-answer:active:not(:disabled) { transform: scale(.95); }
+.cb-answer:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cb-answer:disabled { cursor: default; opacity: .6; }
+.cb-answer.is-answer { opacity: 1; border-color: var(--success); box-shadow: 0 0 0 2px var(--success); }
+.cb-answer.is-wrong { opacity: 1; border-color: var(--danger); }
+.cb-strip { width: 100%; min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.cb-strip span { width: 8px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.cb-strip .is-correct { background: var(--success); }
+.cb-strip .is-wrong { background: var(--danger); }
+.cb-hint { margin: 0; text-align: center; }
+/* Win: the stage glows, the last cards fan out and light up in turn, and light sweeps along the strip. Reduced motion is handled globally. */
+.cb-done { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.cb-done strong { font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.cb-fan { display: flex; justify-content: center; height: 96px; padding-top: 6px; }
+.cb-fan-card {
+  width: 60px; margin: 0 -12px; transform-origin: 50% 120%; transform: rotate(calc(var(--k) * 12deg));
+  animation: cb-fan-in .45s cubic-bezier(.3,1.4,.5,1) both, cb-fan-glow .7s ease both;
+  animation-delay: calc(var(--i) * 90ms), calc(500ms + var(--i) * 110ms);
+}
+@keyframes cb-fan-in { from { opacity: 0; transform: translateY(20px) rotate(0deg); } to { opacity: 1; transform: rotate(calc(var(--k) * 12deg)); } }
+@keyframes cb-fan-glow { 50% { filter: drop-shadow(0 0 8px var(--success)); } }
+.cb-board.is-won .cb-stage { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; transition: background .35s; }
+.cb-board.is-won .cb-progress span { background: var(--success); }
+.cb-board.is-won .cb-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 25ms); }
+.cb-board.is-won .cb-answer { animation: win-glow .6s ease both; animation-delay: calc(300ms + var(--i) * 90ms); }

@@ -1,0 +1,77 @@
+/* ---------- Conversation Quiz ---------- */
+.cq-board { width: min(620px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.cq-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cq-top .qm-chip:last-child { margin-left: auto; }
+.cq-level.is-easy { background: var(--match-bg); color: var(--match-text); }
+.cq-level.is-hard { background: var(--accent-soft); }
+.cq-card {
+  min-height: 320px; padding: clamp(12px, 3vw, 20px); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); display: grid; align-content: start;
+}
+.cq-intro { text-align: center; align-self: center; }
+.cq-title { margin: 0 0 10px; font-size: 1.1rem; }
+.cq-note { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: var(--bg-sunk); }
+
+.cq-avatar {
+  flex: none; width: 34px; height: 34px; display: grid; place-items: center; color: #fff; font-weight: 800;
+  user-select: none; -webkit-user-select: none;
+}
+.cq-avatar.is-p0 { border-radius: 50%; background: var(--accent); }
+.cq-avatar.is-p1 { border-radius: 9px; background: #e07a3f; }
+.cq-avatar.is-speaking { animation: cq-speak .9s ease-in-out infinite; }
+@keyframes cq-speak { 50% { transform: scale(1.12); box-shadow: 0 0 0 6px var(--accent-soft); } }
+
+.cq-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 360px; overflow-y: auto; }
+.cq-line { display: flex; gap: 8px; align-items: flex-end; animation: rise .3s ease both; animation-delay: calc(var(--i) * 60ms); }
+.cq-line.is-p1 { flex-direction: row-reverse; }
+.cq-bubble { max-width: 78%; padding: 8px 12px; border-radius: 14px; background: var(--bg-sunk); line-height: 1.4; }
+.cq-line.is-p0 .cq-bubble { border-bottom-left-radius: 4px; }
+.cq-line.is-p1 .cq-bubble { border-bottom-right-radius: 4px; background: var(--accent-soft); }
+.cq-line.is-current .cq-bubble { box-shadow: 0 0 0 2px var(--accent); }
+.cq-name { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); }
+/* In "both" mode the lines arrive one by one, so no stagger. */
+.cq-line.is-current { animation-delay: 0ms; }
+
+.cq-stage { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; padding: 30px 0 10px; }
+.cq-person { display: grid; justify-items: center; gap: 6px; font-weight: 700; }
+.cq-person .cq-avatar { width: 72px; height: 72px; font-size: 1.8rem; }
+.cq-person .cq-avatar.is-p1 { border-radius: 18px; }
+.cq-progress { width: 100%; text-align: center; margin: 0; }
+.cq-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+
+.cq-question { animation: fade .2s ease both; }
+.cq-question > p { margin: 0 0 4px; }
+.cq-q { margin: 0 0 12px; font-size: 1.15rem; }
+.cq-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cq-option {
+  width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; font: inherit; color: inherit;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); cursor: pointer;
+  touch-action: manipulation; transition: border-color .15s, opacity .2s, transform .1s;
+}
+.cq-option:not([aria-disabled='true']):hover { border-color: var(--accent); }
+.cq-option:not([aria-disabled='true']):active { transform: scale(.98); }
+.cq-option[aria-disabled='true'] { cursor: default; }
+.cq-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cq-key {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--bg-elev);
+  font-size: .8rem; font-weight: 700; color: var(--muted);
+}
+.cq-option.is-right { border-color: var(--success); background: var(--match-bg); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.cq-option.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .4s ease both; }
+.cq-option.is-dim { opacity: .5; }
+.cq-feedback { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-sunk); line-height: 1.45; animation: rise .25s ease both; }
+.cq-feedback.is-ok strong { color: var(--success); }
+.cq-feedback.is-bad strong { color: var(--danger); }
+.cq-feedback .btn { display: block; margin: 10px 0 0 auto; }
+.cq-hint { margin: 0; text-align: center; }
+
+.cq-done { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.cq-results { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.cq-results li {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-sunk);
+}
+.cq-results li.is-perfect { border-color: var(--success); }
+/* Win: the card glows and light runs down the list of conversations. */
+.cq-board.is-won .cq-card { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.cq-board.is-won .cq-results li { animation: win-light .7s ease both; animation-delay: calc(300ms + var(--i) * 110ms); }
