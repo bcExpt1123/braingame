@@ -22,6 +22,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - With distractors on, the summary compares your median time when the shape misled (same shape elsewhere, or a new shape in the same spot) and when it didn't.
   - Scored like Same as Last?: 10 per right answer × a streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to 60 s. × 0.9 for 2×2, × 1.1 for 4×4, × 1.2 with distractors.
   - Win animation at the end: the stage glows and light crosses the grid from corner to corner.
+- **Sound Alike** (Speed): hear one syllable from a pair that sounds nearly the same, like "ba" and "da", and pick the one you heard. Trains fine listening.
+  - Easy pairs start with quite different sounds (ba/la, da/sa, ma/ka), medium pairs differ only in voicing (ba/pa, da/ta, ga/ka), and hard pairs only in where the sound is made (ba/da, pa/ta, ma/na, fa/sa). Play one level or all mixed.
+  - 20, 30 or 40 trials; slow, normal or fast speech. Trials come in shuffled blocks with each syllable of each pair once, so neither button is a better guess.
+  - Tap a syllable, or press ← / → or 1 / 2. After a mistake the right syllable is shown and spoken again. Pausing before you answer plays the trial again.
+  - Spoken with the browser's speech voice (the same voice pick as Listen Back). If there is none, the board and the log say so and the game waits.
+  - The summary shows right answers for each pair, the median answer time and your hardest pair.
+  - Scored at 10 per right answer × 1 / 1.5 / 2 for an easy / medium / hard pair, × 0.9 for slow and × 1.2 for fast speech.
+  - Win animation at the end: the stage glows, sound waves ripple into the ear and light runs along the pairs.
 
 ## [1.32.0] - 2026-12-22
 
