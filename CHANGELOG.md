@@ -38,6 +38,11 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Fill the Blank** (Language): a sentence with a missing word and four choices. Pick the word that fits the context best. Trains reading comprehension.
+  - 90 sentences written for the game, 30 per level: easy (everyday things), medium (the rest of the sentence tells you why) and hard (less common words and near-misses that need a careful read). Each has three wrong words of the same kind that are grammatical but don't fit what the sentence means. Mixed takes the levels in turn.
+  - 10, 15 or 20 questions, no sentence twice in a game; 8, 12 or 20 s per question, shown by a time bar. Tap a word or press 1–4. The right word is filled into the sentence after each answer, and stays up longer after a miss so you can read it. Pause hides the sentence and freezes the clock.
+  - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 / 1.1 for easy / medium / hard / mixed. Wrong answers and timeouts score nothing.
+  - Win animation at the end: the card glows and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
