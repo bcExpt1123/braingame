@@ -1,0 +1,72 @@
+/* ---------- Reading Pacer ---------- */
+.rp-board { width: min(680px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.rp-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rp-top .qm-chip:last-child { margin-left: auto; }
+.rp-card {
+  min-height: 340px; padding: clamp(12px, 3vw, 22px); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); display: grid; align-content: start;
+  /* The page font: measured to lay out the lines, so keep it on the card. */
+  font-family: Georgia, 'Times New Roman', serif; font-size: 1.08rem;
+}
+.rp-card button, .rp-card .qm-chip, .rp-card .qm-done, .rp-card .muted, .rp-card .rp-q, .rp-card .rp-title { font-family: var(--font, system-ui, sans-serif); }
+.rp-intro { text-align: center; align-self: center; }
+.rp-ready { display: grid; justify-items: center; gap: 10px; text-align: center; align-self: center; animation: fade .2s ease both; }
+.rp-ready p { margin: 0; }
+.rp-title { margin: 0; font-size: 1.25rem; }
+.rp-change { padding: 4px 12px; border-radius: 999px; background: var(--bg-sunk); font-weight: 700; font-family: var(--font, system-ui, sans-serif); }
+.rp-change.is-up { background: var(--match-bg); color: var(--match-text); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.rp-change.is-down { background: var(--wrong-bg); }
+
+.rp-text { max-height: 420px; overflow-y: auto; line-height: 1.75; padding: 0 4px; }
+.rp-line { white-space: nowrap; border-radius: 6px; transition: opacity .35s ease, background-color .2s ease; }
+.rp-line.is-para { margin-top: .9em; }
+.rp-word { transition: background-color .12s ease, opacity .25s ease; border-radius: 4px; }
+/* Highlight: a soft band on the current line, read words in it tinted, the current word strongest. */
+.rp-text.is-highlight .rp-line.is-current { background: var(--accent-soft); }
+.rp-text.is-highlight .rp-word.is-read { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.rp-text.is-highlight .rp-word.is-now { background: color-mix(in srgb, var(--accent) 34%, transparent); }
+/* Fade: everything already read fades out. */
+.rp-text.is-fade .rp-line.is-read, .rp-text.is-fade .rp-word.is-read { opacity: .15; }
+.rp-text.is-paused { filter: blur(5px); }
+.rp-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+.rp-question { animation: fade .2s ease both; font-family: var(--font, system-ui, sans-serif); }
+.rp-question > p { margin: 0 0 4px; }
+.rp-q { margin: 0 0 12px; font-size: 1.15rem; }
+.rp-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rp-option {
+  width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; font: inherit; color: inherit;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); cursor: pointer;
+  touch-action: manipulation; transition: border-color .15s, opacity .2s, transform .1s;
+}
+.rp-option:not([aria-disabled='true']):hover { border-color: var(--accent); }
+.rp-option:not([aria-disabled='true']):active { transform: scale(.98); }
+.rp-option[aria-disabled='true'] { cursor: default; }
+.rp-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rp-key {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--bg-elev);
+  font-size: .8rem; font-weight: 700; color: var(--muted);
+}
+.rp-option.is-right { border-color: var(--success); background: var(--match-bg); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.rp-option.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .4s ease both; }
+.rp-option.is-dim { opacity: .5; }
+.rp-feedback { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-sunk); display: flex; align-items: center; gap: 10px; animation: rise .25s ease both; }
+.rp-feedback .btn { margin-left: auto; }
+.rp-feedback.is-ok strong { color: var(--success); }
+.rp-feedback.is-bad strong { color: var(--danger); }
+.rp-hint { margin: 0; text-align: center; }
+
+.rp-done { display: grid; justify-items: center; gap: 12px; text-align: center; font-family: var(--font, system-ui, sans-serif); }
+.rp-results { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.rp-results li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, 140px) auto auto; align-items: center; gap: 8px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-sunk); text-align: left;
+}
+.rp-results li.is-perfect { border-color: var(--success); }
+.rp-bar { height: 8px; border-radius: 4px; background: var(--bg-elev); overflow: hidden; }
+.rp-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 4px; transform-origin: left; }
+/* Win: the card glows, light runs down the results and the speed bars fill in. */
+.rp-board.is-won .rp-card { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.rp-board.is-won .rp-results li { animation: win-light .7s ease both; animation-delay: calc(300ms + var(--i) * 110ms); }
+.rp-board.is-won .rp-bar > span { animation: rp-fill .8s ease both; animation-delay: calc(400ms + var(--i, 0) * 110ms); }
+@keyframes rp-fill { from { transform: scaleX(0); } }
