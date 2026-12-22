@@ -83,6 +83,7 @@ pnpm build      # static site in dist/ (hash routing, works from any static host
 | 🧳 Pack It | Spatial | A suitcase has one empty gap. Pick the piece that fills it exactly; pieces may be shown turned. Trains spatial visualization under time pressure. |
 | 🏷️ Name Tags | Memory | Meet a series of people, each with a name (and optionally a job). Later they come back in a different order: pick the right name for each. Trains associative memory. |
 | 🎞️ Quick Spot | Speed | A busy strip of objects scrolls past quickly. Afterwards, answer a question: did a given object go by, or how many of them went by? Trains fast visual processing and attention. |
+| 🎵 Tone Hunt | Memory | Hear a target tone, then a sequence of tones. Tap each time the target tone plays. The tones get closer in pitch as you improve. Trains auditory memory and discrimination. Sound on. |
 
 Every game page has Start / Pause / Resume / Stop. Pause blurs the board, and hiding the tab pauses automatically. Each page also shows a live session log, the best scores, and a "How scoring works" panel.
 
