@@ -184,6 +184,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: short, medium, long or mixed sentences; 60, 90 or 120 s.
   - The summary shows words read per minute (only sentences answered right count), accuracy and the median time. Every sentence is logged with the answer and time.
   - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute, × 1.3 for medium and mixed sentences and × 1.7 for long ones.
+- **Real Word?** (Language): strings of letters appear one at a time. Is it a real word or a made-up one, like "planet" or "plomet"? Answer as fast as you can. Trains instant word recognition.
+  - Real words come from the Anagram Rush list. Made-up words are other words from it with 1, 2 or 3 letters changed (close, medium or far), a vowel for a vowel and a consonant for a consonant. Every run of three letters in the result also occurs in a listed word, so it can be pronounced.
+  - No real word is marked as made up: results are checked against a wider list (ENABLE plus the Debian American and British word lists, names included), cut down to the words the generator could reach. `scripts/build-real-word-list.mjs` rebuilds it, and a test fails if the Anagram Rush list changes without that.
+  - Real and made-up words come up at even odds, with never more than 4 of a kind in a row. No word is used twice until all of that length have been.
+  - Settings: 4, 5, 6, 7 or 8 letters or mixed; close, medium or far; 45, 60 or 90 s.
+  - The summary shows the median time for real and for made-up words, and accuracy. Every word is logged, made-up ones with the word they came from.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute.
   - Win animation at the end: the stage glows and light sweeps along the strip of results.
 
 ## [1.31.0] - 2026-12-16
