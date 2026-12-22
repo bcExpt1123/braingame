@@ -121,6 +121,33 @@ All notable changes to this project are documented here. The format follows [Kee
   - 10, 20 or 30 boards; 3, 5 or 8 s to answer each, shown by a time bar. ← / → for the side with more, ↓ or = for Even, or the three buttons. After each answer the dots turn blue and orange by side and both counts show for a moment. Pause hides the board and freezes the clock.
   - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, × 0.8 / 1 / 1.3 for an easy / normal / hard split and × 0.9 / 1 / 1.1 for few / some / many dots. Wrong answers and timeouts score nothing. The summary shows accuracy, even boards answered right and the median answer time.
   - Win animation at the end: the board glows, the line turns green and light sweeps along the strip of results.
+- **Wide View** (Attention): a symbol flashes in the center while a star flashes near the edge. Say which symbol was in the center and where the star was. The flash gets shorter as you improve. Trains your useful field of view.
+  - Keep your eyes on the dot. One of 4 symbols (circle, square, triangle, diamond) flashes in the middle, and a star flashes at one of 8 spots on the outer ring, never the same spot twice in a row.
+  - A mask of random strokes follows every flash, so it can't linger as an afterimage. The flash is timed by animation frames from the first frame it is on screen.
+  - Pick the symbol (buttons or 1–4), then the spot (tap it or press 1–8, clockwise from the top). Afterwards the right spot and symbol are shown.
+  - Settings: adaptive or fixed flash time; start (or fixed) at 400, 250, 150 or 80 ms; distractors on or off; 20, 30 or 40 trials. Adaptive: 15% shorter after a fully right trial, 25% longer after a miss, from 20 to 800 ms.
+  - Distractors: 23 triangles flash on three rings around the star.
+  - The summary reports the final flash time, the shortest one with both answers right, where the staircase settled (median of the last 10 trials) and each answer's accuracy.
+  - Scored at 10 + 4000 ÷ flash ms per trial with both answers right, × 1.3 with distractors.
+  - Win animation at the end: the field glows and light runs along the strip of results.
+- **Beat Keeper** (Attention): a short rhythm plays on a few pads. Play it back with the same timing. Rhythms get longer and trickier. Trains timing and auditory attention.
+  - Each rhythm starts with a two-beat count-in. Every note lights its pad and plays its tone, scheduled on the Web Audio clock for tight timing. The lights show every note, so it works with sound off.
+  - Rhythms sit on an eighth-note grid. Short ones use quarter and eighth gaps, and longer ones add dotted quarters. The same pad never sounds three times in a row, and from 4 notes on every pad is used.
+  - Tap the pads or press 1–4. Timing is counted from your first tap, so only the rhythm matters. A note is hit when the right pad comes within the timing window.
+  - A perfect playback adds a note, hitting fewer than half takes one away (3 to 12 notes). After each turn a timeline shows the due notes against your taps.
+  - Settings: 2, 3 or 4 pads; first rhythm of 3–6 notes; 80, 100 or 120 bpm; loose, normal or tight timing (±160, 110 or 70 ms). 10 rhythms.
+  - Pausing plays the rhythm again on resume.
+  - Scored at 10 per hit + up to 10 more for timing (full at 0 ms), × 0.8 loose and × 1.3 tight.
+  - Win animation at the end: the stage glows, the pads light up and light runs along the results.
+- **Collision Course** (Attention): walkers cross the board on paths that meet. Tap a walker to stop it for a moment so no two collide. More walkers join over time. Trains divided attention.
+  - Each walker shows its path and exit. A new walker enters on a path that crosses one already on the board, away from other walkers.
+  - Paths that would meet head-on or follow close behind another are never dealt, because a stop can't fix those.
+  - A tap stops a walker for 1.5 s, with a ring that runs down. Tap again to keep it stopped. Two walkers that touch both leave the board.
+  - One more walker joins every 20 s, up to 4 more than at the start.
+  - Settings: 2, 3, 4 or 5 starting walkers; slow, normal or fast (10, 7.5 or 5.5 s to cross the board); 60, 90, 120 or 180 s.
+  - The walkers move in fixed time steps on the pausable clock, so the game plays the same at any frame rate and freezes while paused.
+  - Scored at 10 per walker that reaches its exit − 25 per collision, × 0.8 slow, × 1.3 fast.
+  - Win animation at the end: the board glows and its grid lights up.
 - **Unique Picks** (Memory): a tray of items. Each turn, tap one you haven't picked before; then the tray reshuffles and sometimes gains a new item. Picking a repeat ends the round. Trains self-ordered working memory.
   - 24 items: 12 simple shapes (circle, star, moon, bolt, …), each in two colors that are far apart.
   - Items sit in a grid with some empty cells, and at least one moves after every pick, so the layout never helps. A new item is marked "new" for one turn.
