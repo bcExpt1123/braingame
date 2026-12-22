@@ -59,6 +59,11 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Synonym Pick** (Language): a target word and several options, some of them look-alikes or related words. Pick the true synonym. Trains vocabulary.
+  - 64 words of our own, each with its synonym and four traps: the opposite, a look-alike or sound-alike (rapid → vapid, quiet → quite) and two related words from the same topic (rapid → race, motor). Each question takes the synonym and a random set of the traps.
+  - 3, 4 or 5 options; 10, 15 or 20 words per game, no word twice; 6, 10 or 15 s per word, shown by a time bar. Tap an option or press 1–5. After a miss the board says which kind of trap you picked, and the summary counts opposites, look-alikes and related words picked.
+  - Scored at 50 per right answer + a speed bonus of up to 50, falling evenly to 0 at the time limit, − 20 per wrong answer, × 0.9 / 1 / 1.15 for 3 / 4 / 5 options. Running out of time scores nothing.
+  - Win animation at the end: the card glows and light sweeps along the strip of results.
 - **Fill the Blank** (Language): a sentence with a missing word and four choices. Pick the word that fits the context best. Trains reading comprehension.
   - 90 sentences written for the game, 30 per level: easy (everyday things), medium (the rest of the sentence tells you why) and hard (less common words and near-misses that need a careful read). Each has three wrong words of the same kind that are grammatical but don't fit what the sentence means. Mixed takes the levels in turn.
   - 10, 15 or 20 questions, no sentence twice in a game; 8, 12 or 20 s per question, shown by a time bar. Tap a word or press 1–4. The right word is filled into the sentence after each answer, and stays up longer after a miss so you can read it. Pause hides the sentence and freezes the clock.
