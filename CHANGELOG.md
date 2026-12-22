@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Sound Pairs** (Memory): a memory-matching grid where every card hides a sound instead of a picture: short tone patterns or simple syllables, all synthesized with Web Audio. Grids from 2×3 to 5×6; points per pair plus an efficiency bonus against par flips.
 
 ## [1.32.0] - 2026-12-22
 
