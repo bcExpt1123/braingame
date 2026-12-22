@@ -14,6 +14,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - The track moves in fixed time steps on the pausable clock, so it plays the same at any frame rate and freezes while paused. With reduced motion on, it moves at a slow, steady speed and the lane marks stand still.
   - Scored at 1 per meter + 10 per near miss − 30 per hit, × 1.1 for 4 lanes and × 1.2 for 5.
   - Win animation at the end: the stage glows and light runs across the lanes.
+- **Same Place?** (Speed): shapes flash on a grid. Is each one in the same spot as the one just before, whatever its shape? Trains spatial processing speed.
+  - Each shape flashes for 0.6 s; you can answer while it shows or after it is gone. The first one stays up a little longer because there is nothing to compare it with.
+  - 2×2, 3×3 or 4×4 grid; 45, 60 or 90 s. The spot repeats about half the time, never more than 4 of one kind in a row.
+  - Distractor shapes (on by default): the shape and color stay the same half the time, independently of the spot, so they say nothing about the answer. Off: always the same circle.
+  - ← or No for a different spot, → or Yes for the same one.
+  - With distractors on, the summary compares your median time when the shape misled (same shape elsewhere, or a new shape in the same spot) and when it didn't.
+  - Scored like Same as Last?: 10 per right answer × a streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to 60 s. × 0.9 for 2×2, × 1.1 for 4×4, × 1.2 with distractors.
+  - Win animation at the end: the stage glows and light crosses the grid from corner to corner.
 
 ## [1.32.0] - 2026-12-22
 
