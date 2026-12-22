@@ -87,6 +87,7 @@ pnpm build      # static site in dist/ (hash routing, works from any static host
 | 〰️ Pitch Sweeps | Speed | Hear two quick tone sweeps, each rising or falling in pitch. Tap the pattern you heard. The sweeps get shorter as you improve. Trains auditory processing speed. Sound on. |
 | 🔉 Sound Pairs | Memory | A grid of face-down cards, each hiding a sound: a tone or a syllable. Flip two at a time to find the matching sounds. Trains auditory memory. Sound on. |
 | 💫 Ripple Sweeps | Speed | Two ring patterns flash in a row, each moving outward or inward. Tap the pattern you saw. It gets faster as you improve. Trains visual processing speed. |
+| Pantry Count | Memory | Items drop into a closed pantry box and others are taken out, one at a time; then say how many of one item are inside (0–9 keypad or number keys). The box starts empty, never holds more than 9 of an item, and the question favors an item that was also taken out. 2–5 item types (tomato, lemon, egg, can, loaf, drawn from simple shapes); 6, 10, 14 or 20 moves; slow (1.6 s), normal (1.1 s) or fast (0.7 s) moves; 6, 10 or 15 rounds. After each answer the box opens to show what's inside. Pausing during the moves deals a new round. | Per right count: 10 × moves + 25 × item types, × speed multiplier (0.8 / 1 / 1.3) |
 
 Every game page has Start / Pause / Resume / Stop. Pause blurs the board, and hiding the tab pauses automatically. Each page also shows a live session log, the best scores, and a "How scoring works" panel.
 

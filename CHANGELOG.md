@@ -59,6 +59,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
   - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
   - Win animation at the end: the stage glows and light runs across the faces.
+- **Pantry Count** (Memory): items drop into a closed pantry box and others are taken out, one at a time. At the end, say how many of one item are inside. Trains updating working memory.
+  - The box starts empty and never holds more than 9 of one item, so every answer is one key. About 1 move in 3 takes something out (fewer while the box is nearly empty). The question favors an item that was also taken out.
+  - Items are a tomato, lemon, egg, can and loaf, drawn from simple shapes. Each move also shows in words ("+ Egg in", "− Can out"), so it reads the same with reduced motion.
+  - Settings: 2–5 item types; 6, 10, 14 or 20 moves; slow, normal or fast; 6, 10 or 15 rounds.
+  - Answer with the 0–9 keypad or the number keys. The box then opens to show its contents. Pausing during the moves deals a new round, so a pause can't be used to rehearse.
+  - The summary shows right answers, median answer time and near misses (one off). Every round is logged with its moves.
+  - Scored at 10 × moves + 25 × item types per right count, × 0.8 slow, × 1.3 fast.
+  - Win animation at the end: the stage glows and light runs along the strip of results.
 - **Ripple Sweeps** (Speed): two canvas ring patterns flash in a row, each moving outward or inward; pick the pattern (out-out, out-in, in-out, in-in). Patterns shorten after right answers and lengthen after misses. Settings for starting duration, pattern contrast and trials; more points at shorter durations. With reduced motion, the tutorial shows a still preview with arrows.
 - **Sound Pairs** (Memory): a memory-matching grid where every card hides a sound instead of a picture: short tone patterns or simple syllables, all synthesized with Web Audio. Grids from 2×3 to 5×6; points per pair plus an efficiency bonus against par flips.
 - **Pitch Sweeps** (Speed): hear two quick tone sweeps (synthesized with Web Audio), each rising or falling, and pick the pattern: up-up, up-down, down-up or down-down. Sweeps shorten after right answers and lengthen after misses. Settings for starting sweep length, frequency range and trials; more points at shorter sweeps; reports the final sweep length in ms.
