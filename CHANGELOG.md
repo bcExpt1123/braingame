@@ -273,6 +273,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 2–6 people; 1, 2 or 3 facts each; 6, 10 or 15 s to study each person.
   - Scored at 20 per right answer × a people multiplier (0.9 for 2 up to 1.3 for 6) × study time (1.25 for 6 s, 0.85 for 15 s).
   - Win animation at the end: everyone's card pops back in one by one as a recap, and light runs along the results.
+- **Word Stream** (Language): a short passage plays one word, or a small group of words, at a time in the same spot; then answer questions about it. Trains reading fast without losing the meaning.
+  - Fifteen new passages of our own with three questions each, by difficulty: easy stories (about 80 words), medium stories (about 120) and hard explanations (about 160).
+  - Groups of 2–3 words never run across a comma, a full stop or a paragraph. Long words and the ends of clauses, sentences and paragraphs stay up a little longer; the whole passage still takes exactly its set time.
+  - The words swap in place inside a fixed window with two focus marks and no blank frame between them, so nothing flickers. A thin bar shows progress.
+  - Adaptive speed: all three right → one step faster, one wrong → same, more wrong → one step slower (100–1000 wpm).
+  - Settings: starting speed (150–600 wpm), words at a time (1–3), passages per game (3–5), difficulty, adaptive on/off.
+  - Scored as average words per minute × share of questions right. The end screen shows the fastest speed with at least 2 of 3 right.
+  - Win animation at the end: the card glows, light runs down the results and the speed bars fill in.
 
 ## [1.32.0] - 2026-12-22
 
