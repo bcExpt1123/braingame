@@ -5,6 +5,43 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Lane Dodger** (Speed): run along a track that keeps getting faster and switch lanes to dodge what comes at you. Trains reaction speed.
+  - 3, 4 or 5 lanes; 60, 90, 120 or 180 s; slow, medium or fast start. The speed grows evenly to twice the starting speed.
+  - Every row leaves at least one lane open, and from any open lane the next row has an open lane at most one switch away. About two rows in three are aimed at the lane you are in, so standing still doesn't work.
+  - ← → or A / D, two buttons, or a tap to the left or right of the runner. Each press moves one lane.
+  - A hit makes you stumble for 1 s: no distance counts, and nothing else can hit you. Stepping sideways into an obstacle is a hit too.
+  - Near miss: leaving a blocked lane with 350 ms or less to spare and getting past that row untouched. You must have been in the lane for 300 ms, so hopping in and out doesn't count.
+  - The track moves in fixed time steps on the pausable clock, so it plays the same at any frame rate and freezes while paused. With reduced motion on, it moves at a slow, steady speed and the lane marks stand still.
+  - Scored at 1 per meter + 10 per near miss − 30 per hit, × 1.1 for 4 lanes and × 1.2 for 5.
+  - Win animation at the end: the stage glows and light runs across the lanes.
+- **Same Place?** (Speed): shapes flash on a grid. Is each one in the same spot as the one just before, whatever its shape? Trains spatial processing speed.
+  - Each shape flashes for 0.6 s; you can answer while it shows or after it is gone. The first one stays up a little longer because there is nothing to compare it with.
+  - 2×2, 3×3 or 4×4 grid; 45, 60 or 90 s. The spot repeats about half the time, never more than 4 of one kind in a row.
+  - Distractor shapes (on by default): the shape and color stay the same half the time, independently of the spot, so they say nothing about the answer. Off: always the same circle.
+  - ← or No for a different spot, → or Yes for the same one.
+  - With distractors on, the summary compares your median time when the shape misled (same shape elsewhere, or a new shape in the same spot) and when it didn't.
+  - Scored like Same as Last?: 10 per right answer × a streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to 60 s. × 0.9 for 2×2, × 1.1 for 4×4, × 1.2 with distractors.
+  - Win animation at the end: the stage glows and light crosses the grid from corner to corner.
+- **Sound Alike** (Speed): hear one syllable from a pair that sounds nearly the same, like "ba" and "da", and pick the one you heard. Trains fine listening.
+  - Easy pairs start with quite different sounds (ba/la, da/sa, ma/ka), medium pairs differ only in voicing (ba/pa, da/ta, ga/ka), and hard pairs only in where the sound is made (ba/da, pa/ta, ma/na, fa/sa). Play one level or all mixed.
+  - 20, 30 or 40 trials; slow, normal or fast speech. Trials come in shuffled blocks with each syllable of each pair once, so neither button is a better guess.
+  - Tap a syllable, or press ← / → or 1 / 2. After a mistake the right syllable is shown and spoken again. Pausing before you answer plays the trial again.
+  - Spoken with the browser's speech voice (the same voice pick as Listen Back). If there is none, the board and the log say so and the game waits.
+  - The summary shows right answers for each pair, the median answer time and your hardest pair.
+  - Scored at 10 per right answer × 1 / 1.5 / 2 for an easy / medium / hard pair, × 0.9 for slow and × 1.2 for fast speech.
+  - Win animation at the end: the stage glows, sound waves ripple into the ear and light runs along the pairs.
+- **Feeling Match** (Memory): a face shows a feeling for a moment. Pick the face with the same expression from a set of different people. Trains reading emotions.
+  - Faces are drawn from simple shapes: the expression comes only from the brows, eyes and mouth (and a wrinkled nose for disgust). Head shape, skin, hair and nose come from Face Recall and never depend on the feeling.
+  - Every person in a round is different, and every choice shows a different expression, so only the feeling can be matched.
+  - Expression sets: basic (happy, sad, angry, surprised), wide (+ scared, disgusted) and subtle (+ calm, smug, sleepy, worried). When the set has an expression that is easy to mix up with the right one, it is always among the choices.
+  - 3, 4 or 6 choices (up to 4 with the basic set); the face shows for 0.5, 1 or 2 s; 20 rounds.
+  - Tap a face or press its number. After each pick every face is labeled with its feeling. The summary shows results for each feeling and your most common mix-up.
+  - Scored at 50 per right match + a speed bonus of up to 25 that falls to 0 at 4 s. × 1 / 1.2 / 1.5 for the set, × 1 / 1.1 / 1.3 for 3 / 4 / 6 choices, × 1 / 1.1 / 1.2 for 2 / 1 / 0.5 s.
+  - Win animation at the end: the stage glows and light runs across the faces.
+
+## [1.32.0] - 2026-12-22
+
+### Added
 - **Drift Dots** (Speed): a cloud of dots moves on screen. Some drift together in one direction while the rest move at random. Say which way the group is drifting. Trains motion sensitivity.
   - 100 dots in a circle. On every step (60 a second, on a fixed clock) exactly the set share of dots, picked anew each step, moves the signal way; the rest move the same distance in random directions. Each dot lives 12 steps and then reappears somewhere random, and a dot that leaves the circle comes back in on the other side, so no single dot can be tracked.
   - The share of dots moving together starts at 50% and follows a 2-down-1-up staircase: ×0.8 after two right answers in a row, ×1.25 after a wrong answer or no answer, between 2% and 100%. It settles where you are right about 71% of the time. The summary reports this as your threshold: the geometric mean of the last 6 reversals, leaving out the first 2.
@@ -91,12 +128,67 @@ All notable changes to this project are documented here. The format follows [Kee
   - Each card is logged with its cue (switch and reversal marked), the pile chosen and the time. At the end the log gives accuracy on switch vs repeat cards, the switch cost (median right-answer time after a switch minus after a repeat), and accuracy on reversed vs normal cards, with how many reversed cards went on the matching pile (forgot to reverse).
   - Scored at 10 per right sort + a speed bonus (10 for an instant answer, falling evenly to 0 at 2.5 s) − 10 per wrong pile or miss. × 0.9 sometimes, × 1.15 very often; × 1.2 with reversals.
   - Win animation at the end: the stage glows and light sweeps across the piles.
+- **Listen Back** (Memory): hear a stream of spoken cards and press Match when a card is the same as the one N steps back. An audio-only N-Back that trains working memory.
+  - Cards are spoken with the browser's own speech voice (`speechSynthesis`), never shown: Ace, Two, Three, Four, Six, Seven, Jack and Queen, picked to sound different from each other. A local English voice is used when there is one. If the browser has no voice, the board says so and the round waits instead of playing silently.
+  - Runs on the N-Back engine: each block has 20 + N cards with exactly 6 matches and no accidental ones; adaptive N goes up after a block with 2 or fewer errors and down after one with 6 or more.
+  - Start at 1-, 2-, 3- or 4-back; 2, 3, 5 or 8 blocks; slow, normal or fast pace (a new card every 3, 2.5 or 2 s); adaptive on or off.
+  - Space, M or J, or the big Match button. Pausing silences the voice, and a card cut off early is spoken again on resume.
+  - Scored like N-Back: 20 × N per hit − 20 × N per false alarm, × 0.9 slow and × 1.2 fast.
+  - Win animation at the end: the stage glows, the speaker's sound waves light up one after another and the Match button glows.
+- **Card Back** (Memory): playing cards are dealt one at a time. Say whether each one matches the card N back, by suit, by rank, or both. Trains working memory.
+  - Match on **suit** or **rank**: answer Match or No. Match on **suit & rank**: choose between same suit, same rank, both (the same card) and neither.
+  - The first N cards are only shown ("Remember this one"); then every card waits for an answer. There is no clock, but answer times are logged. Cards already dealt sit face down in a pile in the corner.
+  - Each round has exact shares, in random order. Suit or rank rounds: 40% matches, and half of the rest share the other feature (same rank in a suit round, same suit in a rank round) as a lure. Suit & rank rounds: 25% same suit, 25% same rank, 15% the same card, 35% neither. A card never repeats the one just before it unless it is meant to.
+  - Our own four-color deck drawn as SVG: black spades, red hearts, amber diamonds, green clubs.
+  - 1-, 2-, 3- or 4-back; suit, rank or suit & rank; 20, 30 or 40 cards. ← or F for No and → or J for Match; keys 1–4 for Neither / Suit / Rank / Both. After a wrong answer the right button is outlined.
+  - Scored at 10 × N per right answer, × 1.5 for suit & rank. The summary shows accuracy, the median answer time, the best streak and accuracy per kind of card, plus lure errors in suit and rank rounds.
+  - Win animation at the end: the stage glows, the last five cards fan out and light up in turn, and light sweeps along the strip of results.
+- **Face Recall** (Memory): a face is shown for a moment. After a short wait, pick it out of a lineup of look-alikes. Trains face recognition.
+  - Faces are drawn from simple shapes (no photos): face shape, skin, hair style, hair color, eyes, brows, nose and mouth, each with 4–6 looks. Every other face in the lineup differs from the one you saw in exactly 3, 2 or 1 of these features (low, medium or high similarity), and no two faces in a lineup are the same.
+  - The face shows for 2.5 s, then the screen is blank for 1, 3 or 6 s (a bar shows the wait), then the lineup of 4, 6 or 9 faces appears; 10, 15 or 20 rounds.
+  - The first two rounds show the lineup just as the face was shown. After that, a third of the rounds draw every face in the lineup from a slight angle (features shifted, the far ear hidden) and a third change a detail on every face (glasses on or off, smile or not), in random order. Pose and details are always the same for the whole lineup, so they are never a clue.
+  - Tap a face or press its number key (1–9). A wrong pick shakes and the right face is outlined. The log names the features the wrongly picked face had changed. The summary shows right picks for each kind of round (same view, turned, detail changed), the median time to a right pick and the best streak.
+  - Scored at 20 × (faces − 1) per right pick (60 / 100 / 160 for 4 / 6 / 9 faces), × 1 / 1.3 / 1.6 for low / medium / high similarity and × 1 / 1.1 / 1.2 for a 1 / 3 / 6 s wait.
+  - Win animation at the end: the stage glows and light runs across the lineup, face by face.
+- **Conversation Quiz** (Language): read or listen to a short conversation between two people, then answer three questions about what was said and what was meant. Trains comprehension and social reasoning.
+  - 24 conversations of our own, 8 per level, each with 3 multiple-choice questions and a short explanation shown after you answer. Easy: the answers are said outright. Medium: some answers need two lines put together. Hard: people hint, refuse politely, use sarcasm or hide how they feel, and the questions ask what they mean.
+  - Difficulty easy, medium, hard or mixed (easy first, hard last); 3, 5 or 8 conversations per game, all different.
+  - Show: transcript (chat bubbles), transcript + audio (lines appear as they are read aloud), or audio only (two speaker badges, the one talking pulses). Audio uses the browser’s speech synthesis with two different English voices where available, otherwise one voice at two pitches. Play the conversation again as often as you like before the questions. Pausing stops the voice; resuming repeats the line that was cut off. Where the browser can’t speak, the game says so and shows the text instead.
+  - The conversation is hidden while you answer. Options are shuffled each game. Tap an answer or press 1–4; Enter or Space goes on, R replays.
+  - The log records each answer with the option picked and the right one, how long you spent on each conversation and any replays. At the end the board lists each conversation’s result and the number of perfect ones.
+  - Scored at 40 / 60 / 80 per right answer for easy / medium / hard conversations, × 1.25 for audio only (only if the audio really played).
+  - Win animation at the end: the card glows and light runs down the list of conversations.
+
+### Changed
+- **Flash Grid**: custom games, unlimited show time, and row and column labels.
+  - Custom games: 1–50 boards, a starting grid from 3×3 to 10×10, any number of starting tiles that lights at most 40% of that grid, and a show time from 0.1 to 30 s. The grid can grow up to 10×10 (7×7 in a standard game).
+  - Unlimited show time, in standard and custom games: the tiles stay lit until you press **Ready**, then go dark and you tap the ones you remember. The log shows how long you studied each pattern.
+  - Letters for columns and numbers for rows around the grid: on grids of 7×7 and up by default, or always, or off. The log now names tiles the same way (C2 instead of r2c3).
+  - The difficulty multiplier covers the new choices: × 0.5 for unlimited show, up to × 1.5 for very short ones, and 0.1 per step of starting grid. The standard choices score as before.
+
+### Fixed
+- **Hidden Rule**: the card to sort no longer shows up blank.
+- **Twin Words** (Speed): two columns of look-alike words or numbers, like form / from or 48261 / 48621. Mark each row as same or different, working down as fast as you can. Trains quick, accurate word recognition.
+  - Pages of 8 rows with the current row marked. A new page comes up as soon as the last row is answered.
+  - A different row has one change: two neighbors swapped, a character replaced by a look-alike (b / d, m / n, 3 / 8) or a character dropped. About half the rows match, with never more than 4 of the same answer in a row.
+  - A changed word is mostly not a real word, so half of the matching rows show the same misspelling on both sides. Spotting a typo in one column therefore says nothing about the answer: the two sides have to be compared.
+  - After a wrong answer the row turns red, and in a missed different row the first difference is underlined.
+  - Settings: words, numbers or mixed; 4, 6 or 8 characters; 45, 60 or 90 s. Words come from the Anagram Rush list.
+  - Left / right arrow keys or two big buttons. The clock stops while paused.
+  - The summary shows right rows, accuracy, right rows a minute, the median time, differences missed and matching rows marked different. Every row is logged with both sides and the kind of change.
+  - Scored at 10 per right row − 15 per wrong row, scaled to a minute, × 0.8 for 4 characters and × 1.25 for 8.
+  - Win animation at the end: the page glows and light runs down the rows.
+- **Sense or Nonsense** (Language): short sentences appear one at a time. Answer as fast as you can whether each one makes sense, like "An hour is longer than a minute" or "A library has many lions to read". Trains reading for meaning at speed.
+  - 300 sentences of our own in a content file, by length: short (3–5 words), medium (6–8) and long (9–12), half of them nonsense. No trivia: anyone should agree on the answer. Many come in pairs that differ by a word or two, so the wording alone does not give the answer away.
+  - Every 10 sentences are half sense and half nonsense, with never more than 4 of the same answer in a row. No sentence comes up twice in a round; if you read them all, the round ends early.
+  - Settings: short, medium, long or mixed sentences; 60, 90 or 120 s.
+  - The summary shows words read per minute (only sentences answered right count), accuracy and the median time. Every sentence is logged with the answer and time.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute, × 1.3 for medium and mixed sentences and × 1.7 for long ones.
 - **Real Word?** (Language): strings of letters appear one at a time. Is it a real word or a made-up one, like "planet" or "plomet"? Answer as fast as you can. Trains instant word recognition.
   - Real words come from the Anagram Rush list. Made-up words are other words from it with 1, 2 or 3 letters changed (close, medium or far), a vowel for a vowel and a consonant for a consonant. Every run of three letters in the result also occurs in a listed word, so it can be pronounced.
   - No real word is marked as made up: results are checked against a wider list (ENABLE plus the Debian American and British word lists, names included), cut down to the words the generator could reach. `scripts/build-real-word-list.mjs` rebuilds it, and a test fails if the Anagram Rush list changes without that.
   - Real and made-up words come up at even odds, with never more than 4 of a kind in a row. No word is used twice until all of that length have been.
   - Settings: 4, 5, 6, 7 or 8 letters or mixed; close, medium or far; 45, 60 or 90 s.
-  - Left / right arrow keys or two big buttons. The clock stops while paused.
   - The summary shows the median time for real and for made-up words, and accuracy. Every word is logged, made-up ones with the word they came from.
   - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute.
   - Win animation at the end: the stage glows and light sweeps along the strip of results.
@@ -556,6 +648,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.32.0]: https://github.com/bcExpt1123/braingame/compare/v1.31.0...v1.32.0
 [1.31.0]: https://github.com/bcExpt1123/braingame/compare/v1.30.0...v1.31.0
 [1.30.0]: https://github.com/bcExpt1123/braingame/compare/v1.29.0...v1.30.0
 [1.29.0]: https://github.com/bcExpt1123/braingame/compare/v1.28.0...v1.29.0

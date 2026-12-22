@@ -1,0 +1,40 @@
+/* ---------- Face Recall ---------- */
+.fr-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.fr-top { width: 100%; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fr-top .qm-chip:last-child:nth-child(3) { margin-left: auto; }
+.fr-status { margin: 0; min-height: 1.5em; font-weight: 700; text-align: center; }
+.fr-status.is-ok { color: var(--success); animation: fade .2s ease both; }
+.fr-status.is-bad { color: var(--danger); animation: fade .2s ease both; }
+.fr-stage {
+  width: 100%; min-height: 300px; display: grid; place-items: center; padding: clamp(8px, 2.5vw, 14px);
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.fr-face { display: block; width: 100%; height: auto; }
+.fr-study { width: min(220px, 60%); padding: 10px; border-radius: var(--radius); background: var(--bg-sunk); animation: target-in .25s cubic-bezier(.3,1.6,.5,1) both; }
+.fr-wait { width: min(240px, 70%); display: grid; place-items: center; }
+.fr-blank { font: 800 3rem / 1 var(--font); color: var(--muted); opacity: .35; }
+.fr-lineup { width: 100%; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: clamp(6px, 2vw, 12px); }
+.fr-pick {
+  position: relative; padding: 6px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: border-color .15s, transform .1s;
+  animation: fade .25s ease both; animation-delay: calc(var(--i) * 40ms);
+}
+.fr-pick:not([aria-disabled='true']):hover { border-color: var(--accent); }
+.fr-pick:not([aria-disabled='true']):active { transform: scale(.96); }
+.fr-pick[aria-disabled='true'] { cursor: default; }
+.fr-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fr-num {
+  position: absolute; top: 4px; left: 6px; font-size: .75rem; font-weight: 700; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.fr-pick.is-answer { border: 3px solid var(--success); background: var(--match-bg); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.fr-pick.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .4s ease both; }
+.fr-hint { margin: 0; text-align: center; }
+.fr-summary { width: 100%; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; animation: fade .3s ease both; }
+.fr-summary div { display: grid; justify-items: center; }
+.fr-summary dt { font-size: .75rem; color: var(--muted); }
+.fr-summary dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Win: the stage glows and light runs across the lineup, face by face. */
+.fr-board.is-won .fr-stage { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.fr-board.is-won .fr-pick { border-color: var(--success); animation: win-light .7s ease both; animation-delay: calc(200ms + var(--i) * 90ms); }
+.fr-board.is-won .fr-status { color: var(--match-text); }
