@@ -333,6 +333,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: content (digits, letters or two-digit numbers), rows (5–10), time per row (150, 250, 400 or 600 ms), pyramids per game (2, 3 or 5). A pause during a row shows it again with new items.
   - Scored at 5 per right end plus 1 for every 4 letter widths of gap, +5 when both ends of a row are right, × row time (150 ms ×1.3 down to 600 ms ×0.85). The end screen shows the widest row with both ends right.
   - Win animation at the end: the whole last pyramid builds up row by row as a recap.
+- **Both Sides** (Attention): keep your eyes on a dot in the middle while two shapes, one on each side, keep changing. Press when they match. Trains your wide field of view.
+  - Match on shape, on color, or on both. In "both" mode about a third of the non-matches share only the shape or only the color, so you have to check both.
+  - About one change in four is a match, never two in a row, and neither side ever shows the same shape twice running, so something visibly changes every time.
+  - The gap steps from 24% to 92% of the field: two catches in a row widen it, a missed match narrows it.
+  - Respond with Space or J, a tap on the field, or the big Match button (fires on press). A press with no match counts as a false alarm.
+  - Settings: match on (shape, color, both), starting gap (narrow, medium, wide), change speed (slow 1000 ms, medium 750 ms, fast 520 ms), sides (left–right, top–bottom, mixed: they swap after each match), round length (45, 60 or 90 s).
+  - Scored at 10 per catch plus up to 18 more for wider gaps, −5 per false alarm, × change speed (slow ×0.85, fast ×1.2). The end screen shows the widest gap caught and your median reaction time.
+  - Win animation at the end: a bar opens out from the middle to the widest gap you reached.
 
 ## [1.32.0] - 2026-12-22
 
