@@ -368,6 +368,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Sums & Letters** (Memory): check a quick sum, then remember the letter that follows. After several, recall all the letters in order. Sets get longer as you improve. Trains holding information while you work on something else (an operation span task).
+  - Each sum is shown with an answer that is right half the time; a wrong one is off by 1, 2 or 10 and never below 0. Easy: single digits; medium: a two-digit number ± a digit; hard: a product ± a digit. ← wrong, → right, or the buttons; no answer in time counts as wrong.
+  - Letters come from 12 easy-to-tell-apart consonants with none of the shell's shortcut keys. Each shows for 1 s.
+  - Recall: type or tap the letters in order; Space (or Don't know) leaves a spot blank, Backspace goes back, Enter is done. The feedback shows each letter right or wrong, with the right one under a miss.
+  - A perfect set with at least 85% of its sums right makes the next set one letter longer (up to 9); half or fewer letters right makes it one shorter (down to 2).
+  - Settings: starting set size 2–5, sum difficulty, 3 / 5 / 8 s per sum, 4 / 6 / 8 sets. A pause freezes the sum and letter timers.
+  - Scored at 5 × set size per letter in its right spot. Letters count in full when at least 85% of that set's sums are right and are scaled down below (no sums right, no points), so skipping the sums doesn't pay. × 0.8 / 1 / 1.25 for the sums and × 1.2 / 1 / 0.85 for 3 / 5 / 8 s.
+  - Win animation at the end: the stage glows and the step dots light up one by one.
 
 ## [1.32.0] - 2026-12-22
 
