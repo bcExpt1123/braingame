@@ -1,0 +1,75 @@
+/* ---------- Word Stream ---------- */
+.ws-board { width: min(680px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.ws-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ws-top .qm-chip:last-child { margin-left: auto; }
+.ws-card {
+  min-height: 320px; padding: clamp(12px, 3vw, 22px); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); display: grid; align-content: center;
+}
+.ws-intro { text-align: center; }
+.ws-ready { display: grid; justify-items: center; gap: 10px; text-align: center; animation: fade .2s ease both; }
+.ws-ready p { margin: 0; }
+.ws-title { margin: 0; font-size: 1.25rem; }
+.ws-change { padding: 4px 12px; border-radius: 999px; background: var(--bg-sunk); font-weight: 700; }
+.ws-change.is-up { background: var(--match-bg); color: var(--match-text); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.ws-change.is-down { background: var(--wrong-bg); }
+
+/* The window keeps its size whatever the chunk, and the text is swapped in place: no blank frames, no flicker. */
+.ws-window {
+  position: relative; height: 180px; display: grid; place-items: center; border-radius: var(--radius);
+  background: var(--bg-sunk); overflow: hidden; animation: fade .2s ease both;
+}
+.ws-chunk {
+  padding: 0 24px; text-align: center; line-height: 1.2; font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 5.5vw, 2.3rem); color: var(--text); overflow-wrap: anywhere;
+}
+.ws-window.is-lead .ws-chunk { opacity: .3; }
+.ws-window.is-paused .ws-chunk { font-family: var(--font, system-ui, sans-serif); font-size: 1rem; color: var(--muted); }
+.ws-mark { position: absolute; left: 50%; width: 2px; height: 22px; margin-left: -1px; border-radius: 1px; background: var(--accent); opacity: .7; }
+.ws-mark.is-top { top: 22px; }
+.ws-mark.is-bottom { bottom: 22px; }
+.ws-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ws-progress > span { display: block; height: 100%; background: var(--accent-2, var(--accent)); transform-origin: left; }
+
+.ws-question { animation: fade .2s ease both; align-self: start; }
+.ws-question > p { margin: 0 0 4px; }
+.ws-q { margin: 0 0 12px; font-size: 1.15rem; }
+.ws-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ws-option {
+  width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; font: inherit; color: inherit;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); cursor: pointer;
+  touch-action: manipulation; transition: border-color .15s, opacity .2s, transform .1s;
+}
+.ws-option:not([aria-disabled='true']):hover { border-color: var(--accent); }
+.ws-option:not([aria-disabled='true']):active { transform: scale(.98); }
+.ws-option[aria-disabled='true'] { cursor: default; }
+.ws-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ws-key {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--bg-elev);
+  font-size: .8rem; font-weight: 700; color: var(--muted);
+}
+.ws-option.is-right { border-color: var(--success); background: var(--match-bg); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.ws-option.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .4s ease both; }
+.ws-option.is-dim { opacity: .5; }
+.ws-feedback { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-sunk); display: flex; align-items: center; gap: 10px; animation: rise .25s ease both; }
+.ws-feedback .btn { margin-left: auto; }
+.ws-feedback.is-ok strong { color: var(--success); }
+.ws-feedback.is-bad strong { color: var(--danger); }
+.ws-hint { margin: 0; text-align: center; }
+
+.ws-done { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.ws-best { margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--bg-sunk); font-weight: 700; }
+.ws-results { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.ws-results li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, 140px) auto auto; align-items: center; gap: 8px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-sunk); text-align: left;
+}
+.ws-results li.is-perfect { border-color: var(--success); }
+.ws-bar { height: 8px; border-radius: 4px; background: var(--bg-elev); overflow: hidden; }
+.ws-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 4px; transform-origin: left; }
+/* Win: the card glows, light runs down the results and the speed bars fill in. */
+.ws-board.is-won .ws-card { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.ws-board.is-won .ws-best { animation: hit-pop .45s cubic-bezier(.3,1.8,.5,1) .2s both; }
+.ws-board.is-won .ws-results li { animation: win-light .7s ease both; animation-delay: calc(300ms + var(--i) * 110ms); }
+.ws-board.is-won .ws-bar > span { animation: ws-fill .8s ease both; animation-delay: calc(400ms + var(--i, 0) * 110ms); }
+@keyframes ws-fill { from { transform: scaleX(0); } }
