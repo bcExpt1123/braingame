@@ -203,6 +203,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 7, 11, 15, 19 or 23 objects; 2, 3 or 4 features; 8, 12 or 16 boards; 10, 20 or 30 s per board.
   - Scored at 20 per find plus a speed bonus of up to 20 that runs out with the board time, − 10 per wrong tap, × (objects / 11) × (features / 3).
   - Win animation at the end: the field glows and light runs along the results.
+- **Card Rules** (Attention): cards appear one by one; press only when a card fits the current rule ("red cards", "circles") and hold back otherwise. The rule changes every few cards. Trains selective attention and quick rule updating.
+  - Each card is one shape (circle, square, triangle, star) in one of four colors and three fills (solid, outline, striped), all simple SVG.
+  - A new rule gets a short pause and a highlighted rule box before its first card. The next rule is never the same as the last, and usually moves to another feature.
+  - About 40% of cards fit the rule. Half of the others in a new block fit the previous rule, and pressing one is counted as an old-rule press in the summary.
+  - Tap the card, or press Space or J. Presses in the gap between cards count for nothing.
+  - Settings: 30, 45 or 60 cards; rule changes often, sometimes or rarely; rules about color, color + shape, or color, shape + fill; slow, normal or fast cards.
+  - Scored at 20 per right press + 10 per right hold − 20 per false press − 10 per miss, × a difficulty multiplier from the settings.
+  - Win animation at the end: the stage glows and light runs along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
