@@ -1,0 +1,28 @@
+/* ---------- Tight Letters ---------- */
+.tl-board { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.tl-progress { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.tl-progress span { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .25s ease; }
+.tl-field { position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: 14px; background: #eef4f0; border: 1px solid var(--border); overflow: hidden; user-select: none; -webkit-user-select: none; }
+.tl-field.is-paused { filter: blur(8px); }
+.tl-dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 4px rgb(37 99 235 / .18); }
+.tl-marker { position: absolute; top: calc(50% + var(--h) * .7); width: 0; height: 0; translate: -50% 0; border: 9px solid transparent; border-bottom-color: #2563eb; border-top: 0; animation: fade .12s ease both; }
+.fl-letter.is-picked { color: #e2453b; opacity: .7; }
+.tl-overlay { position: absolute; inset: 8% 10% auto; display: grid; gap: 6px; text-align: center; font-weight: 600; color: #1f2333; }
+.tl-done { position: absolute; left: 50%; top: 10%; translate: -50% 0; display: grid; justify-items: center; gap: 4px; color: #1f2333; }
+.tl-done strong { font: 800 clamp(1.5rem, 6vw, 2.2rem) / 1 var(--font); color: #0e9f6e; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.tl-status { min-height: 1.5em; font-weight: 700; text-align: center; }
+.tl-choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.tl-choice { min-width: 52px; min-height: 52px; font: 800 1.3rem ui-monospace, Menlo, Consolas, monospace; touch-action: manipulation; }
+.tl-choice.is-blank { opacity: .35; pointer-events: none; }
+.tl-results { display: grid; gap: 6px; justify-items: center; text-align: center; }
+.tl-results ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; }
+.tl-results li { display: grid; justify-items: center; padding: 6px 14px; border-radius: 10px; background: var(--match-bg); color: var(--match-text); animation: rise .4s ease both; }
+.tl-hint { margin: 0; text-align: center; }
+/* Win: the field glows and each side's tightest group squeezes in letter by letter. */
+.tl-board.is-won .tl-field { animation: glow-board 1.4s ease 2; }
+.tl-board.is-won .tl-progress span { background: var(--success); }
+.tl-board.is-won .fl-letter.is-win { background: #eef4f0; }
+@media (prefers-color-scheme: dark) {
+  .tl-field, .tl-board.is-won .fl-letter.is-win { background: #1b2a26; }
+  .tl-overlay, .tl-done { color: #eef1fa; }
+}

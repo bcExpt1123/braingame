@@ -9,13 +9,6 @@
 .rr-marker { stroke: #e2453b; stroke-width: .014; stroke-linecap: round; animation: fade .12s ease both; }
 .rr-spot { fill: rgb(226 69 59 / .1); stroke: #e2453b; stroke-width: .01; animation: fade .12s ease both; }
 .rr-dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: #e2453b; box-shadow: 0 0 0 4px rgb(226 69 59 / .18); }
-/* Shared with Tight Letters. */
-.fl-letter { position: absolute; translate: -50% -50%; font: 800 1em / 1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; color: #1f2333; pointer-events: none; }
-.fl-letter.is-mask { color: #5b6170; }
-.fl-letter.is-dim { color: rgb(31 35 51 / .3); }
-.fl-letter.is-right { color: #0e9f6e; animation: hit-pop .3s cubic-bezier(.3,1.8,.5,1) both; }
-.fl-letter.is-wrong { color: #e2453b; animation: shake .3s ease both; }
-.fl-letter.is-win { color: #0e9f6e; background: #f4f1e8; padding: 0 .12em; border-radius: 4px; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(400ms + var(--i) * 70ms); }
 .rr-overlay { position: absolute; inset: 7% 10% auto; display: grid; place-content: center; gap: 8px; text-align: center; font-weight: 600; color: #1f2333; }
 .rr-done { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 4px; color: #1f2333; }
 .rr-done.is-top { top: 8%; translate: -50% 0; }
@@ -35,9 +28,6 @@
 @keyframes rr-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-color-scheme: dark) {
   .rr-field { background: #1d2132; }
-  .fl-letter, .rr-overlay, .rr-done { color: #eef1fa; }
-  .fl-letter.is-mask { color: #9aa3c7; }
-  .fl-letter.is-win { background: #1d2132; color: #6ee7b7; }
-  .fl-letter.is-dim { color: rgb(238 241 250 / .3); }
+  .rr-overlay, .rr-done { color: #eef1fa; }
   .rr-guide { stroke: rgb(255 255 255 / .12); }
 }
