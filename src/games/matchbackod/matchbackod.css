@@ -1,0 +1,9 @@
+/* ---------- Match Back Overdrive (builds on Match Back's styles) ---------- */
+.mbo-answers { grid-template-columns: 1fr 1fr; }
+.mbo-answer { font-size: 1.1rem; }
+.mbo-answer small { font-size: .8rem; color: var(--muted); font-weight: 700; margin-right: 4px; }
+.mbo-answer.is-both:hover:not(:disabled) { border-color: var(--success); }
+.mbo-answer.is-neither:hover:not(:disabled) { border-color: var(--danger); }
+.mbo-answer.is-picture:hover:not(:disabled), .mbo-answer.is-color:hover:not(:disabled) { border-color: var(--accent); }
+.mbo-kinds { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.mbo-kinds li { padding: 4px 10px; border-radius: 10px; background: var(--match-bg); color: var(--match-text); font-size: .85rem; animation: rise .4s ease both; animation-delay: calc(var(--i) * 120ms); }

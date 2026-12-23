@@ -1,0 +1,42 @@
+/* ---------- Bumper Path ---------- */
+.bp-board { width: min(480px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.bp-top { width: 100%; display: flex; align-items: center; gap: 10px; }
+.bp-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font: 700 .95rem var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bp-look { flex: 1; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.bp-look span { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.bp-grid {
+  position: relative; width: 100%; aspect-ratio: 1; display: grid; grid-template: repeat(var(--n), 1fr) / repeat(var(--n), 1fr); gap: 0;
+  user-select: none; -webkit-user-select: none;
+}
+.bp-cell { background: var(--bg-elev); border: 1px solid var(--border); margin: -0.5px; display: grid; place-items: center; transition: background .25s; }
+.bp-cell.is-hit { background: color-mix(in srgb, var(--accent) 14%, var(--bg-elev)); }
+.bp-bumper { width: 86%; height: 86%; animation: fade .15s ease both; }
+.bp-bumper line { stroke: var(--n5); stroke-width: 1.3; stroke-linecap: round; }
+.bp-port {
+  position: relative; margin: 14%; border-radius: 50%; border: 1px dashed var(--border); background: transparent; color: var(--muted);
+  font: 700 clamp(.8rem, 3vw, 1.1rem) var(--font); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; padding: 0;
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+.bp-port:not(:disabled):hover { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.bp-port:not(:disabled):active { transform: scale(.92); }
+.bp-port:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.bp-port:disabled { cursor: default; opacity: .45; }
+.bp-port.is-entry { opacity: 1; border: 2px solid var(--n1); color: var(--n1); background: color-mix(in srgb, var(--n1) 12%, transparent); }
+.bp-port.is-exit { opacity: 1; border: 2px solid var(--success); color: var(--success); background: var(--match-bg); animation: hit-pop .35s ease both; }
+.bp-port.is-wrong { opacity: 1; border: 2px solid var(--danger); color: var(--danger); background: var(--wrong-bg); animation: shake .35s ease; }
+.bp-ball { position: absolute; width: 30%; height: 30%; border-radius: 50%; background: var(--n1); right: -8%; top: -8%; box-shadow: 0 0 0 3px color-mix(in srgb, var(--n1) 25%, transparent); }
+.bp-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.bp-path polyline { fill: none; stroke: var(--n1); stroke-width: .1; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: bp-draw .9s ease-out forwards; opacity: .85; }
+.bp-path circle { fill: var(--n1); opacity: 0; animation: fade .2s ease .85s forwards; }
+@keyframes bp-draw { to { stroke-dashoffset: 0; } }
+.bp-status { min-height: 1.5em; font-weight: 700; text-align: center; }
+.bp-next { min-width: 180px; }
+.bp-key { font-size: .8rem; opacity: .8; }
+.bp-done { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.bp-done > strong { font: 800 clamp(1.8rem, 8vw, 2.6rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.bp-done ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.bp-done li { display: grid; justify-items: center; padding: 6px 12px; border-radius: 10px; background: var(--match-bg); color: var(--match-text); animation: rise .4s ease both; animation-delay: calc(200ms + var(--i) * 120ms); }
+.bp-hint { margin: 0; text-align: center; }
+/* Win: the board glows and the last path is drawn again. */
+.bp-board.is-won .bp-grid { animation: glow-board 1.4s ease 2; border-radius: 8px; }
+.bp-board.is-won .bp-look span { background: var(--success); }
