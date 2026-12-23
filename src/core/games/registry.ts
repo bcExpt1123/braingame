@@ -62,6 +62,7 @@ import { quickspot } from '../../games/quickspot';
 import { reaction } from '../../games/reaction';
 import { realword } from '../../games/realword';
 import { recipescaler } from '../../games/recipescaler';
+import { ringreader } from '../../games/ringreader';
 import { ripplesweeps } from '../../games/ripplesweeps';
 import { rootbuilder } from '../../games/rootbuilder';
 import { rotation } from '../../games/rotation';
@@ -104,7 +105,7 @@ import { wordstream } from '../../games/wordstream';
 import type { AnyGameDefinition } from './types';
 
 /** Add new games here. Order = order on the home page. */
-export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, lanedodger, sameplace, soundalike, feelingmatch, twinwords, sense, realword, pacer, phraseflash, texthunter, fairsplit, bestdeal, oddson, fillblank, synonym, wordscale, towerwatch, whatsnew, holdtarget, birdwatch, packit, nametags, quickspot, tonehunt, pitchsweeps, soundpairs, ripplesweeps, pantrycount, uniquepicks, collision, beatkeeper, wideview, ruleswap, pointdrift, wordstarts, rootbuilder, recipescaler, oddfeature, cardrules, centeredge, soundsight, edgeflash, sweeporder, tapalong, syllablechain, errandlist, faceprofiles, wordstream, columnreader, wordspan, wordpairs, storyrecall, wherewasit, numberpyramid, bothsides, edgemotion];
+export const GAMES: AnyGameDefinition[] = [concentration, minesweeper, schulte, stroop, quickmath, rotation, anagram, nback, sequence, gonogo, flipgrid, oddone, numseq, flashgrid, flock, falling, samelast, bigger, tworules, hiddenrule, balltrack, meaningink, matchback, lettergrab, stepping, fishfeed, shapeseq, reaction, targettap, typing, steadytrace, catchpoint, lookaway, driftdots, lineup, faintfind, shadespot, leftright, turnedmap, juggle, directions, drivespot, cardshift, listenback, cardback, facerecall, convquiz, lanedodger, sameplace, soundalike, feelingmatch, twinwords, sense, realword, pacer, phraseflash, texthunter, fairsplit, bestdeal, oddson, fillblank, synonym, wordscale, towerwatch, whatsnew, holdtarget, birdwatch, packit, nametags, quickspot, tonehunt, pitchsweeps, soundpairs, ripplesweeps, pantrycount, uniquepicks, collision, beatkeeper, wideview, ruleswap, pointdrift, wordstarts, rootbuilder, recipescaler, oddfeature, cardrules, centeredge, soundsight, edgeflash, sweeporder, tapalong, syllablechain, errandlist, faceprofiles, wordstream, columnreader, wordspan, wordpairs, storyrecall, wherewasit, numberpyramid, bothsides, edgemotion, ringreader];
 
 export function getGame(id: string | undefined): AnyGameDefinition | undefined {
   return GAMES.find((g) => g.id === id);

@@ -350,6 +350,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: patches (4, 5, 6 or 8), viewing time (1000, 600, 400 or 200 ms), starting distance (near, middle, far), trials (20, 30 or 40). A pause replays the trial with new patches.
   - Scored at 10 + 20 × distance + (90° − angle) ÷ 3 per right patch (18 at the start, 53 at the hardest), −5 per wrong patch or no answer, × patches (4 ×0.85 … 8 ×1.15) × viewing time (1000 ms ×0.8 … 200 ms ×1.4).
   - Win animation at the end: the stage glows, the last patches light up in turn and light sweeps along the level chart.
+- **Ring Reader** (Attention): keep your eyes on a dot while letters flash in a ring around it, then a marker points to one spot: which letter was there? Trains reading further from where you look, so you need fewer eye stops per line.
+  - Different from Wide View and Center & Edge: the ring's distance from the center is what adapts, not the flash time. Letters show for 150 ms, too short to move your eyes, then a mask covers them.
+  - The ring grows from 16% to 80% of the half width: two right answers in a row widen it, a miss brings it closer. Letters grow with distance so they stay readable.
+  - All around, or left and right only (like the start and end of a line). The marker goes to the direction asked about least so far, so every direction gets its share.
+  - Answer by tapping one of six letters or typing it. Letters leave out look-alikes such as I/J/L and O/Q/C/G, and the shell's shortcut keys (N, P, S, X), so typing an answer never pauses or restarts the game.
+  - New shared viewing setup in `src/core/viewing/`: match a box to a bank card and enter how far you sit, and distances show in degrees of viewing angle (it follows browser zoom). Without it, distances show as a share of the screen width. Saved once for every game that uses it.
+  - Settings: letters in the ring (4, 5, 6 or 8), starting distance (near, middle, far), directions (all around, left and right), trials (20, 30 or 40). A pause deals the trial again.
+  - Scored at 10 + 40 × the ring's radius (as a share of the half width) per right letter, 16 to 42, × letters (4 ×0.9 … 8 ×1.15). The end shows the widest ring read reliably in each direction (at least 2 tries there, two thirds right).
+  - Win animation at the end: the widest ring you read reliably draws itself and its letters pop in.
 
 ## [1.32.0] - 2026-12-22
 
