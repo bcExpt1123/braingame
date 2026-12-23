@@ -1,0 +1,48 @@
+/* ---------- Memory Walk ---------- */
+.mw-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.mw-top { width: 100%; display: flex; justify-content: center; }
+.mw-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font: 700 .95rem var(--font); }
+.mw-map { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); background: #fbfaf6; box-shadow: var(--shadow); }
+.mw-room { stroke: #8a8070; stroke-width: 2; }
+.mw-room-name { font: 700 10px var(--font); fill: #8a8070; text-anchor: end; opacity: .7; }
+.mw-route { fill: none; stroke: #b9a98e; stroke-width: 2; stroke-dasharray: 5 5; }
+.mw-stop circle { fill: #fff; stroke: #8a8070; stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+.mw-num { font: 700 9px var(--font); text-anchor: middle; fill: #5d5546; pointer-events: none; }
+.mw-item { font-size: 18px; text-anchor: middle; animation: target-in .25s ease both; }
+.mw-stop.is-past circle { fill: #e9e2d3; }
+.mw-stop.is-current circle { fill: var(--accent); stroke: var(--accent); }
+.mw-stop.is-current .mw-num { fill: #fff; }
+.mw-stop.is-current { animation: mw-pulse 1.4s ease infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes mw-pulse { 50% { transform: scale(1.12); } }
+.mw-stop.is-right circle { fill: #c9f0dc; stroke: var(--success); }
+.mw-stop.is-elsewhere circle { fill: #fdecc8; stroke: var(--warning); }
+.mw-stop.is-wrong circle { fill: #fbd5d2; stroke: var(--danger); }
+.mw-card { width: 100%; min-height: 86px; display: grid; place-items: center; text-align: center; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); }
+.mw-tip { font-size: .92rem; line-height: 1.45; }
+.mw-show { display: grid; gap: 4px; animation: fade .2s ease both; }
+.mw-where { color: var(--muted); }
+.mw-where strong { color: var(--text); }
+.mw-big { font: 800 clamp(1.5rem, 7vw, 2rem) / 1.1 var(--font); }
+.mw-verdict { font-weight: 800; animation: fade .15s ease both; }
+.mw-verdict.is-right { color: var(--success); }
+.mw-verdict.is-elsewhere { color: var(--warning); }
+.mw-verdict.is-wrong { color: var(--danger); }
+.mw-options { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mw-option { position: relative; display: grid; justify-items: center; gap: 2px; padding: 10px 4px; font-weight: 700; touch-action: manipulation; }
+.mw-option kbd { position: absolute; top: 4px; left: 6px; font: 700 .7rem var(--mono); color: var(--muted); }
+.mw-ico { font-size: 1.6rem; line-height: 1; }
+.mw-type { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.mw-input { flex: 1 1 200px; max-width: 280px; padding: 10px 12px; font: 700 1.1rem var(--font); border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: var(--text); }
+.mw-input:focus { outline: none; border-color: var(--accent); }
+.mw-done { display: grid; gap: 4px; justify-items: center; }
+.mw-done strong { font: 800 clamp(1.6rem, 7vw, 2.2rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.mw-rooms { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.mw-rooms span { padding: 2px 8px; border-radius: 8px; background: var(--match-bg); color: var(--match-text); font-size: .8rem; font-weight: 700; animation: rise .4s ease both; animation-delay: calc(var(--i) * 100ms); }
+.mw-hint { margin: 0; text-align: center; }
+/* Win: the map glows and every item pops back into its place, stop by stop. */
+.mw-board.is-won .mw-map { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.mw-board.is-won .mw-item { animation-delay: calc(var(--i) * 70ms); }
+@media (prefers-color-scheme: dark) {
+  .mw-map { background: #1f2230; }
+  .mw-room { stroke: #6b6457; }
+}

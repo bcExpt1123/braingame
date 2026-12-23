@@ -1,0 +1,46 @@
+/* ---------- Word List ---------- */
+.wl-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.wl-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.wl-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font: 700 .95rem var(--font); }
+.wl-stage {
+  position: relative; width: 100%; min-height: clamp(200px, 52vw, 240px); display: grid; place-items: center; align-content: center; gap: 10px; padding: 16px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow); text-align: center;
+}
+.wl-intro { font-weight: 600; color: var(--muted); max-width: 34ch; }
+.wl-word { font: 800 clamp(2rem, 10vw, 3rem) / 1.1 var(--font); animation: fade .15s ease both; }
+.wl-count { font-size: .85rem; font-weight: 700; color: var(--muted); min-height: 1.2em; }
+.wl-caption { font-weight: 700; color: var(--muted); }
+.wl-sum { font: 800 clamp(1.8rem, 9vw, 2.4rem) / 1 var(--mono); animation: target-in .14s ease both; }
+.wl-recall { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.wl-input { width: min(320px, 100%); padding: 12px 14px; font: 700 1.3rem var(--font); text-align: center; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--text); }
+.wl-input:focus { outline: none; border-color: var(--accent); }
+.wl-note { min-height: 1.3em; font-size: .9rem; font-weight: 700; color: var(--muted); }
+.wl-chips { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 1.8em; }
+.wl-chip-word { padding: 3px 10px; border-radius: 99px; font-weight: 700; font-size: .9rem; animation: target-in .2s ease both; }
+.wl-chip-word.is-hit { background: var(--match-bg); color: var(--match-text); }
+.wl-chip-word.is-out { background: var(--wrong-bg); color: var(--danger); text-decoration: line-through; }
+.wl-review { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; counter-reset: wl; }
+.wl-review li { padding: 4px 10px; border-radius: 8px; font-weight: 700; animation: rise .3s ease both; animation-delay: calc(var(--i) * 30ms); }
+.wl-review li.is-hit { background: var(--match-bg); color: var(--match-text); }
+.wl-review li.is-miss { background: var(--bg-sunk); color: var(--muted); border: 1px dashed var(--border); }
+.wl-answers { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wl-answer { padding: 14px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); box-shadow: var(--shadow); font: 700 1.2rem var(--font); color: var(--text); cursor: pointer; touch-action: manipulation; }
+.wl-answer.is-no:hover { border-color: var(--danger); }
+.wl-answer.is-yes:hover { border-color: var(--success); }
+.wl-answer:active { transform: scale(.96); }
+.wl-feedback { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.wl-k { font-size: .8rem; opacity: .75; }
+.wl-done { display: grid; gap: 12px; justify-items: center; text-align: center; width: 100%; }
+.wl-done > strong { font: 800 clamp(1.8rem, 8vw, 2.6rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.wl-curve { display: flex; align-items: flex-end; gap: 12px; height: 110px; }
+.wl-bar { display: grid; justify-items: center; align-content: end; gap: 2px; width: 44px; height: 100%; }
+.wl-bar::before { content: ''; order: 1; width: 100%; height: calc(var(--h) * 70px + 4px); border-radius: 8px 8px 3px 3px; background: linear-gradient(var(--accent-2), var(--accent)); transform-origin: bottom; animation: wl-grow .5s ease both; animation-delay: calc(200ms + var(--i) * 150ms); }
+.wl-bar b { order: 0; }
+.wl-bar small { order: 2; color: var(--muted); }
+@keyframes wl-grow { from { transform: scaleY(0); } to { transform: none; } }
+.wl-parts { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.wl-parts li { display: grid; justify-items: center; padding: 6px 12px; border-radius: 10px; background: var(--bg-sunk); animation: rise .4s ease both; animation-delay: calc(600ms + var(--i) * 120ms); }
+.wl-parts li.is-best { background: var(--match-bg); color: var(--match-text); }
+.wl-hint { margin: 0; text-align: center; }
+/* Win: the stage glows; the learning curve grows bar by bar. */
+.wl-board.is-won .wl-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
