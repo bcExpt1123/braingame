@@ -1,0 +1,39 @@
+/* ---------- Rail Switcher ---------- */
+.rs-board { width: min(680px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.rs-top { width: 100%; display: flex; gap: 8px; justify-content: flex-end; }
+.rs-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rs-chip.is-bad { color: var(--danger); }
+.rs-chip.is-low { color: var(--danger); border-color: var(--danger); animation: breathe 1s ease infinite; }
+.rs-map { width: 100%; height: auto; border-radius: var(--radius); background: #eef3e8; border: 1px solid var(--border); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.rs-bed { fill: none; stroke: #b8b0a2; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.rs-rail { fill: none; stroke: #8a8174; stroke-width: 3; stroke-dasharray: 2 5; stroke-linejoin: round; }
+.rs-track.is-live .rs-bed { stroke: #7d8b9c; }
+.rs-track.is-live .rs-rail { stroke: #f8f9fa; stroke-dasharray: none; stroke-width: 2.5; }
+.rs-tunnel { fill: #343a40; }
+.rs-station rect { fill: #dee2e6; stroke: #adb5bd; stroke-width: 2; stroke-dasharray: 4 3; transition: fill .3s; }
+.rs-station text { font: 800 17px var(--font); text-anchor: middle; fill: #868e96; }
+.rs-station.is-open rect { fill: var(--c); stroke: rgb(0 0 0 / .3); stroke-dasharray: none; animation: hit-pop .4s ease; transform-box: fill-box; transform-origin: center; }
+.rs-station.is-open text { fill: #fff; }
+.rs-flash { font: 900 18px var(--font) !important; animation: rs-flash 1s ease forwards; }
+.rs-flash.is-ok { fill: #2b8a3e !important; }
+.rs-flash.is-bad { fill: #e03131 !important; }
+@keyframes rs-flash { 0% { opacity: 0; transform: translateX(6px); } 20%, 70% { opacity: 1; transform: none; } to { opacity: 0; } }
+.rs-train rect { fill: var(--c); stroke: rgb(0 0 0 / .35); stroke-width: 1.5; }
+.rs-nose { fill: color-mix(in srgb, var(--c) 70%, #000); }
+.rs-train text { font: 800 11px var(--font); fill: #fff; text-anchor: middle; }
+.rs-switch { cursor: pointer; }
+.rs-switch.is-off { cursor: default; }
+.rs-hit { fill: transparent; }
+.rs-switch:hover .rs-knob { fill: #fff3bf; }
+.rs-pointer { stroke: #f59f00; stroke-width: 6; stroke-linecap: round; transition: all .12s; }
+.rs-knob { fill: #fff; stroke: #495057; stroke-width: 2; }
+.rs-switch text { font: 800 11px var(--mono); text-anchor: middle; fill: #212529; pointer-events: none; }
+.rs-done { margin: 0; font: 800 clamp(1.2rem, 5vw, 1.6rem) / 1.2 var(--font); color: var(--match-text); text-align: center; animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.rs-hint { margin: 0; text-align: center; }
+/* Win: the network glows and every open station pops in turn. */
+.rs-board.is-won .rs-map { animation: glow-board 1.4s ease 2; }
+.rs-board.is-won .rs-station.is-open rect { animation: hit-pop .5s ease both; }
+@media (prefers-color-scheme: dark) {
+  .rs-map { background: #1e2621; }
+  .rs-bed { stroke: #5c5850; }
+}
