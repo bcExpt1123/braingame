@@ -1,0 +1,78 @@
+/* ---------- Column Reader ---------- */
+.cr-board { width: min(680px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.cr-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cr-top .qm-chip:last-child { margin-left: auto; }
+.cr-card {
+  min-height: 320px; padding: clamp(12px, 3vw, 22px); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); display: grid; align-content: center;
+}
+.cr-intro { text-align: center; }
+.cr-ready { display: grid; justify-items: center; gap: 10px; text-align: center; animation: fade .2s ease both; }
+.cr-ready p { margin: 0; }
+.cr-title { margin: 0; font-size: 1.25rem; }
+.cr-change { padding: 4px 12px; border-radius: 999px; background: var(--bg-sunk); font-weight: 700; }
+.cr-change.is-up { background: var(--match-bg); color: var(--match-text); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.cr-change.is-down { background: var(--wrong-bg); }
+
+
+/* The column: as wide as the set number of words; lines are centered, so each dot sits over the middle of its line. */
+.cr-column {
+  position: relative; justify-self: center; display: grid; gap: 6px; padding: 14px 18px; border-radius: var(--radius);
+  width: calc(var(--w) * 6.3ch + 36px); max-width: 100%; background: var(--bg-sunk);
+  font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1rem, 3.2vw, 1.2rem); animation: fade .2s ease both;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 25%, transparent); border-right: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.cr-slot { display: grid; justify-items: center; gap: 3px; }
+.cr-slot.is-para { margin-top: 8px; }
+.cr-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.cr-line { min-height: 1.45em; line-height: 1.45; white-space: nowrap; text-align: center; color: var(--text); }
+.cr-slot.is-now .cr-dot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.cr-slot.is-read .cr-line { opacity: .22; transition: opacity .3s ease; }
+.cr-slot.is-read .cr-dot { opacity: .3; }
+.cr-slot.is-next .cr-dot { opacity: .25; }
+.cr-slot.is-empty .cr-dot { visibility: hidden; }
+.cr-column.is-paused .cr-slot { filter: blur(6px); }
+.cr-paused { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font, system-ui, sans-serif); color: var(--muted); }
+
+.cr-question { animation: fade .2s ease both; align-self: start; }
+.cr-question > p { margin: 0 0 4px; }
+.cr-q { margin: 0 0 12px; font-size: 1.15rem; }
+.cr-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cr-option {
+  width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; font: inherit; color: inherit;
+  border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); cursor: pointer;
+  touch-action: manipulation; transition: border-color .15s, opacity .2s, transform .1s;
+}
+.cr-option:not([aria-disabled='true']):hover { border-color: var(--accent); }
+.cr-option:not([aria-disabled='true']):active { transform: scale(.98); }
+.cr-option[aria-disabled='true'] { cursor: default; }
+.cr-option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cr-key {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--bg-elev);
+  font-size: .8rem; font-weight: 700; color: var(--muted);
+}
+.cr-option.is-right { border-color: var(--success); background: var(--match-bg); animation: hit-pop .35s cubic-bezier(.3,1.8,.5,1) both; }
+.cr-option.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .4s ease both; }
+.cr-option.is-dim { opacity: .5; }
+.cr-feedback { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-sunk); display: flex; align-items: center; gap: 10px; animation: rise .25s ease both; }
+.cr-feedback .btn { margin-left: auto; }
+.cr-feedback.is-ok strong { color: var(--success); }
+.cr-feedback.is-bad strong { color: var(--danger); }
+.cr-hint { margin: 0; text-align: center; }
+
+.cr-done { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.cr-best { margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--bg-sunk); font-weight: 700; }
+.cr-results { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.cr-results li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, 140px) auto auto; align-items: center; gap: 8px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-sunk); text-align: left;
+}
+.cr-results li.is-perfect { border-color: var(--success); }
+.cr-bar { height: 8px; border-radius: 4px; background: var(--bg-elev); overflow: hidden; }
+.cr-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 4px; transform-origin: left; }
+/* Win: the card glows, light runs down the results and the speed bars fill in. */
+.cr-board.is-won .cr-card { border-color: var(--success); background: var(--match-bg); animation: glow-board 1.4s ease 2; }
+.cr-board.is-won .cr-best { animation: hit-pop .45s cubic-bezier(.3,1.8,.5,1) .2s both; }
+.cr-board.is-won .cr-results li { animation: win-light .7s ease both; animation-delay: calc(300ms + var(--i) * 110ms); }
+.cr-board.is-won .cr-bar > span { animation: cr-fill .8s ease both; animation-delay: calc(400ms + var(--i, 0) * 110ms); }
+@keyframes cr-fill { from { transform: scaleX(0); } }
