@@ -368,6 +368,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Clue Lineup** (Logic): put items in a row from clues like “Red is somewhere left of Blue” or “Green is not at either end”. Trains deductive reasoning.
+  - The generator picks a random lineup and adds true clues in random order until only that lineup fits (checked against every ordering), with clues that give a spot away tried last. Then it drops each clue the others make unnecessary. Every puzzle has exactly one answer and every clue is needed; a unit test checks both for every size and clue set.
+  - Clue types: basic (somewhere left of, at one of the ends, not at either end, first / last / nth from the left) or all (adds next to, not next to, right before, somewhere between).
+  - Items have their own color and shape, shown in the clues too. Tap items or press 1–7 to fill the row from the left; tap a spot to pick it, then an item to put there or another spot to swap; Backspace takes the last one back; Enter checks.
+  - A wrong check costs points and marks the clues your row breaks. Show answer fills in the answer and scores nothing for that puzzle.
+  - Settings: 3–7 items, basic or all clues, 3 / 5 / 8 puzzles.
+  - Scored at 20 per item for each solved puzzle − 15 per wrong check, × 1.2 for all clue types.
+  - Win animation at the end: the clues glow and the last lineup hops, item by item.
 
 ## [1.32.0] - 2026-12-22
 
