@@ -1,0 +1,40 @@
+/* ---------- Number Pyramid ---------- */
+.np-board { width: min(760px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.np-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+/* The field: one row per line, each row's two ends --g letter widths apart around the middle spine. */
+.np-field {
+  position: relative; width: 100%; padding: 14px 0; border-radius: var(--radius); border: 1px solid var(--border);
+  background: #1f2a2e; color: #eef6f3; overflow: hidden; user-select: none; -webkit-user-select: none;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(1rem, 3vw, 1.45rem); font-weight: 700;
+}
+.np-field.is-paused { filter: blur(8px); }
+.np-probe { position: absolute; visibility: hidden; white-space: pre; }
+.np-spine { position: absolute; left: 50%; top: 10px; bottom: 10px; border-left: 2px dotted rgb(255 255 255 / .16); }
+.np-row { position: relative; height: 2.1em; display: grid; place-items: center; }
+.np-dot { width: 8px; height: 8px; border-radius: 50%; background: rgb(255 255 255 / .22); transition: background-color .2s; }
+.np-row.is-current .np-dot { background: #ffcf3f; box-shadow: 0 0 0 4px rgb(255 207 63 / .2); }
+.np-dot.is-both { background: #34d399; }
+.np-dot.is-one { background: #fbbf24; }
+.np-dot.is-none { background: #fb7185; }
+.np-end { position: absolute; top: 50%; transform: translateY(-50%); white-space: pre; }
+.np-end.is-left { right: calc(50% + var(--g) * .5ch); }
+.np-end.is-right { left: calc(50% + var(--g) * .5ch); }
+.np-end.is-mask { color: #8fa6a0; }
+.np-end.is-ok { color: #6ee7b7; animation: fade .2s ease both; }
+.np-end.is-bad { color: #fda4af; animation: fade .2s ease both; }
+.np-under { width: 100%; min-height: 64px; display: grid; justify-items: center; text-align: center; }
+.np-under p { margin: 0; }
+.np-answer { display: flex; align-items: end; gap: 10px; }
+.np-answer label { display: grid; gap: 2px; justify-items: center; }
+.np-answer input {
+  width: 4.2ch; padding: 8px 6px; text-align: center; border-radius: 10px; border: 2px solid var(--border); background: var(--bg-sunk);
+  color: var(--text); font: 800 1.35rem ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase;
+}
+.np-answer input:focus { outline: none; border-color: var(--accent); }
+.np-ok { color: var(--match-text); font-weight: 800; }
+.np-bad { color: var(--danger); font-weight: 800; }
+.np-between { display: grid; gap: 10px; justify-items: center; animation: fade .2s ease both; }
+/* Win: the whole last pyramid builds up row by row as a recap. */
+.np-board.is-won .np-field { animation: glow-board 1.4s ease 2; }
+.np-end.is-recap { color: #d7efe7; animation: np-build .45s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(150ms + var(--i) * 90ms); }
+@keyframes np-build { from { opacity: 0; transform: translateY(-50%) scale(.6); } }
