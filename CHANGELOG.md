@@ -368,6 +368,67 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Same as Last? Overdrive** (Speed): a faster Same as Last? with three answers. Is each symbol the same as the last one, the same as the one before that, or neither? Trains processing speed and updating.
+  - Its own game page; it uses Same as Last?'s symbols, streak multiplier and styles.
+  - The first two symbols are only shown ("Remember this one… and this one"); answering starts with the third. You have 2 s per symbol, with a bar running down under it; no answer in time counts as a miss.
+  - Each kind comes up about a third of the time, never more than 3 in a row. When the last two symbols are the same, a third one matches both and counts as "last" (two back can't come up then, so it is drawn a little more often the rest of the time).
+  - Settings: 45, 60 or 90 s, 4, 5 or 6 symbols. ← / 1 last, ↓ / 2 two back, → / 3 neither, or three buttons.
+  - Scored at 15 per right answer × the streak multiplier (×1 to ×5) − 20 per wrong answer or miss, scaled to a minute, × 0.9 / 1 / 1.1 for 4 / 5 / 6 symbols. The end shows right answers for each kind.
+  - Win animation at the end: the stage glows, the per-kind results rise in and light sweeps along the strip of results.
+- **Match Back Overdrive** (Memory): a harder Match Back. Each card has a picture and a color; answer whether it matches the card two before on picture, on color, on both, or on neither. Trains working memory under a heavier load.
+  - Its own game page; it uses Match Back's card faces, streak multiplier, card pile and styles. The color is dealt apart from the picture, from six colors of our palette.
+  - The first two cards are only shown; the round clock starts with the first card to answer. Each answer comes up about a quarter of the time, never more than 3 in a row.
+  - Lures: a feature that differs from two back copies the card just before 40% of the time (when that one differs too), so answering from the last card gets caught. The log marks these, and the end counts lure mistakes.
+  - Settings: 45, 60 or 90 s; 4, 6 or 8 pictures; 4, 5 or 6 colors. Keys 1 picture, 2 color, 3 both, 4 neither, or four buttons.
+  - Scored at 15 per right answer × the streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to a minute, × 0.9 / 1 / 1.1 for the pictures and again for the colors. The end shows right answers for each kind.
+  - Win animation at the end: the stage glows, the per-kind results rise in and light sweeps along the strip of results.
+- **Two Rules Overdrive** (Attention): a harder Two Rules. The card lands in one of four corners, each with its own question: is the number even (top left), is the letter a vowel (top right), is the number greater than 5 (bottom left), is it a capital letter (bottom right)? Trains task switching under a heavier load.
+  - Its own game page. It uses Two Rules' switch arranger (exact share of moves, capped runs), streak counting, response handling, point values and styles.
+  - About 60% of cards move to another corner, any of the other three. Letters are A, E (vowels) and B, D, G, H, R, each as a capital or small letter; all have clearly different capital and small shapes, so the case question is about shape, not size. Numbers 2–9. Every question is yes half the time, independent of the others.
+  - 3 s per card, 300 ms between cards. Settings: 45, 60 or 90 s; rules shown, or hidden while playing (they still show before the start, while paused and at the end).
+  - Scored at 30 per right answer + 20 per 5 in a row − 30 per wrong answer − 15 per miss, scaled to a minute, × 1.25 with rules hidden. The end shows right answers per corner and how much slower you were just after a move.
+  - Win animation at the end: the corners turn green and each one's result pops in, one after another, while light sweeps along the strip of results.
+- **Bumper Path** (Spatial): a board of diagonal bumpers shows briefly, then hides. A ball sits at a gate on the edge; tap the gate where it will leave after bouncing off the hidden bumpers. Trains spatial memory and mental simulation.
+  - The engine is a pure path tracer: each bumper turns the ball 90°, so every path is reversible and a ball always leaves, never by the gate it came in.
+  - Bumpers are placed at random. The launch gate is chosen so the path bounces at least min(3, the most any gate gets) times, and only shows once the bumpers are hidden.
+  - After each answer the bumpers come back, the cells the ball bounced in light up, the path draws itself from gate to gate and the right exit (and a wrong pick) is marked. Enter, Space or the button goes on.
+  - Settings: board 4×4 to 7×7, 3 / 5 / 7 / 9 bumpers, look time 2 / 4 / 6 s, 8 / 12 / 16 rounds. A pause freezes the look time.
+  - Scored at 10 + 5 per bumper + 5 per bounce for each right exit, × 1.25 / 1 / 0.85 for a 2 / 4 / 6 s look. The end shows right exits grouped by bounces.
+  - Win animation at the end: the board glows with the last path on it, and the results by bounces rise in.
+- **Clue Lineup** (Logic): put items in a row from clues like “Red is somewhere left of Blue” or “Green is not at either end”. Trains deductive reasoning.
+  - The generator picks a random lineup and adds true clues in random order until only that lineup fits (checked against every ordering), with clues that give a spot away tried last. Then it drops each clue the others make unnecessary. Every puzzle has exactly one answer and every clue is needed; a unit test checks both for every size and clue set.
+  - Clue types: basic (somewhere left of, at one of the ends, not at either end, first / last / nth from the left) or all (adds next to, not next to, right before, somewhere between).
+  - Items have their own color and shape, shown in the clues too. Tap items or press 1–7 to fill the row from the left; tap a spot to pick it, then an item to put there or another spot to swap; Backspace takes the last one back; Enter checks.
+  - A wrong check costs points and marks the clues your row breaks. Show answer fills in the answer and scores nothing for that puzzle.
+  - Settings: 3–7 items, basic or all clues, 3 / 5 / 8 puzzles.
+  - Scored at 20 per item for each solved puzzle − 15 per wrong check, × 1.2 for all clue types.
+  - Win animation at the end: the clues glow and the last lineup hops, item by item.
+- **Sums & Letters** (Memory): check a quick sum, then remember the letter that follows. After several, recall all the letters in order. Sets get longer as you improve. Trains holding information while you work on something else (an operation span task).
+  - Each sum is shown with an answer that is right half the time; a wrong one is off by 1, 2 or 10 and never below 0. Easy: single digits; medium: a two-digit number ± a digit; hard: a product ± a digit. ← wrong, → right, or the buttons; no answer in time counts as wrong.
+  - Letters come from 12 easy-to-tell-apart consonants with none of the shell's shortcut keys. Each shows for 1 s.
+  - Recall: type or tap the letters in order; Space (or Don't know) leaves a spot blank, Backspace goes back, Enter is done. The feedback shows each letter right or wrong, with the right one under a miss.
+  - A perfect set with at least 85% of its sums right makes the next set one letter longer (up to 9); half or fewer letters right makes it one shorter (down to 2).
+  - Settings: starting set size 2–5, sum difficulty, 3 / 5 / 8 s per sum, 4 / 6 / 8 sets. A pause freezes the sum and letter timers.
+  - Scored at 5 × set size per letter in its right spot. Letters count in full when at least 85% of that set's sums are right and are scaled down below (no sums right, no points), so skipping the sums doesn't pay. × 0.8 / 1 / 1.25 for the sums and × 1.2 / 1 / 0.85 for 3 / 5 / 8 s.
+  - Win animation at the end: the stage glows and the step dots light up one by one.
+- **Word List** (Memory): read a list of words one at a time, do a short distracting task, then type every word you remember in any order. The same list comes back for another try, so you can see it stick. Trains learning and recalling long lists.
+  - Different from Sequence Recall and Errand List: the list is longer than you can hold in mind at once, order doesn't matter, and there is a delay.
+  - 100 concrete nouns of our own in ten topics; no two are within one letter of each other (and long words not within two), so a typo can only mean one word. Grouped lists use four topics with an even share each, shuffled together; unrelated lists take as few words per topic as possible.
+  - The delay is 20 s of easy sums (right or wrong? ← / →, or the buttons).
+  - Recall: type a word and press Enter. Exact words and small typos that can only mean one list word count (one letter off from 4 letters, two from 7). A known word that isn't on the list is marked as not on the list; saying a word again costs nothing. After each try the whole list shows, in order, with the words you got.
+  - Settings: 8 / 12 / 16 / 20 words, 1 / 2 / 3 s per word, 1–4 tries, grouped or unrelated, delay on or off.
+  - Scored at 10 per word recalled on each try − 10 per word not on the list, × 1.2 / 1 / 0.9 for 1 / 2 / 3 s per word, × 1.15 for unrelated words and × 1.1 with the delay. The end shows words per try as a small chart and which third of the list you remembered best.
+  - Win animation at the end: the stage glows and the words-per-try bars grow one after another.
+- **Memory Walk** (Memory): walk through a small house, room by room. Each stop shows an item to remember there; then walk the route again and say what was at each stop. Teaches the memory palace technique (method of loci).
+  - A fixed house plan (hall, living room, kitchen, bathroom, bedroom) with a 20-stop route that never changes, drawn as a map with a dashed path and numbered stops, so you can learn it. Fewer stops use the start of the route. Only the items change: 40 easy-to-picture things.
+  - Before the start, a tip explains how to picture each item doing something odd at its stop and walk the route in your head.
+  - The walk: each stop lights up on the map with its item for 2, 4 or 6 s. The walk back: the asked stop pulses and you pick from six choices (the item, three others from the walk, two that weren't on it; keys 1–6) or type it (exact, or one letter off in names of 5+ letters; Don't know is allowed). Each answer shows the right item for a moment.
+  - Settings: 5 / 8 / 12 / 16 / 20 stops, 2 / 4 / 6 s per stop, recall order (forward, backward, random), answer mode (pick, type).
+  - Scored at 10 per right item and 3 for an item from the walk at the wrong stop, × 1 / 1.2 / 1.3 for forward / backward / random, × 1.2 for typing, × 1.25 / 1 / 0.85 for 2 / 4 / 6 s. The end shows right answers per room.
+  - Win animation at the end: the map glows and every item pops back into its place, stop by stop, colored by how you did.
+- **Greenhouse Rush** (Attention): 2–5 plant pots, each filling at its own speed toward its own target band, with only pots − 1 taps able to run at once. Tap (or press 1–5) to start and stop watering; stopping inside the band blooms the plant for points plus a streak bonus (capped at +100), overfilling drowns it and leaving it waiting too long wilts it. Later plants fill faster with narrower bands. Settings for pots, 60/90/120 s, fill speed and band width; everything runs on the pausable clock.
+- **Edge Watch** (Attention): a continuous run with a steady middle task (press when the disc turns orange; on hard, leave purple changes alone) and faint edge lights at irregular times and positions, never twice in a row from nearby. A light press goes to the earliest open light within 1.5 s; anything else is a false alarm. Score is lights noticed plus a speed bonus minus false alarms, multiplied by the share of the middle task done right and the settings (brightness, distance, middle difficulty, 60/90/120 s). The end shows a map of noticed and missed lights and notes that it is not an eye test.
+- **Remember To** (Memory): a prospective-memory game. After Start you study 1–4 reminders (card: “when you see the boat, press W”, which comes up twice; time: “at 1:30 on the clock, press E”, counted from 5 s early to 10 s late), then sort cards as animal or thing at a fixed pace with nothing reminding you. A clock can be opened at any time and each look is logged. The end lists every reminder with when it was done or missed. Game time runs on a pure pausable clock, so pausing never shifts a reminder.
 - **Pickup Route** (Logic): five road maps where a van with limited fuel must collect 2–6 crates and bring them home, carrying 1, 2, 3 or any number at once. A breadth-first solver over the game's own rules (position, crates in the van, crates home) finds the shortest route; the fuel budget is that plus the chosen slack, so every map can be cleared. Arrow keys or tapping ringed junctions to drive, free undo, restart for a small cost, and a trail of the route driven.
 
 ## [1.32.0] - 2026-12-22
