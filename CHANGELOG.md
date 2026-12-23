@@ -219,6 +219,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: starting flash time 400, 250, 160 or 100 ms; distractors on or off; 20, 30 or 40 trials.
   - Scored at 10 + 3000 ÷ flash ms per fully right trial, × 1.25 with distractors. The summary reports the final flash time and the threshold (median of the last turning points).
   - Win animation at the end: the field glows and light runs along the results, drawn as bars that grow as the flash gets shorter.
+- **Sound & Sight** (Attention): hear a cue ("color" or "shape"), see a card, and pick the tile that matches the card on the dimension you heard. The printed word on the card sometimes names the other one. Trains audiovisual attention.
+  - The cue is spoken with the browser's speech voice; a card with a shape in one of four colors and the word COLOR or SHAPE follows. Without a voice, the cue is shown as text with a short note.
+  - Four answer tiles: one matches on the heard dimension, one on the other dimension (a lure, counted in the summary), and two on neither.
+  - Click the tile or press 1–4; R says the cue again. After each answer the heard cue is shown and the right tile is marked.
+  - Settings: 20, 30 or 40 cards; 0, 25, 50 or 75% of printed words disagree with the cue; 2, 3 or 5 s to answer (on the pausable clock).
+  - Scored at 20 per right tile plus a speed bonus of up to 10, − 10 per wrong or slow answer, × a conflict multiplier. The summary splits accuracy into same-word and conflict cards.
+  - Win animation at the end: the stage glows and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 
