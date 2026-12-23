@@ -1,0 +1,42 @@
+/* ---------- Clue Lineup ---------- */
+.cl-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.cl-top { width: 100%; display: flex; align-items: center; gap: 10px; }
+.cl-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font: 700 .95rem var(--font); white-space: nowrap; }
+.cl-progress { flex: 1; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.cl-progress span { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .3s ease; }
+.cl-intro { width: 100%; padding: 18px; border-radius: var(--radius); border: 1px dashed var(--border); text-align: center; font-weight: 600; color: var(--muted); }
+.cl-clues { width: 100%; margin: 0; padding: 12px 14px 12px 34px; display: grid; gap: 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow); }
+.cl-clues li { line-height: 1.6; animation: slide-in .25s ease both; animation-delay: calc(var(--i) * 40ms); transition: color .2s, background .2s; border-radius: 6px; padding: 0 4px; }
+.cl-clues li.is-broken { color: var(--danger); background: var(--wrong-bg); }
+.cl-name { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; white-space: nowrap; }
+.cl-mini { width: 1em; height: 1em; }
+.cl-row { width: 100%; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px; }
+.cl-slot, .cl-token {
+  display: grid; justify-items: center; align-content: center; gap: 2px; padding: 8px 2px; min-height: 76px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg-elev); color: var(--text); cursor: pointer; touch-action: manipulation; transition: transform .1s, border-color .15s, opacity .2s, background .2s;
+}
+.cl-slot.is-empty { border-style: dashed; background: var(--bg-sunk); }
+.cl-slot.is-selected { border: 2px solid var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.cl-slot:not(:disabled):hover, .cl-token:not(:disabled):hover { border-color: var(--accent); }
+.cl-slot:not(:disabled):active, .cl-token:not(:disabled):active { transform: scale(.95); }
+.cl-slot:focus-visible, .cl-token:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cl-slot:disabled, .cl-token:disabled { cursor: default; }
+.cl-spot { font: 700 1rem var(--font); color: var(--muted); }
+.cl-icon { width: clamp(28px, 8vw, 40px); height: clamp(28px, 8vw, 40px); animation: target-in .18s ease both; }
+.cl-label { font-size: .75rem; font-weight: 700; }
+.cl-token { position: relative; }
+.cl-kbd { position: absolute; top: 4px; left: 6px; font: 700 .7rem var(--mono); color: var(--muted); }
+.cl-tray { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cl-tray .cl-token { width: clamp(58px, 13vw, 72px); min-height: 66px; }
+.cl-token.is-placed { opacity: .25; }
+.cl-status { min-height: 1.5em; font-weight: 700; text-align: center; }
+.cl-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.cl-key { font-size: .8rem; opacity: .8; }
+.cl-row.is-solved .cl-slot { background: var(--match-bg); border-color: var(--success); animation: hit-pop .4s ease both; animation-delay: calc(var(--i) * 60ms); }
+.cl-done { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.cl-done strong { font: 800 clamp(1.8rem, 8vw, 2.6rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.cl-hint { margin: 0; text-align: center; }
+/* Win: the clues glow and the last lineup hops, item by item. */
+.cl-board.is-won .cl-clues { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.cl-board.is-won .cl-progress span { background: var(--success); }
+.cl-board.is-won .cl-slot { background: var(--match-bg); animation: hit-pop .5s ease both; animation-delay: calc(200ms + var(--i) * 90ms); }
