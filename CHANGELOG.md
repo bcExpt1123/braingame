@@ -382,6 +382,12 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 45, 60 or 90 s; 4, 6 or 8 pictures; 4, 5 or 6 colors. Keys 1 picture, 2 color, 3 both, 4 neither, or four buttons.
   - Scored at 15 per right answer × the streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to a minute, × 0.9 / 1 / 1.1 for the pictures and again for the colors. The end shows right answers for each kind.
   - Win animation at the end: the stage glows, the per-kind results rise in and light sweeps along the strip of results.
+- **Two Rules Overdrive** (Attention): a harder Two Rules. The card lands in one of four corners, each with its own question: is the number even (top left), is the letter a vowel (top right), is the number greater than 5 (bottom left), is it a capital letter (bottom right)? Trains task switching under a heavier load.
+  - Its own game page. It uses Two Rules' switch arranger (exact share of moves, capped runs), streak counting, response handling, point values and styles.
+  - About 60% of cards move to another corner, any of the other three. Letters are A, E (vowels) and B, D, G, H, R, each as a capital or small letter; all have clearly different capital and small shapes, so the case question is about shape, not size. Numbers 2–9. Every question is yes half the time, independent of the others.
+  - 3 s per card, 300 ms between cards. Settings: 45, 60 or 90 s; rules shown, or hidden while playing (they still show before the start, while paused and at the end).
+  - Scored at 30 per right answer + 20 per 5 in a row − 30 per wrong answer − 15 per miss, scaled to a minute, × 1.25 with rules hidden. The end shows right answers per corner and how much slower you were just after a move.
+  - Win animation at the end: the corners turn green and each one's result pops in, one after another, while light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
