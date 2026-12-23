@@ -368,6 +368,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Word List** (Memory): read a list of words one at a time, do a short distracting task, then type every word you remember in any order. The same list comes back for another try, so you can see it stick. Trains learning and recalling long lists.
+  - Different from Sequence Recall and Errand List: the list is longer than you can hold in mind at once, order doesn't matter, and there is a delay.
+  - 100 concrete nouns of our own in ten topics; no two are within one letter of each other (and long words not within two), so a typo can only mean one word. Grouped lists use four topics with an even share each, shuffled together; unrelated lists take as few words per topic as possible.
+  - The delay is 20 s of easy sums (right or wrong? ← / →, or the buttons).
+  - Recall: type a word and press Enter. Exact words and small typos that can only mean one list word count (one letter off from 4 letters, two from 7). A known word that isn't on the list is marked as not on the list; saying a word again costs nothing. After each try the whole list shows, in order, with the words you got.
+  - Settings: 8 / 12 / 16 / 20 words, 1 / 2 / 3 s per word, 1–4 tries, grouped or unrelated, delay on or off.
+  - Scored at 10 per word recalled on each try − 10 per word not on the list, × 1.2 / 1 / 0.9 for 1 / 2 / 3 s per word, × 1.15 for unrelated words and × 1.1 with the delay. The end shows words per try as a small chart and which third of the list you remembered best.
+  - Win animation at the end: the stage glows and the words-per-try bars grow one after another.
 
 ## [1.32.0] - 2026-12-22
 
