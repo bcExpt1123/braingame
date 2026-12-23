@@ -298,6 +298,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: question (same or different / which words), word length (3–6 letters), flash time (80–200 ms), flashes (20, 30 or 40).
   - Scored at 10 per right answer plus 2 per letter width of gap, × flash time (80 ms ×1.3 down to 200 ms ×0.85) × 1.25 for which words. The end screen shows the widest gap read reliably (2 of 3 right over at least 3 flashes at that gap or wider).
   - Win animation at the end: a bar opens out from the dot to the widest reliable span, and light runs along the results.
+- **Word Pairs** (Memory): study pairs of unrelated words, like "lantern – river"; then see one word of each pair in a new order and pick or type its partner. Missed pairs come back until you know them all. Trains associative memory.
+  - Different from Name Tags and Concentration: words linked to words, with no faces or card positions.
+  - The words are concrete nouns from the Typing list, grouped by kind (food, animals, places, tools…). Words of the same kind, or starting with the same three letters, are never paired.
+  - Study each pair for the set time, or move on with Enter. The test asks every pair in a shuffled order, never the same pair twice in a row.
+  - Pick mode: four options, the wrong ones being partners from other pairs, so they are real confusions (keys 1–4). Type mode: one wrong letter is forgiven in words of five letters or more.
+  - After each round the missed pairs are shown again for 2 s each and asked once more. After four misses a pair is shown with its answer and left out.
+  - Settings: pairs (4, 6, 8, 10, 12 or 16), study time per pair (2, 3 or 5 s), answer mode (pick or type), test direction (forward or both ways).
+  - Scored at 20 per question right the first time, 10 on the second try, 5 on the third and 2 on the fourth, × 1.5 for typed answers.
+  - Win animation at the end: every pair links up again in turn as a recap, colored by how soon you knew it.
 
 ## [1.32.0] - 2026-12-22
 
