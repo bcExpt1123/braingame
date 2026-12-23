@@ -368,6 +368,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Edge Watch** (Attention): a continuous run with a steady middle task (press when the disc turns orange; on hard, leave purple changes alone) and faint edge lights at irregular times and positions, never twice in a row from nearby. A light press goes to the earliest open light within 1.5 s; anything else is a false alarm. Score is lights noticed plus a speed bonus minus false alarms, multiplied by the share of the middle task done right and the settings (brightness, distance, middle difficulty, 60/90/120 s). The end shows a map of noticed and missed lights and notes that it is not an eye test.
 
 ## [1.32.0] - 2026-12-22
 
