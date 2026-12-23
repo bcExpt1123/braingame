@@ -368,6 +368,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Pickup Route** (Logic): five road maps where a van with limited fuel must collect 2–6 crates and bring them home, carrying 1, 2, 3 or any number at once. A breadth-first solver over the game's own rules (position, crates in the van, crates home) finds the shortest route; the fuel budget is that plus the chosen slack, so every map can be cleared. Arrow keys or tapping ringed junctions to drive, free undo, restart for a small cost, and a trail of the route driven.
 
 ## [1.32.0] - 2026-12-22
 
