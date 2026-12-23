@@ -265,6 +265,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 2–8 errands; 6, 9 or 12 items on the shelf (a shelf too small for the list grows to fit); spoken or text. 8 lists per game.
   - Scored at 5 × the list length per step in the right order, × 0.9 / 1 / 1.15 for 6 / 9 / 12 items.
   - Win animation at the end: the shelf glows and light runs along the results.
+- **Face Profiles** (Memory): meet people, each with a face, a name and a few facts (job, hometown, hobby); then answer questions about them. Trains memory for people.
+  - Faces are drawn from simple shapes with Face Recall's `FaceSvg`, kept clearly different from each other (as in Name Tags); names and jobs come from Name Tags' lists, with new lists of hometowns and hobbies.
+  - Study each person for the set time, or move on with Next (Enter).
+  - One question per name and per fact, in six forms: name from face, face from name, fact from face, fact from name, face from fact ("Who is the pilot?") and fact from fact ("The person from Oslo: what is their hobby?"). The same person is never asked about twice in a row.
+  - Four options; the other people's values come first, so the wrong options are real confusions. Answer by click or keys 1–4; a wrong answer shows the right one.
+  - Settings: 2–6 people; 1, 2 or 3 facts each; 6, 10 or 15 s to study each person.
+  - Scored at 20 per right answer × a people multiplier (0.9 for 2 up to 1.3 for 6) × study time (1.25 for 6 s, 0.85 for 15 s).
+  - Win animation at the end: everyone's card pops back in one by one as a recap, and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 

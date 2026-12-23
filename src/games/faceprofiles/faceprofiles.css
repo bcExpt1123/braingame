@@ -1,0 +1,57 @@
+/* ---------- Face Profiles ---------- */
+.fp-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.fp-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.fp-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.fp-intro { width: 100%; padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-elev); text-align: center; }
+.fp-intro p { margin: 0; }
+.fp-timebar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.fp-timebar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.fp-study { width: 100%; animation: target-in .3s cubic-bezier(.3,1.3,.5,1) both; }
+.fp-card { display: flex; align-items: center; gap: 18px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-elev); box-shadow: var(--shadow); }
+.fp-face { flex: none; width: 140px; aspect-ratio: 1; border-radius: 16px; background: var(--bg-sunk); overflow: hidden; }
+.fp-face svg { display: block; width: 100%; height: 100%; }
+.fp-info { display: grid; gap: 8px; min-width: 0; }
+.fp-name { font-size: 1.8rem; line-height: 1; }
+.fp-info dl { margin: 0; display: grid; gap: 4px; }
+.fp-info dl > div { display: flex; gap: 8px; align-items: baseline; }
+.fp-info dt { min-width: 52px; font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.fp-info dd { margin: 0; font-size: 1.15rem; font-weight: 700; text-transform: capitalize; }
+.fp-question { width: 100%; display: grid; gap: 12px; justify-items: center; animation: fade .2s ease both; }
+.fp-face.is-q { width: 150px; }
+.fp-ask { margin: 0; font-size: 1.2rem; font-weight: 800; text-align: center; }
+.fp-options { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.fp-options.is-faces { grid-template-columns: repeat(4, 1fr); }
+.fp-option {
+  position: relative; min-height: 54px; padding: 10px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg-elev); color: var(--text);
+  font: 700 1.05rem var(--font); text-transform: capitalize; cursor: pointer; transition: transform .1s, border-color .15s, opacity .2s;
+}
+.fp-options.is-faces .fp-option { padding: 4px; }
+.fp-option:hover:not(:disabled) { border-color: var(--accent); }
+.fp-option:active:not(:disabled) { transform: scale(.97); }
+.fp-option:disabled { cursor: default; }
+.fp-option.is-right { border-color: var(--success); background: var(--match-bg); color: var(--match-text); animation: stage-hit .35s ease both; }
+.fp-option.is-wrong { border-color: var(--danger); background: var(--wrong-bg); animation: shake .35s ease both; }
+.fp-option.is-dim { opacity: .45; }
+.fp-face.is-option { width: 100%; }
+.fp-key { position: absolute; top: 3px; left: 7px; font: 700 .7rem var(--font); color: var(--muted); }
+.fp-caption { margin: 0; min-height: 1.5em; font-weight: 600; text-align: center; }
+.fp-ok { color: var(--match-text); font-weight: 800; }
+.fp-bad { color: var(--danger); font-weight: 800; }
+.fp-roster { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.fp-mini .fp-card { padding: 8px; gap: 10px; }
+.fp-mini .fp-face { width: 64px; }
+.fp-mini .fp-name { font-size: 1.1rem; }
+.fp-mini .fp-info dd { font-size: .9rem; }
+.fp-mini .fp-info dt { min-width: 44px; font-size: .65rem; }
+.fp-final { grid-column: 1 / -1; margin: 4px 0 0; text-align: center; }
+.fp-strip { min-height: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.fp-strip span { width: 10px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.fp-strip .is-right { background: var(--success); }
+.fp-strip .is-wrong { background: var(--danger); }
+/* Win: the people pop back in one by one and light runs along the results. */
+.fp-board.is-won .fp-mini { animation: target-in .4s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(var(--i) * 90ms); }
+.fp-board.is-won .fp-mini .fp-card { border-color: var(--success); }
+.fp-board.is-won .fp-strip span { animation: win-light .6s ease both; animation-delay: calc(300ms + var(--i) * 40ms); }
