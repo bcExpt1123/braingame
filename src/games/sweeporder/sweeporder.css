@@ -1,0 +1,51 @@
+/* ---------- Sweep Order ---------- */
+.so-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.so-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.so-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.so-stage { display: grid; gap: 10px; justify-items: center; }
+.so-disc { width: min(300px, 76vw); aspect-ratio: 1; }
+.so-canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.so-dots { display: flex; gap: 6px; }
+.so-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-sunk); border: 1px solid var(--border); transition: background .15s; }
+.so-dots .is-on { background: var(--accent); border-color: transparent; }
+.so-slots { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.so-slot {
+  position: relative; width: clamp(54px, 11vw, 64px); aspect-ratio: 1; padding: 5px; display: grid; place-items: center;
+  border-radius: 12px; border: 2px dashed var(--border); background: var(--bg-elev); color: var(--text); cursor: pointer;
+}
+.so-slot:disabled { cursor: default; }
+.so-slot:not(:disabled):hover { border-color: var(--danger); }
+.so-slot.is-right { border: 2px solid var(--success); background: var(--match-bg); animation: stage-hit .35s ease both; }
+.so-slot.is-wrong { border: 2px solid var(--danger); background: var(--wrong-bg); animation: shake .35s ease both; }
+.so-slot.is-truth { border-style: solid; cursor: default; }
+.so-slots.is-small .so-slot { width: clamp(44px, 9vw, 52px); }
+.so-slot-n { position: absolute; top: -8px; left: -6px; min-width: 18px; padding: 0 4px; border-radius: 99px; background: var(--bg-sunk); border: 1px solid var(--border); font: 700 .7rem/16px var(--font); text-align: center; }
+.so-empty { width: 30%; height: 30%; border-radius: 50%; background: var(--bg-sunk); }
+.so-pool { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; border-radius: var(--radius); background: var(--bg-sunk); }
+.so-tile {
+  position: relative; width: clamp(56px, 12vw, 70px); aspect-ratio: 1; padding: 4px; display: grid; place-items: center;
+  border-radius: 50%; border: 2px solid transparent; background: transparent; cursor: pointer; transition: transform .1s, border-color .15s;
+}
+.so-tile:hover { border-color: var(--accent); }
+.so-tile:active { transform: scale(.93); }
+.so-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.so-tile.is-used { cursor: default; border: 2px dashed var(--border); opacity: .5; }
+.so-key { position: absolute; bottom: -4px; right: -4px; min-width: 18px; border-radius: 99px; background: var(--bg-elev); border: 1px solid var(--border); font: 700 .7rem/16px var(--font); text-align: center; color: var(--text); }
+.so-tile-disc { position: relative; display: block; width: 100%; height: 100%; }
+.so-tile-disc canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.so-tile-arrows { position: absolute; inset: 18%; width: 64%; height: 64%; }
+.so-truth { display: grid; gap: 6px; justify-items: center; }
+.so-caption { margin: 0; min-height: 1.5em; text-align: center; font-weight: 600; }
+.so-ok { color: var(--match-text); font-weight: 800; }
+.so-bad { color: var(--danger); font-weight: 800; }
+.so-strip { min-height: 28px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 3px; }
+.so-strip span { width: 10px; height: var(--h); border-radius: 3px; animation: fade .2s ease both; }
+.so-strip .is-perfect { background: var(--success); }
+.so-strip .is-some { background: var(--warning); }
+.so-strip .is-low { background: var(--danger); }
+/* Win: the slots glow and light runs along the results. */
+.so-board.is-won .so-slots { animation: glow-board 1.4s ease 2; border-radius: var(--radius); }
+.so-board.is-won .so-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 40ms); }
