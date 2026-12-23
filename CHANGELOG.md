@@ -368,6 +368,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Bumper Path** (Spatial): a board of diagonal bumpers shows briefly, then hides. A ball sits at a gate on the edge; tap the gate where it will leave after bouncing off the hidden bumpers. Trains spatial memory and mental simulation.
+  - The engine is a pure path tracer: each bumper turns the ball 90°, so every path is reversible and a ball always leaves, never by the gate it came in.
+  - Bumpers are placed at random. The launch gate is chosen so the path bounces at least min(3, the most any gate gets) times, and only shows once the bumpers are hidden.
+  - After each answer the bumpers come back, the cells the ball bounced in light up, the path draws itself from gate to gate and the right exit (and a wrong pick) is marked. Enter, Space or the button goes on.
+  - Settings: board 4×4 to 7×7, 3 / 5 / 7 / 9 bumpers, look time 2 / 4 / 6 s, 8 / 12 / 16 rounds. A pause freezes the look time.
+  - Scored at 10 + 5 per bumper + 5 per bounce for each right exit, × 1.25 / 1 / 0.85 for a 2 / 4 / 6 s look. The end shows right exits grouped by bounces.
+  - Win animation at the end: the board glows with the last path on it, and the results by bounces rise in.
 
 ## [1.32.0] - 2026-12-22
 
