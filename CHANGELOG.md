@@ -368,6 +368,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Memory Walk** (Memory): walk through a small house, room by room. Each stop shows an item to remember there; then walk the route again and say what was at each stop. Teaches the memory palace technique (method of loci).
+  - A fixed house plan (hall, living room, kitchen, bathroom, bedroom) with a 20-stop route that never changes, drawn as a map with a dashed path and numbered stops, so you can learn it. Fewer stops use the start of the route. Only the items change: 40 easy-to-picture things.
+  - Before the start, a tip explains how to picture each item doing something odd at its stop and walk the route in your head.
+  - The walk: each stop lights up on the map with its item for 2, 4 or 6 s. The walk back: the asked stop pulses and you pick from six choices (the item, three others from the walk, two that weren't on it; keys 1–6) or type it (exact, or one letter off in names of 5+ letters; Don't know is allowed). Each answer shows the right item for a moment.
+  - Settings: 5 / 8 / 12 / 16 / 20 stops, 2 / 4 / 6 s per stop, recall order (forward, backward, random), answer mode (pick, type).
+  - Scored at 10 per right item and 3 for an item from the walk at the wrong stop, × 1 / 1.2 / 1.3 for forward / backward / random, × 1.2 for typing, × 1.25 / 1 / 0.85 for 2 / 4 / 6 s. The end shows right answers per room.
+  - Win animation at the end: the map glows and every item pops back into its place, stop by stop, colored by how you did.
 
 ## [1.32.0] - 2026-12-22
 
