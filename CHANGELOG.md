@@ -250,6 +250,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: first melody of 3–6 notes; 76, 96 or 116 bpm; loose (±170 ms), normal (±120 ms) or tight (±80 ms) timing.
   - Scored at 10 per note in rhythm + up to 10 more the closer its gap, × 0.8 / 1 / 1.3 for the timing window.
   - Win animation at the end: the key glows and light runs along the results.
+- **Syllable Chain** (Memory): hear a series of spoken syllables, then tap them in the same order on cards. Series get longer. Trains auditory working memory.
+  - Syllables are spoken with the browser's `speechSynthesis` (reusing `listenback/speech.ts`), each spelled for the voice so it says the syllable rather than the letters. A "turn your sound on" note shows before starting; without a voice the syllables are shown on screen one by one instead.
+  - Three sets: open (ba, mo, ki, lu, se, no, ti, fu), all with "a" (only the consonant changes), and sound-alikes (ba, pa, da, ta, ga, ka). A series never repeats a syllable back to back.
+  - Tap the cards in order (or press 1–8; Backspace undoes the last one). Feedback marks each place and shows the right syllable under a wrong one. The log names the series only after the answer.
+  - A series given back in full makes the next one a syllable longer (up to 10); 10 series per game. Pausing replaces the series being heard with a new one.
+  - Settings: starting length 2–6; syllable set; slow, normal or fast.
+  - Scored at 5 × the series length per syllable in its right place, × 1.1 for the "a" set or 1.25 for sound-alikes, × 0.9 slow or 1.15 fast.
+  - Win animation at the end: the answer panel glows and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 
