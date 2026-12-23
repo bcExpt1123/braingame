@@ -1,0 +1,48 @@
+/* ---------- Root Builder ---------- */
+.rb-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.rb-top { display: flex; justify-content: space-between; gap: 8px; }
+.rb-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.rb-timebar { height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.rb-timebar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, #2f9e5a, var(--accent)); transition: transform .1s linear; }
+.rb-board.is-low .rb-timebar span { background: var(--danger); }
+.rb-board.is-low .rb-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.rb-bench {
+  display: grid; gap: 10px; justify-items: center; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.rb-affixes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.rb-affix {
+  padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); font: 700 .95rem var(--mono); cursor: pointer;
+  transition: transform .1s, border-color .15s;
+}
+.rb-affix.is-pre { background: #e8efff; color: #2a4cb3; }
+.rb-affix.is-suf { background: #fdf0e1; color: #9a5310; }
+.rb-affix:hover:not(:disabled) { border-color: var(--accent); }
+.rb-affix:active:not(:disabled) { transform: scale(.94); }
+.rb-affix:disabled { opacity: .5; cursor: default; }
+.rb-root { padding: 6px 22px; border-radius: 12px; background: #2f9e5a; color: #fff; font: 800 2rem var(--mono); letter-spacing: .06em; }
+.rb-entry { display: flex; gap: 6px; }
+.rb-input {
+  flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font: 600 1.3rem var(--mono);
+}
+.rb-input:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.rb-feedback { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; animation: fade .15s ease both; }
+.rb-feedback.is-ok { color: var(--match-text); }
+.rb-feedback.is-repeat, .rb-feedback.is-root { color: var(--warning); }
+.rb-feedback.is-unknown { color: var(--danger); }
+.rb-found { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; align-content: flex-start; }
+.rb-word {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 99px; background: var(--match-bg); color: var(--match-text);
+  font: 700 .95rem var(--font); animation: fade .2s ease both;
+}
+.rb-word small { font-weight: 800; opacity: .7; }
+.rb-missed { margin: 0; }
+.rb-summary { padding: 10px 12px; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border); }
+.rb-hint { margin: 0; text-align: center; }
+/* Win: the bench glows and light runs over the last root's words. */
+.rb-board.is-won .rb-bench { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.rb-board.is-won .rb-word { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 40ms); }
