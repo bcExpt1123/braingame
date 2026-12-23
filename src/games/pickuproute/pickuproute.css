@@ -1,0 +1,43 @@
+/* ---------- Pickup Route ---------- */
+.pr-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.pr-top { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pr-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font-weight: 700; }
+.pr-fuel { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pr-fuel-bar { width: 110px; height: 10px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; border: 1px solid var(--border); }
+.pr-fuel-bar span { display: block; height: 100%; background: linear-gradient(90deg, #f08c00, #40c057); transform-origin: left; transform: scaleX(var(--p)); transition: transform .2s; }
+.pr-fuel.is-low .pr-fuel-label { color: var(--danger); animation: breathe 1s ease infinite; }
+.pr-cargo { display: inline-flex; gap: 4px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elev); }
+.pr-cargo i { width: 16px; height: 16px; border-radius: 4px; animation: hit-pop .3s ease both; }
+.pr-cargo i.is-empty { border: 2px dashed var(--border); animation: none; }
+.pr-map { width: 100%; height: auto; border-radius: var(--radius); background: #e9f2e3; border: 1px solid var(--border); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pr-road { stroke: #9aa1ab; stroke-width: 14; stroke-linecap: round; }
+.pr-road-mid { stroke: #f1f3f5; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.pr-trail { fill: none; stroke: #4dabf7; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.pr-junction { fill: #868e96; }
+.pr-home path { fill: #fff4e6; stroke: #d9480f; stroke-width: 2.5; stroke-linejoin: round; }
+.pr-door { fill: #d9480f; }
+.pr-home-crate { animation: hit-pop .35s ease both; transform-box: fill-box; transform-origin: center; }
+.pr-crate rect { stroke: rgb(0 0 0 / .25); stroke-width: 1.5; }
+.pr-crate-tape { stroke: rgb(255 255 255 / .6); stroke-width: 2; }
+.pr-target { fill: rgb(77 171 247 / .12); stroke: #339af0; stroke-width: 2; stroke-dasharray: 4 3; cursor: pointer; }
+.pr-target:hover { fill: rgb(77 171 247 / .28); }
+.pr-van { transition: transform .16s ease; }
+.pr-van-body rect:first-child { fill: #364fc7; stroke: #1b2a7a; stroke-width: 1.5; }
+.pr-window { fill: #d0ebff; }
+.pr-wheel { fill: #212529; }
+.pr-controls { display: flex; gap: 8px; }
+.pr-board kbd { font: 700 .72rem var(--mono); padding: 0 5px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-sunk); color: var(--text); }
+.pr-banner { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 12px; text-align: center; animation: rise .25s ease both; }
+.pr-banner.is-good { background: var(--match-bg, #d3f9d8); color: var(--match-text); }
+.pr-banner.is-bad { background: var(--wrong-bg); color: var(--danger); }
+.pr-hint { margin: 0; text-align: center; }
+.pr-done { margin: 0; font: 800 clamp(1.5rem, 6vw, 2rem) / 1.1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+/* Win: the van hops on arrival and the map glows. */
+.pr-board.is-solved .pr-van-body { animation: pr-hop .5s ease 2; }
+@keyframes pr-hop { 40% { transform: translateY(-8px); } }
+.pr-board.is-solved .pr-map, .pr-board.is-won .pr-map { animation: glow-board 1.4s ease 1; }
+@media (prefers-color-scheme: dark) {
+  .pr-map { background: #1f2a1e; }
+  .pr-road { stroke: #5c636e; }
+  .pr-home path { fill: #3b2a1e; }
+}
