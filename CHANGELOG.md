@@ -368,6 +368,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Same as Last? Overdrive** (Speed): a faster Same as Last? with three answers. Is each symbol the same as the last one, the same as the one before that, or neither? Trains processing speed and updating.
+  - Its own game page; it uses Same as Last?'s symbols, streak multiplier and styles.
+  - The first two symbols are only shown ("Remember this one… and this one"); answering starts with the third. You have 2 s per symbol, with a bar running down under it; no answer in time counts as a miss.
+  - Each kind comes up about a third of the time, never more than 3 in a row. When the last two symbols are the same, a third one matches both and counts as "last" (two back can't come up then, so it is drawn a little more often the rest of the time).
+  - Settings: 45, 60 or 90 s, 4, 5 or 6 symbols. ← / 1 last, ↓ / 2 two back, → / 3 neither, or three buttons.
+  - Scored at 15 per right answer × the streak multiplier (×1 to ×5) − 20 per wrong answer or miss, scaled to a minute, × 0.9 / 1 / 1.1 for 4 / 5 / 6 symbols. The end shows right answers for each kind.
+  - Win animation at the end: the stage glows, the per-kind results rise in and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
