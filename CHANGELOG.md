@@ -368,6 +368,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Greenhouse Rush** (Attention): 2–5 plant pots, each filling at its own speed toward its own target band, with only pots − 1 taps able to run at once. Tap (or press 1–5) to start and stop watering; stopping inside the band blooms the plant for points plus a streak bonus (capped at +100), overfilling drowns it and leaving it waiting too long wilts it. Later plants fill faster with narrower bands. Settings for pots, 60/90/120 s, fill speed and band width; everything runs on the pausable clock.
 
 ## [1.32.0] - 2026-12-22
 
