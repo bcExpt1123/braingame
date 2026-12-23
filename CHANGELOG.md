@@ -241,6 +241,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: length 2–8 (the start when adaptive); slow, normal or fast; adaptive or fixed; 6, 10 or 14 rounds.
   - Scored at 5 × the sequence length per pattern in its right place, × 0.85 for slow and × 1.2 for fast.
   - Win animation at the end: the slots glow and light runs along the results.
+- **Tap Along** (Memory): a short melody plays with a rhythm; tap it back on one key with the same rhythm. Melodies get longer. Trains rhythm memory.
+  - Tones are synthesized with Web Audio (sharing Beat Keeper's `audio.ts`); a "turn your sound on" note shows before starting, and an error shows if the browser has no Web Audio.
+  - Melodies walk a pentatonic scale in small steps, with a rhythm on an eighth-note grid that always mixes at least two kinds of gap. Dots fill in as the notes play.
+  - Tap the big key, or press Space or J. Each tap plays the next note of the melody, so a right rhythm sounds like the melody again.
+  - Judged gap by gap: each gap between taps is compared with the gap between the notes, within the timing window (or 15% of a long gap). One late tap costs one note, not every note after it. A timeline shows due notes against your taps.
+  - A melody tapped back in full makes the next one a note longer (up to 12). Pausing replaces the melody with a new one of the same length.
+  - Settings: first melody of 3–6 notes; 76, 96 or 116 bpm; loose (±170 ms), normal (±120 ms) or tight (±80 ms) timing.
+  - Scored at 10 per note in rhythm + up to 10 more the closer its gap, × 0.8 / 1 / 1.3 for the timing window.
+  - Win animation at the end: the key glows and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 

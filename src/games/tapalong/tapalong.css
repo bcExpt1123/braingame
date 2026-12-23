@@ -1,0 +1,47 @@
+/* ---------- Tap Along ---------- */
+.ta-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.ta-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.ta-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.ta-sound { margin: 0; width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--match-bg); color: var(--match-text); text-align: center; }
+.ta-sound.is-error { background: var(--wrong-bg); color: var(--danger); }
+.ta-panel { width: 100%; height: 96px; padding: 6px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-elev); }
+.ta-melody, .ta-timeline { display: block; width: 100%; height: 100%; }
+.ta-ground { stroke: var(--border); stroke-width: .4; }
+.ta-dot { fill: var(--bg-sunk); stroke: var(--border); stroke-width: .3; transition: fill .1s; }
+.ta-dot.is-on { fill: var(--accent); stroke: transparent; }
+.ta-dot.is-now { fill: var(--accent-2); }
+.ta-tl-line { stroke: var(--border); stroke-width: .3; }
+.ta-tl-note { fill: var(--accent); }
+.ta-tl-tap { fill: var(--success); }
+.ta-tl-tap.is-miss { fill: var(--danger); }
+.ta-tl-link { stroke-width: .35; stroke-dasharray: 1 .8; }
+.ta-tl-link.is-hit { stroke: var(--success); }
+.ta-tl-link.is-miss { stroke: var(--danger); }
+.ta-key {
+  width: clamp(150px, 42vw, 190px); aspect-ratio: 1; padding: 0; border-radius: 50%; border: 3px solid var(--border);
+  background: var(--bg-sunk); color: var(--muted); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: border-color .2s, background .2s, transform .08s;
+}
+.ta-key.is-live { border-color: var(--accent); background: var(--bg-elev); color: var(--text); box-shadow: var(--shadow); }
+.ta-key:active:not(:disabled) { transform: scale(.95); }
+.ta-key:disabled { cursor: default; }
+.ta-key:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.ta-key-face { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; font: 900 1.4rem var(--font); letter-spacing: .1em; animation: ta-pulse .22s ease-out; }
+@keyframes ta-pulse { from { background: color-mix(in srgb, var(--accent) 35%, transparent); transform: scale(1.04); } }
+.ta-caption { margin: 0; min-height: 1.6em; text-align: center; }
+.ta-big { font-size: 1.3rem; font-weight: 800; color: var(--muted); }
+.ta-big.is-turn { color: var(--accent); }
+.ta-verdict { font-weight: 800; color: var(--danger); }
+.ta-verdict.is-good { color: var(--match-text); }
+.ta-strip { min-height: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 3px; }
+.ta-strip span { width: 12px; height: var(--h); border-radius: 3px; animation: fade .2s ease both; }
+.ta-strip .is-perfect { background: var(--success); }
+.ta-strip .is-some { background: var(--warning); }
+.ta-strip .is-low { background: var(--danger); }
+.ta-hint { margin: 0; text-align: center; }
+/* Win: the key glows and light runs along the results. */
+.ta-board.is-won .ta-key { border-color: var(--success); background: var(--match-bg); color: var(--match-text); animation: glow-board 1.4s ease 2; }
+.ta-board.is-won .ta-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 50ms); }
