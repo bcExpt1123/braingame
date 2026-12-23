@@ -368,6 +368,12 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Two Rules Overdrive** (Attention): a harder Two Rules. The card lands in one of four corners, each with its own question: is the number even (top left), is the letter a vowel (top right), is the number greater than 5 (bottom left), is it a capital letter (bottom right)? Trains task switching under a heavier load.
+  - Its own game page. It uses Two Rules' switch arranger (exact share of moves, capped runs), streak counting, response handling, point values and styles.
+  - About 60% of cards move to another corner, any of the other three. Letters are A, E (vowels) and B, D, G, H, R, each as a capital or small letter; all have clearly different capital and small shapes, so the case question is about shape, not size. Numbers 2–9. Every question is yes half the time, independent of the others.
+  - 3 s per card, 300 ms between cards. Settings: 45, 60 or 90 s; rules shown, or hidden while playing (they still show before the start, while paused and at the end).
+  - Scored at 30 per right answer + 20 per 5 in a row − 30 per wrong answer − 15 per miss, scaled to a minute, × 1.25 with rules hidden. The end shows right answers per corner and how much slower you were just after a move.
+  - Win animation at the end: the corners turn green and each one's result pops in, one after another, while light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
