@@ -368,6 +368,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Harbor Route** (Logic): plan a boat’s full route across a harbor grid, turn by turn, past patrol boats moving in fixed patterns, then press Go and watch the deterministic run. A breadth-first search over (square, turn) finds the fewest turns (waits included) and sets the moves allowed; generation keeps only harbors where that exists and the plain shortest route is caught. Patrols keep to separate water. Draw by tapping ringed squares or with the arrow keys, Space to wait, a turn slider to see the patrols at any moment, and the plan is kept after a catch.
 
 ## [1.32.0] - 2026-12-22
 

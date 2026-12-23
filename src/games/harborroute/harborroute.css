@@ -1,0 +1,43 @@
+/* ---------- Harbor Route ---------- */
+.hr-game { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.hr-top { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.hr-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hr-chip.is-full { color: var(--danger); border-color: var(--danger); }
+.hr-map { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.hr-water { fill: #3d8bd9; }
+.hr-gridline line { stroke: rgb(255 255 255 / .14); stroke-width: 1; }
+.hr-rock { fill: #8d7b68; stroke: #5c4f42; stroke-width: 2; }
+.hr-dock rect { fill: #c49a6c; stroke: #7a5a37; stroke-width: 2; }
+.hr-dock line { stroke: #7a5a37; stroke-width: 1.5; }
+.hr-start { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 4 4; }
+.hr-patrol-route { fill: none; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .85; }
+.hr-plan { fill: none; stroke: #ffe066; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.hr-step circle { fill: #ffe066; stroke: #5c4813; stroke-width: 1.5; }
+.hr-step text { font: 800 10px var(--font); text-anchor: middle; fill: #3b2f0b; }
+.hr-step.is-done circle { fill: #8ce99a; }
+.hr-wait { font: 800 10px var(--font); fill: #fff3bf !important; text-anchor: middle; paint-order: stroke; stroke: #1c4f86; stroke-width: 3px; }
+.hr-option { fill: rgb(255 255 255 / .16); stroke: #fff; stroke-width: 2; stroke-dasharray: 5 4; cursor: pointer; }
+.hr-option:hover { fill: rgb(255 255 255 / .3); }
+.hr-option.is-wait { stroke: #ffe066; }
+.hr-patrol path { fill: var(--pc); stroke: #fff; stroke-width: 1.5; }
+.hr-patrol .hr-light { fill: #fff; }
+.hr-patrol-next { stroke: var(--pc); stroke-width: 3; stroke-linecap: round; opacity: .8; }
+.hr-patrol.is-catcher path { animation: hr-flash .4s ease 3; }
+@keyframes hr-flash { 50% { fill: #fff; } }
+.hr-boat { transition: transform .28s ease; }
+.hr-boat-body path:first-child { fill: #f8f9fa; stroke: #343a40; stroke-width: 1.5; }
+.hr-sail { fill: #fff; stroke: #495057; stroke-width: 1; }
+.hr-map.is-caught .hr-boat-body { animation: shake .35s ease 2; }
+/* Win: the boat bobs at the dock and the harbor glows. */
+.hr-map.is-docked { animation: glow-board 1.4s ease 1; }
+.hr-map.is-docked .hr-boat-body { animation: hr-bob .6s ease 3; }
+@keyframes hr-bob { 50% { transform: translateY(-5px) rotate(-4deg); } }
+.hr-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.hr-game kbd { font: 700 .72rem var(--mono); padding: 0 5px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-sunk); color: var(--text); }
+.hr-scrub { width: 100%; display: flex; gap: 10px; align-items: center; font-size: .9rem; }
+.hr-scrub input { flex: 1; }
+.hr-banner { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 12px; text-align: center; animation: rise .25s ease both; }
+.hr-banner.is-good { background: var(--match-bg, #d3f9d8); color: var(--match-text); }
+.hr-banner.is-bad { background: var(--wrong-bg); color: var(--danger); }
+.hr-done { margin: 0; font: 800 clamp(1.5rem, 6vw, 2rem) / 1.1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.hr-hint { margin: 0; text-align: center; }
