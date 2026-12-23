@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.33.0] - 2026-12-23
 
 ### Added
 - **Text Hunter** (Speed): you get a question or a target, like a name, a date or a number, and then a full page of text. Tap the word or phrase that answers it as fast as you can. Trains scanning and skimming.
@@ -433,6 +433,30 @@ All notable changes to this project are documented here. The format follows [Kee
 - **Mosaic Fill** (Spatial): fill an outline exactly with 3–8 pieces. Each outline is grown cell by cell with no holes, then cut into connected pieces by region growing, so a solution always exists. Pieces are dragged from a tray and snap to the grid; with rotation (or rotation + flip) on they arrive turned and are turned back with buttons or R / F, even while dragging. Keyboard play with 1–8 and the arrow keys. Three outlines per game, scored per outline plus a speed bonus under par on the pausable clock.
 - **Harbor Route** (Logic): plan a boat’s full route across a harbor grid, turn by turn, past patrol boats moving in fixed patterns, then press Go and watch the deterministic run. A breadth-first search over (square, turn) finds the fewest turns (waits included) and sets the moves allowed; generation keeps only harbors where that exists and the plain shortest route is caught. Patrols keep to separate water. Draw by tapping ringed squares or with the arrow keys, Space to wait, a turn slider to see the patrols at any moment, and the plan is kept after a catch.
 - **Rail Switcher** (Attention): trains in station colors enter a random branching network (3–8 stations, one switch fewer); flip switches so each reaches its own station. A train takes each switch the way it points when it gets there. Stations open one by one over the first 70% of the round, trains come quicker (5.6 s → 2.6 s apart) and run up to 35% faster. Each station and train also carries a symbol, so color is never the only cue. Time-driven engine on the pausable clock.
+- **Twin Words** (Speed): two columns of look-alike words or numbers, like form / from or 48261 / 48621. Mark each row as same or different, working down as fast as you can. Trains quick, accurate word recognition.
+  - Pages of 8 rows with the current row marked. A new page comes up as soon as the last row is answered.
+  - A different row has one change: two neighbors swapped, a character replaced by a look-alike (b / d, m / n, 3 / 8) or a character dropped. About half the rows match, with never more than 4 of the same answer in a row.
+  - A changed word is mostly not a real word, so half of the matching rows show the same misspelling on both sides. Spotting a typo in one column therefore says nothing about the answer: the two sides have to be compared.
+  - After a wrong answer the row turns red, and in a missed different row the first difference is underlined.
+  - Settings: words, numbers or mixed; 4, 6 or 8 characters; 45, 60 or 90 s. Words come from the Anagram Rush list.
+  - Left / right arrow keys or two big buttons. The clock stops while paused.
+  - The summary shows right rows, accuracy, right rows a minute, the median time, differences missed and matching rows marked different. Every row is logged with both sides and the kind of change.
+  - Scored at 10 per right row − 15 per wrong row, scaled to a minute, × 0.8 for 4 characters and × 1.25 for 8.
+  - Win animation at the end: the page glows and light runs down the rows.
+- **Sense or Nonsense** (Language): short sentences appear one at a time. Answer as fast as you can whether each one makes sense, like "An hour is longer than a minute" or "A library has many lions to read". Trains reading for meaning at speed.
+  - 300 sentences of our own in a content file, by length: short (3–5 words), medium (6–8) and long (9–12), half of them nonsense. No trivia: anyone should agree on the answer. Many come in pairs that differ by a word or two, so the wording alone does not give the answer away.
+  - Every 10 sentences are half sense and half nonsense, with never more than 4 of the same answer in a row. No sentence comes up twice in a round; if you read them all, the round ends early.
+  - Settings: short, medium, long or mixed sentences; 60, 90 or 120 s.
+  - The summary shows words read per minute (only sentences answered right count), accuracy and the median time. Every sentence is logged with the answer and time.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute, × 1.3 for medium and mixed sentences and × 1.7 for long ones.
+- **Real Word?** (Language): strings of letters appear one at a time. Is it a real word or a made-up one, like "planet" or "plomet"? Answer as fast as you can. Trains instant word recognition.
+  - Real words come from the Anagram Rush list. Made-up words are other words from it with 1, 2 or 3 letters changed (close, medium or far), a vowel for a vowel and a consonant for a consonant. Every run of three letters in the result also occurs in a listed word, so it can be pronounced.
+  - No real word is marked as made up: results are checked against a wider list (ENABLE plus the Debian American and British word lists, names included), cut down to the words the generator could reach. `scripts/build-real-word-list.mjs` rebuilds it, and a test fails if the Anagram Rush list changes without that.
+  - Real and made-up words come up at even odds, with never more than 4 of a kind in a row. No word is used twice until all of that length have been.
+  - Settings: 4, 5, 6, 7 or 8 letters or mixed; close, medium or far; 45, 60 or 90 s.
+  - The summary shows the median time for real and for made-up words, and accuracy. Every word is logged, made-up ones with the word they came from.
+  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute.
+  - Win animation at the end: the stage glows and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
@@ -563,30 +587,6 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 - **Hidden Rule**: the card to sort no longer shows up blank.
-- **Twin Words** (Speed): two columns of look-alike words or numbers, like form / from or 48261 / 48621. Mark each row as same or different, working down as fast as you can. Trains quick, accurate word recognition.
-  - Pages of 8 rows with the current row marked. A new page comes up as soon as the last row is answered.
-  - A different row has one change: two neighbors swapped, a character replaced by a look-alike (b / d, m / n, 3 / 8) or a character dropped. About half the rows match, with never more than 4 of the same answer in a row.
-  - A changed word is mostly not a real word, so half of the matching rows show the same misspelling on both sides. Spotting a typo in one column therefore says nothing about the answer: the two sides have to be compared.
-  - After a wrong answer the row turns red, and in a missed different row the first difference is underlined.
-  - Settings: words, numbers or mixed; 4, 6 or 8 characters; 45, 60 or 90 s. Words come from the Anagram Rush list.
-  - Left / right arrow keys or two big buttons. The clock stops while paused.
-  - The summary shows right rows, accuracy, right rows a minute, the median time, differences missed and matching rows marked different. Every row is logged with both sides and the kind of change.
-  - Scored at 10 per right row − 15 per wrong row, scaled to a minute, × 0.8 for 4 characters and × 1.25 for 8.
-  - Win animation at the end: the page glows and light runs down the rows.
-- **Sense or Nonsense** (Language): short sentences appear one at a time. Answer as fast as you can whether each one makes sense, like "An hour is longer than a minute" or "A library has many lions to read". Trains reading for meaning at speed.
-  - 300 sentences of our own in a content file, by length: short (3–5 words), medium (6–8) and long (9–12), half of them nonsense. No trivia: anyone should agree on the answer. Many come in pairs that differ by a word or two, so the wording alone does not give the answer away.
-  - Every 10 sentences are half sense and half nonsense, with never more than 4 of the same answer in a row. No sentence comes up twice in a round; if you read them all, the round ends early.
-  - Settings: short, medium, long or mixed sentences; 60, 90 or 120 s.
-  - The summary shows words read per minute (only sentences answered right count), accuracy and the median time. Every sentence is logged with the answer and time.
-  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute, × 1.3 for medium and mixed sentences and × 1.7 for long ones.
-- **Real Word?** (Language): strings of letters appear one at a time. Is it a real word or a made-up one, like "planet" or "plomet"? Answer as fast as you can. Trains instant word recognition.
-  - Real words come from the Anagram Rush list. Made-up words are other words from it with 1, 2 or 3 letters changed (close, medium or far), a vowel for a vowel and a consonant for a consonant. Every run of three letters in the result also occurs in a listed word, so it can be pronounced.
-  - No real word is marked as made up: results are checked against a wider list (ENABLE plus the Debian American and British word lists, names included), cut down to the words the generator could reach. `scripts/build-real-word-list.mjs` rebuilds it, and a test fails if the Anagram Rush list changes without that.
-  - Real and made-up words come up at even odds, with never more than 4 of a kind in a row. No word is used twice until all of that length have been.
-  - Settings: 4, 5, 6, 7 or 8 letters or mixed; close, medium or far; 45, 60 or 90 s.
-  - The summary shows the median time for real and for made-up words, and accuracy. Every word is logged, made-up ones with the word they came from.
-  - Scored at 10 per right answer − 15 per wrong answer, scaled to a minute.
-  - Win animation at the end: the stage glows and light sweeps along the strip of results.
 
 ## [1.31.0] - 2026-12-16
 
@@ -1043,6 +1043,7 @@ First release. Live at https://trainbrain-game.web.app
 - GitHub Actions: CI (typecheck, unit tests, build), live deploys to Firebase Hosting from `master`, and 7-day preview links on pull requests.
 - Dependabot for npm packages and GitHub Actions.
 
+[1.33.0]: https://github.com/bcExpt1123/braingame/compare/v1.32.0...v1.33.0
 [1.32.0]: https://github.com/bcExpt1123/braingame/compare/v1.31.0...v1.32.0
 [1.31.0]: https://github.com/bcExpt1123/braingame/compare/v1.30.0...v1.31.0
 [1.30.0]: https://github.com/bcExpt1123/braingame/compare/v1.29.0...v1.30.0
