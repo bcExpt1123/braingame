@@ -368,6 +368,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Rail Switcher** (Attention): trains in station colors enter a random branching network (3–8 stations, one switch fewer); flip switches so each reaches its own station. A train takes each switch the way it points when it gets there. Stations open one by one over the first 70% of the round, trains come quicker (5.6 s → 2.6 s apart) and run up to 35% faster. Each station and train also carries a symbol, so color is never the only cue. Time-driven engine on the pausable clock.
 
 ## [1.32.0] - 2026-12-22
 
