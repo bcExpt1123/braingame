@@ -395,6 +395,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: board 4×4 to 7×7, 3 / 5 / 7 / 9 bumpers, look time 2 / 4 / 6 s, 8 / 12 / 16 rounds. A pause freezes the look time.
   - Scored at 10 + 5 per bumper + 5 per bounce for each right exit, × 1.25 / 1 / 0.85 for a 2 / 4 / 6 s look. The end shows right exits grouped by bounces.
   - Win animation at the end: the board glows with the last path on it, and the results by bounces rise in.
+- **Clue Lineup** (Logic): put items in a row from clues like “Red is somewhere left of Blue” or “Green is not at either end”. Trains deductive reasoning.
+  - The generator picks a random lineup and adds true clues in random order until only that lineup fits (checked against every ordering), with clues that give a spot away tried last. Then it drops each clue the others make unnecessary. Every puzzle has exactly one answer and every clue is needed; a unit test checks both for every size and clue set.
+  - Clue types: basic (somewhere left of, at one of the ends, not at either end, first / last / nth from the left) or all (adds next to, not next to, right before, somewhere between).
+  - Items have their own color and shape, shown in the clues too. Tap items or press 1–7 to fill the row from the left; tap a spot to pick it, then an item to put there or another spot to swap; Backspace takes the last one back; Enter checks.
+  - A wrong check costs points and marks the clues your row breaks. Show answer fills in the answer and scores nothing for that puzzle.
+  - Settings: 3–7 items, basic or all clues, 3 / 5 / 8 puzzles.
+  - Scored at 20 per item for each solved puzzle − 15 per wrong check, × 1.2 for all clue types.
+  - Win animation at the end: the clues glow and the last lineup hops, item by item.
 
 ## [1.32.0] - 2026-12-22
 
