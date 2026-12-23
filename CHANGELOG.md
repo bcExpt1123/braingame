@@ -368,6 +368,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Mosaic Fill** (Spatial): fill an outline exactly with 3–8 pieces. Each outline is grown cell by cell with no holes, then cut into connected pieces by region growing, so a solution always exists. Pieces are dragged from a tray and snap to the grid; with rotation (or rotation + flip) on they arrive turned and are turned back with buttons or R / F, even while dragging. Keyboard play with 1–8 and the arrow keys. Three outlines per game, scored per outline plus a speed bonus under par on the pausable clock.
 
 ## [1.32.0] - 2026-12-22
 
