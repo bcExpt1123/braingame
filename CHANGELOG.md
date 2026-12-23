@@ -258,6 +258,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: starting length 2–6; syllable set; slow, normal or fast.
   - Scored at 5 × the series length per syllable in its right place, × 1.1 for the "a" set or 1.25 for sound-alikes, × 0.9 slow or 1.15 fast.
   - Win animation at the end: the answer panel glows and light runs along the results.
+- **Errand List** (Memory): hear (or read) a list of errands like "pick up the red cup, then the blue box", then tap the items on the shelf in that order. Trains following multi-step instructions.
+  - Items are simple drawn shapes (cup, box, ball, bottle, bag, book) in six colors on a wooden shelf. Each shelf uses only a few colors and objects, so every item shares its color or its object with another.
+  - Spoken mode says the list once with the browser's `speechSynthesis` (reusing `listenback/speech.ts`), with a "turn your sound on" note; without a voice it falls back to text with a message. Text mode shows the list for 1.5 s + 0.9 s per errand and needs no sound.
+  - Tap the items in order (Backspace or Undo takes one back). Feedback marks each step, names the right item under a wrong one, and repeats the list. The log names the errands only after the answer.
+  - Settings: 2–8 errands; 6, 9 or 12 items on the shelf (a shelf too small for the list grows to fit); spoken or text. 8 lists per game.
+  - Scored at 5 × the list length per step in the right order, × 0.9 / 1 / 1.15 for 6 / 9 / 12 items.
+  - Win animation at the end: the shelf glows and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 

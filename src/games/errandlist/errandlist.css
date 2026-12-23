@@ -1,0 +1,51 @@
+/* ---------- Errand List ---------- */
+.el-board { width: min(540px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.el-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.el-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.el-note { margin: 0; width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--match-bg); color: var(--match-text); text-align: center; }
+.el-note.is-warn { background: var(--bg-sunk); color: var(--warning); font-weight: 600; }
+.el-order { width: 100%; min-height: 92px; display: grid; place-items: center; padding: 10px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--bg-elev); }
+.el-order.is-on { border-color: var(--accent); }
+.el-text { margin: 0; font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.45; animation: fade .2s ease both; }
+.el-wave { display: flex; align-items: center; gap: 5px; height: 36px; }
+.el-wave span { width: 7px; height: 30%; border-radius: 4px; background: var(--accent); animation: el-wave .7s ease-in-out infinite alternate; }
+.el-wave span:nth-child(2) { animation-delay: .15s; }
+.el-wave span:nth-child(3) { animation-delay: .3s; }
+.el-wave span:nth-child(4) { animation-delay: .45s; }
+@keyframes el-wave { to { height: 100%; } }
+.el-basket { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+.el-pick { position: relative; width: 52px; height: 52px; display: grid; place-items: center; padding: 4px; border-radius: 12px; border: 2px dashed var(--border); }
+.el-pick.is-filled { border-style: solid; border-color: var(--accent); animation: fade .15s ease both; }
+.el-pick.is-right { border: 2px solid var(--success); background: var(--match-bg); }
+.el-pick.is-wrong { border: 2px solid var(--danger); background: var(--wrong-bg); animation: shake .35s ease both; }
+.el-pick small { position: absolute; top: 100%; width: 80px; margin-top: 1px; font: 700 .65rem/1.1 var(--font); color: var(--success); text-align: center; }
+.el-step { position: absolute; top: -8px; left: -6px; min-width: 18px; border-radius: 99px; background: var(--bg-sunk); border: 1px solid var(--border); font: 700 .7rem/16px var(--font); text-align: center; }
+.el-said { margin: 8px 0 0; text-align: center; font-style: italic; }
+.el-glyph { display: block; width: 100%; height: 100%; }
+.el-shelf {
+  width: 100%; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 0 6px; padding: 8px 10px 0; border-radius: var(--radius);
+  background: linear-gradient(#8a5a33, #74492a); box-shadow: var(--shadow);
+}
+.el-item {
+  aspect-ratio: 1; display: grid; place-items: center; padding: 12%; margin-bottom: 8px; border: 2px solid transparent; border-radius: 12px;
+  background: #f6efe4; border-bottom: 6px solid #5c3a21; cursor: pointer; touch-action: manipulation; transition: transform .1s, border-color .15s, opacity .2s;
+}
+.el-item:hover:not(:disabled) { border-color: var(--accent); border-bottom-color: #5c3a21; }
+.el-item:active:not(:disabled) { transform: translateY(2px); }
+.el-item:disabled { cursor: default; }
+.el-item.is-taken { opacity: .25; }
+.el-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.el-caption { margin: 0; min-height: 1.5em; text-align: center; font-weight: 600; }
+.el-ok { color: var(--match-text); font-weight: 800; }
+.el-bad { color: var(--danger); font-weight: 800; }
+.el-strip { min-height: 14px; display: flex; gap: 4px; }
+.el-strip span { width: 16px; height: 14px; border-radius: 3px; animation: fade .2s ease both; }
+.el-strip .is-perfect { background: var(--success); }
+.el-strip .is-some { background: var(--warning); }
+.el-strip .is-low { background: var(--danger); }
+/* Win: the shelf glows and light runs along the results. */
+.el-board.is-won .el-shelf { animation: glow-board 1.4s ease 2; }
+.el-board.is-won .el-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 70ms); }
