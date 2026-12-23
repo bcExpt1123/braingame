@@ -1,0 +1,52 @@
+/* ---------- Greenhouse Rush ---------- */
+.gh-board { width: min(620px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.gh-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.gh-chip { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev); font: 700 .95rem var(--font); font-variant-numeric: tabular-nums; }
+.gh-chip.is-low { color: var(--danger); border-color: var(--danger); animation: breathe 1s ease infinite; }
+.gh-bar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.gh-bar span { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, #22a05b, #7cc94a); }
+.gh-pots { width: 100%; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; padding: 10px; border-radius: var(--radius); background: linear-gradient(#eef7ec, #dcefd6); border: 1px solid var(--border); }
+.gh-pot {
+  position: relative; display: grid; justify-items: center; gap: 2px; padding: 6px 2px 8px; border-radius: 14px; border: 2px solid transparent; background: rgb(255 255 255 / .55);
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: border-color .15s, background .15s, transform .08s;
+}
+.gh-pot:not(:disabled):active { transform: scale(.97); }
+.gh-pot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gh-pot.is-on { border-color: #2b7de9; background: rgb(219 236 255 / .8); }
+.gh-pot.is-band { border-color: #22a05b; }
+.gh-pot:disabled { cursor: default; }
+.gh-pot svg { width: 100%; max-width: 110px; height: auto; overflow: visible; }
+.gh-faucet { fill: #9aa3ad; }
+.gh-pot.is-on .gh-faucet { fill: #2b7de9; }
+.gh-stream { fill: #5aa7ff; opacity: .85; }
+.gh-clay { fill: #c97a4a; }
+.gh-glass { fill: #f7efe6; stroke: #8a5a38; stroke-width: 1.5; }
+.gh-band { fill: #7ed69a; opacity: .75; }
+.gh-mark { stroke: #1d7a43; stroke-width: 2; }
+.gh-water { fill: #4a97f0; opacity: .85; }
+.gh-plant path { stroke: color-mix(in srgb, #2f9e44 calc((1 - var(--wilt)) * 100%), #8d6e3f); stroke-width: 3; fill: none; }
+.gh-plant ellipse { fill: color-mix(in srgb, #40c057 calc((1 - var(--wilt)) * 100%), #a68a5b); }
+.gh-flower { animation: gh-bloom 1.1s ease forwards; }
+.gh-flower circle { fill: #f783ac; animation: target-in .3s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes gh-bloom { 0%, 70% { opacity: 1; } to { opacity: 0; } }
+.gh-flower .gh-centre { fill: #ffd43b; }
+.gh-patience { fill: none; stroke: #e8590c; stroke-width: 3; stroke-dasharray: 1; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
+.gh-key { font-size: .8rem; font-weight: 700; color: #2c3e2f; }
+.gh-key kbd { font: 700 .75rem var(--mono); padding: 0 4px; border-radius: 4px; background: rgb(0 0 0 / .08); }
+.gh-flash { position: absolute; top: 30%; left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: 8px; font-size: .8rem; font-weight: 800; white-space: nowrap; pointer-events: none; animation: gh-float 1s ease forwards; }
+.gh-flash.is-bloom { background: #ffe3ef; color: #c2255c; }
+.gh-flash.is-drown { background: #dbe9ff; color: #1c5fbf; }
+.gh-flash.is-wilt { background: #f1e6d4; color: #7a5a2b; }
+.gh-flash.is-busy { background: var(--wrong-bg); color: var(--danger); }
+@keyframes gh-float { from { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; } to { opacity: 0; transform: translateY(-10px); } }
+.gh-done { display: grid; gap: 4px; justify-items: center; text-align: center; }
+.gh-done strong { font: 800 clamp(2rem, 9vw, 2.8rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.gh-hint { margin: 0; text-align: center; }
+/* Win: the greenhouse glows and every pot bursts into flower, one after another. */
+.gh-board.is-won .gh-pots { animation: glow-board 1.4s ease 2; }
+.gh-board.is-won .gh-plant ellipse { fill: #f783ac; animation: hit-pop .5s ease both; animation-delay: calc(var(--i, 0) * 120ms); }
+@media (prefers-color-scheme: dark) {
+  .gh-pots { background: linear-gradient(#1f2b22, #18241b); }
+  .gh-pot { background: rgb(255 255 255 / .06); }
+  .gh-key { color: #dfe9df; }
+}
