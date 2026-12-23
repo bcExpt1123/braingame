@@ -1,0 +1,41 @@
+/* ---------- Edge Flash ---------- */
+.ef-board { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.ef-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.ef-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.ef-field { width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; }
+.ef-field svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.ef-bg { fill: #1f3a35; stroke: var(--border); stroke-width: .5; }
+.ef-slot { fill: none; stroke: rgb(255 255 255 / .07); stroke-width: .4; stroke-dasharray: 1.5 1.5; }
+.ef-fix { fill: #fff; }
+.ef-card .ef-face { fill: #fbfaf5; stroke: #c9c4b2; stroke-width: .35; }
+.ef-ink { fill: #233; }
+.ef-line { fill: none; stroke: #233; stroke-width: 1.5; stroke-linecap: round; }
+.ef-card.is-pair .ef-face { fill: var(--match-bg); stroke: var(--success); stroke-width: .9; }
+.ef-card.is-wrong .ef-face { fill: #ffe1e6; stroke: var(--danger); stroke-width: .9; }
+.ef-card.is-dim { opacity: .5; }
+.ef-card.is-pair { animation: fade .25s ease both; }
+.ef-mask-card { fill: #fbfaf5; }
+.ef-mask { stroke: #233; stroke-width: 1; stroke-linecap: round; }
+.ef-back { cursor: pointer; }
+.ef-back rect { fill: #3f6fe0; stroke: #a9c0ff; stroke-width: .5; transition: fill .15s; }
+.ef-back:hover rect, .ef-back:focus-visible rect { fill: #5a86f2; }
+.ef-back:focus { outline: none; }
+.ef-back text { fill: #fff; font: 800 5.4px var(--font); text-anchor: middle; pointer-events: none; }
+.ef-back.is-picked rect { fill: #ffc531; stroke: #fff; stroke-width: .9; }
+.ef-back.is-picked text { fill: #3a2b00; }
+.ef-prompt { margin: 0; min-height: 1.5em; text-align: center; font-size: 1.05rem; }
+.ef-ok { color: var(--match-text); font-weight: 800; }
+.ef-bad { color: var(--danger); font-weight: 800; }
+.ef-strip { min-height: 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 3px; }
+.ef-strip span { width: 9px; height: var(--h); border-radius: 3px; animation: fade .2s ease both; }
+.ef-strip .is-correct { background: var(--success); }
+.ef-strip .is-half { background: var(--warning); }
+.ef-strip .is-wrong { background: var(--danger); }
+.ef-hint { margin: 0; text-align: center; }
+/* Win: the field glows and light runs along the results. */
+.ef-board.is-won .ef-bg { stroke: var(--success); stroke-width: 1.2; }
+.ef-board.is-won .ef-field { animation: glow-board 1.4s ease 2; }
+.ef-board.is-won .ef-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 30ms); }

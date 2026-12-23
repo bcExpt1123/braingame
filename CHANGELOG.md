@@ -226,6 +226,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 20, 30 or 40 cards; 0, 25, 50 or 75% of printed words disagree with the cue; 2, 3 or 5 s to answer (on the pausable clock).
   - Scored at 20 per right tile plus a speed bonus of up to 10, − 10 per wrong or slow answer, × a conflict multiplier. The summary splits accuracy into same-word and conflict cards.
   - Win animation at the end: the stage glows and light runs along the results.
+- **Edge Flash** (Speed): several cards flash briefly at spots around the edge of the screen; tap the two that held matching cards. Trains peripheral visual speed.
+  - 4–8 cards on 12 spots around the edge, each with one of nine simple symbols; exactly two match, and they are never on neighbouring spots. A mask covers every card right after the flash, which is timed with animation frames.
+  - Then the cards turn face down, numbered clockwise: tap two (or press 1–8); tapping one again takes it back. The answer shows all faces, with the pair in green.
+  - The flash time adapts: 15% shorter after a right pair, 20% longer after a miss, between 40 and 1500 ms.
+  - Settings: 4, 5, 6, 7 or 8 cards; starting flash 800, 500, 300 or 150 ms; 15, 20 or 30 trials.
+  - Scored at 10 + 3000 ÷ flash ms per right pair, × cards ÷ 6. The summary reports the final flash time and where it settled.
+  - Win animation at the end: the field glows and light runs along the results, drawn as bars that grow as the flash gets shorter.
 
 ## [1.32.0] - 2026-12-22
 
