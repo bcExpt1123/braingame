@@ -426,6 +426,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 5 / 8 / 12 / 16 / 20 stops, 2 / 4 / 6 s per stop, recall order (forward, backward, random), answer mode (pick, type).
   - Scored at 10 per right item and 3 for an item from the walk at the wrong stop, × 1 / 1.2 / 1.3 for forward / backward / random, × 1.2 for typing, × 1.25 / 1 / 0.85 for 2 / 4 / 6 s. The end shows right answers per room.
   - Win animation at the end: the map glows and every item pops back into its place, stop by stop, colored by how you did.
+- **Greenhouse Rush** (Attention): 2–5 plant pots, each filling at its own speed toward its own target band, with only pots − 1 taps able to run at once. Tap (or press 1–5) to start and stop watering; stopping inside the band blooms the plant for points plus a streak bonus (capped at +100), overfilling drowns it and leaving it waiting too long wilts it. Later plants fill faster with narrower bands. Settings for pots, 60/90/120 s, fill speed and band width; everything runs on the pausable clock.
 
 ## [1.32.0] - 2026-12-22
 
