@@ -164,6 +164,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Switch cost: the summary and live stats compare the median time on switch trials with repeat trials (right answers only), and count errors on each. The strip of results shows switch trials taller.
   - Scored at 20 per right match + a speed bonus of up to 10 (full at 0.6 s, none at 2 s) − 15 per error, × 1.25 with the cue hidden.
   - Win animation at the end: the stage glows and light runs along the strip of results.
+- **Point or Drift** (Attention): leaves float across the screen. When they are orange, answer the way they point; when they are green, the way they move. Trains task switching.
+  - 7 leaves drift together and wrap around the field. In 3 trials out of 4 they point one way and move another.
+  - A chip above the field also names the task ("Where they point", "Where they move"), so color isn't the only cue.
+  - Answer with the arrow keys, W A S D or the on-screen pad, within 3 s. Feedback shows the right direction after a mistake.
+  - Settings: 24, 40 or 60 trials; the color switches in 20%, 35% or 50% of trials; slow, medium or fast leaves.
+  - The summary reports the switch cost (median time on switch trials − repeat trials, from `src/core/trials/` stats) and accuracy when pointing and moving disagree. Switch trials are drawn taller in the strip of results.
+  - Scored at 20 per right answer + a speed bonus of up to 10 + 10 more for a right answer right after a switch, × 0.9 slow and × 1.15 fast.
+  - Win animation at the end: the field glows and light runs along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
