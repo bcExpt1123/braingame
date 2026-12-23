@@ -1,0 +1,39 @@
+/* ---------- Word Starts ---------- */
+.ws-board { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.ws-top { display: flex; justify-content: space-between; gap: 8px; }
+.ws-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.ws-timebar { height: 6px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
+.ws-timebar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: transform .1s linear; }
+.ws-board.is-low .ws-timebar span { background: var(--danger); }
+.ws-board.is-low .ws-clock { color: var(--danger); animation: breathe 1s ease infinite; }
+.ws-entry {
+  display: flex; align-items: stretch; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.ws-prefix {
+  display: grid; place-items: center; padding: 0 14px; border-radius: 10px; background: var(--accent); color: var(--accent-text);
+  font: 800 1.8rem var(--mono); letter-spacing: .08em;
+}
+.ws-input {
+  flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font: 600 1.5rem var(--mono); text-transform: lowercase;
+}
+.ws-input:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.ws-feedback { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; animation: fade .15s ease both; }
+.ws-feedback.is-ok { color: var(--match-text); }
+.ws-feedback.is-repeat, .ws-feedback.is-short { color: var(--warning); }
+.ws-feedback.is-unknown { color: var(--danger); }
+.ws-found { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; align-content: flex-start; }
+.ws-word {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 99px; background: var(--match-bg); color: var(--match-text);
+  font: 700 .95rem var(--font); animation: fade .2s ease both;
+}
+.ws-word small { font-weight: 800; opacity: .7; }
+.ws-summary { padding: 10px 12px; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border); }
+.ws-hint { margin: 0; text-align: center; }
+/* Win: the entry glows and light runs over the words found. */
+.ws-board.is-won .ws-entry { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.ws-board.is-won .ws-word { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 40ms); }
