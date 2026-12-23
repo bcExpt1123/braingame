@@ -1,0 +1,41 @@
+/* ---------- Recipe Scaler ---------- */
+.sc-board { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.sc-top { display: flex; justify-content: space-between; gap: 8px; }
+.sc-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.sc-card {
+  display: grid; gap: 12px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow);
+  background: repeating-linear-gradient(180deg, var(--bg-elev) 0 31px, var(--bg-sunk) 31px 32px);
+}
+.sc-head { display: flex; gap: 12px; align-items: center; }
+.sc-head h3 { margin: 0; font-size: 1.3rem; }
+.sc-head p { margin: 2px 0 0; }
+.sc-icon { font-size: 2.4rem; line-height: 1; }
+.sc-to { color: var(--accent); font-size: 1.15em; }
+.sc-factor { color: var(--muted); font-weight: 700; }
+.sc-table { width: 100%; border-collapse: collapse; }
+.sc-table th { text-align: left; font: 700 .8rem var(--font); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 4px 6px; }
+.sc-table td { padding: 6px; border-top: 1px solid var(--border); }
+.sc-table tr.is-right td { background: rgb(16 185 129 / .12); }
+.sc-table tr.is-wrong td { background: rgb(225 29 72 / .1); }
+.sc-amt { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-answer { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sc-answer input {
+  width: 6.5em; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font: 600 1rem var(--font); font-variant-numeric: tabular-nums;
+}
+.sc-answer input:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.sc-unit { color: var(--muted); font-size: .9rem; }
+.sc-expected { padding: 1px 8px; border-radius: 99px; background: var(--success); color: #fff; font: 700 .85rem var(--font); animation: fade .2s ease both; }
+.sc-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sc-done { margin: 0; }
+.sc-strip { min-height: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sc-strip span { padding: 2px 8px; border-radius: 8px; font: 800 .85rem var(--font); color: #fff; animation: fade .2s ease both; }
+.sc-strip .is-perfect { background: var(--success); }
+.sc-strip .is-some { background: var(--warning); }
+.sc-strip .is-none { background: var(--danger); }
+/* Win: the card glows and light runs along the results. */
+.sc-board.is-won .sc-card { background: var(--match-bg); border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.sc-board.is-won .sc-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 80ms); }
