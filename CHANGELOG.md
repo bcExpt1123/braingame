@@ -196,6 +196,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: simple (×2, ×½, ×3), mixed (adds ×1½, ×⅓, ×4, ×¼) or tricky (adds ×¾, ×⅔, ×1¼, ×2½) factors; fractions or decimals; 5, 8 or 12 recipes. No timer, but the summary shows the median time per recipe.
   - Scored at 10 per right amount − 5 per wrong or empty one, × 1.2 for mixed and × 1.5 for tricky factors.
   - Win animation at the end: the card glows and light runs along the results.
+- **Odd Feature** (Attention): a field of shapes where every object has an identical twin except one. Find the odd one out. Trains conjunction search.
+  - Objects vary in shape (circle, square, triangle, diamond), color, pattern (solid, striped, dotted, outline) and size; the settings pick how many features vary.
+  - Every feature value of the odd object also appears on a twin, so no single feature pops out: only the combination does.
+  - A wrong tap shakes the object and marks it and its twin. When time runs out the odd one is shown.
+  - Settings: 7, 11, 15, 19 or 23 objects; 2, 3 or 4 features; 8, 12 or 16 boards; 10, 20 or 30 s per board.
+  - Scored at 20 per find plus a speed bonus of up to 20 that runs out with the board time, − 10 per wrong tap, × (objects / 11) × (features / 3).
+  - Win animation at the end: the field glows and light runs along the results.
 
 ## [1.32.0] - 2026-12-22
 
