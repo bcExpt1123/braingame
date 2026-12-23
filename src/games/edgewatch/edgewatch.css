@@ -1,0 +1,37 @@
+/* ---------- Edge Watch ---------- */
+.ew-board { width: min(860px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.ew-field-wrap { position: relative; width: 100%; }
+.ew-field { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #161a24; border: 1px solid var(--border); }
+.ew-light { opacity: var(--a); animation: ew-on 1s ease both; }
+@keyframes ew-on { 0% { opacity: 0; } 20%, 75% { opacity: var(--a); } to { opacity: 0; } }
+.ew-disc { fill: #5b6b8c; transition: fill .08s; }
+.ew-disc.is-go { fill: #ff922b; }
+.ew-disc.is-lure { fill: #9c6ade; }
+.ew-fix { fill: #e9edf5; }
+.ew-disc.fx-ok-0, .ew-disc.fx-ok-1 { transform-box: fill-box; transform-origin: center; }
+.ew-disc.fx-ok-0 { animation: ew-pop-a .25s ease; }
+.ew-disc.fx-ok-1 { animation: ew-pop-b .25s ease; }
+@keyframes ew-pop-a { 50% { transform: scale(1.18); } }
+@keyframes ew-pop-b { 50% { transform: scale(1.18); } }
+.ew-cover { position: absolute; inset: auto 0 12px; margin: 0 auto; width: min(520px, 90%); text-align: center; color: #dfe5f0; font-size: .9rem; background: rgb(0 0 0 / .45); padding: 8px 12px; border-radius: 10px; }
+.ew-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(520px, 100%); }
+.ew-btn { min-height: 56px; font-size: 1.05rem; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; justify-content: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ew-btn kbd { font: 700 .75rem var(--mono); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-sunk); color: var(--text); }
+.ew-dot { width: 14px; height: 14px; border-radius: 50%; background: #ff922b; }
+.ew-btn.fx-bad-0 { animation: shake .3s ease; }
+.ew-btn.fx-bad-1 { animation: ew-shake-b .3s ease; }
+@keyframes ew-shake-b { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.ew-btn.fx-ok-0 { animation: ew-ok-a .3s ease; }
+.ew-btn.fx-ok-1 { animation: ew-ok-b .3s ease; }
+@keyframes ew-ok-a { 40% { box-shadow: 0 0 0 4px var(--match-text); } }
+@keyframes ew-ok-b { 40% { box-shadow: 0 0 0 4px var(--match-text); } }
+.ew-mark circle { transform-box: fill-box; transform-origin: center; animation: target-in .35s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 60ms); }
+.ew-mark.is-seen circle { fill: #51cf66; fill-opacity: .85; }
+.ew-mark.is-missed circle { fill: none; stroke: #ff6b6b; stroke-width: 2; }
+.ew-done { display: grid; gap: 6px; justify-items: center; text-align: center; max-width: 640px; }
+.ew-done strong { font: 800 clamp(1.8rem, 7vw, 2.4rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+.ew-legend { display: inline-flex; gap: 6px; align-items: center; }
+.ew-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.ew-legend i.is-seen { background: #51cf66; }
+.ew-legend i.is-missed { border: 2px solid #ff6b6b; margin-left: 8px; }
+.ew-board.is-won .ew-field { animation: glow-board 1.4s ease 2; }
