@@ -1,0 +1,26 @@
+/* ---------- Two Rules Overdrive (builds on Two Rules' styles) ---------- */
+.tro-board { width: min(520px, 100%); }
+.tro-stage {
+  position: relative; width: 100%; display: grid; grid-template: 1fr 1fr / 1fr 1fr; min-height: clamp(280px, 76vw, 360px); overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); box-shadow: var(--shadow);
+}
+.tro-quad { position: relative; display: grid; place-items: center; transition: background .2s; }
+.tro-quad.is-tl { border-right: 2px dashed var(--border); border-bottom: 2px dashed var(--border); background: color-mix(in srgb, var(--n1) 7%, transparent); }
+.tro-quad.is-tr { border-bottom: 2px dashed var(--border); background: color-mix(in srgb, var(--n4) 7%, transparent); }
+.tro-quad.is-bl { border-right: 2px dashed var(--border); background: color-mix(in srgb, var(--n2) 7%, transparent); }
+.tro-quad.is-br { background: color-mix(in srgb, var(--n5) 7%, transparent); }
+.tro-question { position: absolute; top: 8px; left: 10px; right: 10px; font-size: .8rem; font-weight: 700; line-height: 1.2; }
+.tro-quad.is-tl .tro-question { color: var(--n1); }
+.tro-quad.is-tr .tro-question { color: var(--n4); }
+.tro-quad.is-bl .tro-question { color: var(--n2); }
+.tro-quad.is-br .tro-question { color: var(--n5); }
+.tro-question.is-hidden { color: var(--muted) !important; opacity: .5; }
+.tro-card { font-size: clamp(1.6rem, 8vw, 2.3rem); padding: 6px 14px; }
+.tro-ready { position: absolute; inset: 0; display: grid; place-items: center; font: 800 clamp(2rem, 9vw, 3rem) / 1 var(--font); color: var(--muted); opacity: .5; pointer-events: none; }
+.tro-result strong { font: 800 1.4rem var(--font); color: var(--match-text); }
+.tro-done { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.tro-done strong { font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1 var(--font); color: var(--match-text); animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; }
+/* Win: the stage glows and each corner's result pops in, one after another. */
+.tro-board.is-won .tro-stage { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.tro-board.is-won .tro-quad { background: var(--match-bg); }
+.tro-board.is-won .tro-result { animation: target-in .4s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(250ms + var(--i) * 150ms); }
