@@ -368,6 +368,13 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Match Back Overdrive** (Memory): a harder Match Back. Each card has a picture and a color; answer whether it matches the card two before on picture, on color, on both, or on neither. Trains working memory under a heavier load.
+  - Its own game page; it uses Match Back's card faces, streak multiplier, card pile and styles. The color is dealt apart from the picture, from six colors of our palette.
+  - The first two cards are only shown; the round clock starts with the first card to answer. Each answer comes up about a quarter of the time, never more than 3 in a row.
+  - Lures: a feature that differs from two back copies the card just before 40% of the time (when that one differs too), so answering from the last card gets caught. The log marks these, and the end counts lure mistakes.
+  - Settings: 45, 60 or 90 s; 4, 6 or 8 pictures; 4, 5 or 6 colors. Keys 1 picture, 2 color, 3 both, 4 neither, or four buttons.
+  - Scored at 15 per right answer × the streak multiplier (×1 to ×5) − 20 per wrong answer, scaled to a minute, × 0.9 / 1 / 1.1 for the pictures and again for the colors. The end shows right answers for each kind.
+  - Win animation at the end: the stage glows, the per-kind results rise in and light sweeps along the strip of results.
 
 ## [1.32.0] - 2026-12-22
 
