@@ -1,0 +1,63 @@
+/* ---------- Story Recall ---------- */
+.sr-board { width: min(680px, 100%); margin: 0 auto; display: grid; gap: 10px; }
+.sr-top { display: flex; gap: 8px; flex-wrap: wrap; }
+.sr-top .qm-chip:last-child { margin-left: auto; }
+.sr-card {
+  min-height: 320px; padding: clamp(14px, 3vw, 24px); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev); box-shadow: var(--shadow); display: grid; align-content: center;
+}
+.sr-card.is-paused > * { filter: blur(8px); }
+.sr-intro { text-align: center; margin: 0; }
+.sr-ready, .sr-delay, .sr-done { display: grid; justify-items: center; gap: 10px; text-align: center; animation: fade .2s ease both; }
+.sr-ready h3, .sr-ready p, .sr-delay p { margin: 0; }
+.sr-read { display: grid; gap: 12px; justify-items: start; animation: fade .2s ease both; }
+.sr-read h3 { margin: 0; }
+.sr-read .btn { justify-self: end; }
+/* The story page: a book-like serif on a warm card with a ruled edge. */
+.sr-text {
+  margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--bg-sunk); border-left: 4px solid var(--accent);
+  font-family: Georgia, 'Times New Roman', serif; font-size: 1.12rem; line-height: 1.7;
+}
+.sr-clock {
+  position: relative; isolation: isolate; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 1.6rem var(--font); color: var(--text); font-variant-numeric: tabular-nums;
+  background: conic-gradient(var(--accent) var(--deg), var(--bg-sunk) 0);
+}
+.sr-clock::before { content: ''; position: absolute; inset: 7px; z-index: -1; border-radius: 50%; background: var(--bg-elev); }
+.sr-sum { font: 800 1.8rem var(--font); animation: target-in .25s ease both; }
+.sr-sum.is-bad { animation: shake .3s ease both; }
+.sr-sum-options { display: flex; gap: 10px; }
+.sr-sum-options .sr-option { min-width: 74px; justify-content: center; }
+.sr-question { display: grid; gap: 10px; animation: fade .2s ease both; }
+.sr-kind { justify-self: start; padding: 2px 10px; border-radius: 99px; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: var(--bg-sunk); color: var(--muted); }
+.sr-kind.is-who { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.sr-kind.is-where { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); }
+.sr-kind.is-when { background: color-mix(in srgb, var(--warning) 22%, transparent); }
+.sr-kind.is-order { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.sr-q { margin: 0; font-size: 1.2rem; }
+.sr-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sr-option {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; text-align: left; border-radius: 12px; border: 2px solid var(--border);
+  background: var(--bg-sunk); color: var(--text); font: 600 1rem var(--font); cursor: pointer; touch-action: manipulation; transition: border-color .15s, transform .1s;
+}
+.sr-option:hover { border-color: var(--accent); }
+.sr-option:active { transform: scale(.97); }
+.sr-key { font-size: .75rem; color: var(--muted); font-weight: 700; }
+.sr-type { display: flex; gap: 8px; }
+.sr-type input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg-sunk); color: var(--text); font: 600 1.05rem var(--font); }
+.sr-type input:focus { outline: none; border-color: var(--accent); }
+.sr-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-sunk); animation: rise .25s ease both; }
+.sr-feedback .btn { margin-left: auto; }
+.sr-feedback.is-ok { background: var(--match-bg); color: var(--match-text); }
+.sr-feedback.is-bad { background: var(--wrong-bg); }
+.sr-feedback.is-bad strong { color: var(--danger); }
+.sr-hint { margin: 0; text-align: center; }
+.sr-kinds { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.sr-kinds li { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: var(--bg-sunk); border: 1px solid var(--border); text-align: left; font-weight: 600; }
+.sr-bar { height: 8px; border-radius: 4px; background: var(--bg-elev); overflow: hidden; }
+.sr-bar > span { display: block; height: 100%; background: var(--success); transform-origin: left; }
+/* Win: the card glows and the detail bars fill in one by one. */
+.sr-board.is-won .sr-card { border-color: var(--success); animation: glow-board 1.4s ease 2; }
+.sr-board.is-won .sr-kinds li { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 100ms); }
+.sr-board.is-won .sr-bar > span { animation: sr-fill .8s ease both; animation-delay: calc(300ms + var(--i, 0) * 100ms); }
+@keyframes sr-fill { from { transform: scaleX(0); } }

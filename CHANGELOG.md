@@ -307,6 +307,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: pairs (4, 6, 8, 10, 12 or 16), study time per pair (2, 3 or 5 s), answer mode (pick or type), test direction (forward or both ways).
   - Scored at 20 per question right the first time, 10 on the second try, 5 on the third and 2 on the fourth, × 1.5 for typed answers.
   - Win animation at the end: every pair links up again in turn as a recap, colored by how soon you knew it.
+- **Story Recall** (Memory): read a short story once, at your own pace; after a short delay, answer questions about its details: who, where, when, how many and in what order. Trains remembering what you read.
+  - Different from Word Stream (speed) and Conversation Quiz (what was meant): here you read at your own pace and the questions are about details, after a delay.
+  - Six story templates of our own (a market morning, an evening train, a garden party, a runaway dog, a bake sale, a hill walk). Every name, place, time and number is drawn fresh, so a replay needs fresh memory.
+  - Questions spread over who, where, when, how many and what, plus one "what came right after…?" question in medium and long stories. The wrong options come from other details of the same story first (the other people, the other places), then from the template's lists.
+  - Type mode: articles, "o'clock" and number words are handled ("seven" = "7"), and one wrong letter is forgiven in words of five letters or more. Order questions are always picked.
+  - The delay is filled with easy sums (not scored) and shows a countdown ring. The reading time is shown at the end but not scored.
+  - Settings: story length (short, medium or long: 4, 6 or 8 questions), delay (none, 30 s or 60 s), answer mode (pick or type), stories per game (1–3).
+  - Scored at 10 per detail remembered × delay (none 1, 30 s 1.3, 60 s 1.6) × length (1, 1.1, 1.2).
+  - Win animation at the end: the card glows and a bar for each kind of detail fills in.
 
 ## [1.32.0] - 2026-12-22
 
