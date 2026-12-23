@@ -368,6 +368,7 @@ All notable changes to this project are documented here. The format follows [Kee
   - Scored at 10 + 20 × (3 − spacing) per right letter, 10 to 52, × distance (near ×0.9, far ×1.15). The end shows the tightest spacing read reliably on each side (at least 2 tries there, two thirds right).
   - Win animation at the end: each side's tightest group pops in letter by letter.
   - The shared letter styles move from Ring Reader's stylesheet into their own file.
+- **Remember To** (Memory): a prospective-memory game. After Start you study 1–4 reminders (card: “when you see the boat, press W”, which comes up twice; time: “at 1:30 on the clock, press E”, counted from 5 s early to 10 s late), then sort cards as animal or thing at a fixed pace with nothing reminding you. A clock can be opened at any time and each look is logged. The end lists every reminder with when it was done or missed. Game time runs on a pure pausable clock, so pausing never shifts a reminder.
 
 ## [1.32.0] - 2026-12-22
 
