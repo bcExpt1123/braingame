@@ -1,0 +1,50 @@
+/* ---------- Center & Edge ---------- */
+.ce-board { width: min(600px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.ce-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.ce-chip {
+  padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg-elev);
+  font: 700 .95rem var(--font); font-variant-numeric: tabular-nums;
+}
+.ce-field { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; }
+.ce-field svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.ce-bg { fill: #24303a; stroke: var(--border); stroke-width: .5; }
+.ce-lane { stroke: rgb(255 255 255 / .1); stroke-width: .6; stroke-dasharray: 4 3; }
+.ce-fix { stroke: #fff; stroke-width: .7; stroke-linecap: round; }
+.ce-body { fill: #e6ecf2; }
+.ce-glass { fill: #5d7487; }
+.ce-wheel { fill: #12181d; stroke: #e6ecf2; stroke-width: .6; }
+.ce-vehicle.is-right .ce-body { fill: var(--success); }
+.ce-vehicle.is-wrong .ce-body { fill: var(--danger); }
+.ce-sign path { fill: #ffc531; stroke: #3a2b00; stroke-width: .5; }
+.ce-sign circle { fill: #3a2b00; }
+.ce-decoy { fill: #8d99a6; }
+.ce-mask { stroke: #c4ccd5; stroke-width: .9; stroke-linecap: round; }
+.ce-spot { cursor: pointer; }
+.ce-spot circle { fill: rgb(255 255 255 / .1); stroke: rgb(255 255 255 / .55); stroke-width: .5; transition: fill .15s; }
+.ce-spot:hover circle, .ce-spot:focus-visible circle { fill: rgb(255 255 255 / .28); }
+.ce-spot:focus { outline: none; }
+.ce-spot text { fill: #fff; font: 700 4.6px var(--font); text-anchor: middle; pointer-events: none; }
+.ce-spot.is-answer circle { fill: rgb(16 185 129 / .35); stroke: var(--success); }
+.ce-spot.is-wrong circle { fill: rgb(225 29 72 / .4); stroke: var(--danger); }
+.ce-prompt { margin: 0; min-height: 1.5em; text-align: center; font-size: 1.05rem; }
+.ce-ok { color: var(--match-text); font-weight: 800; }
+.ce-bad { color: var(--danger); font-weight: 800; }
+.ce-choices { display: flex; gap: 12px; }
+.ce-choice {
+  display: grid; justify-items: center; gap: 2px; padding: 6px 14px 8px; border-radius: 12px; border: 1px solid var(--border);
+  background: #24303a; color: #e6ecf2; font: 700 .85rem var(--font); text-transform: capitalize; box-shadow: var(--shadow);
+  cursor: pointer; transition: transform .1s, opacity .2s, border-color .2s;
+}
+.ce-choice:hover:not(:disabled) { border-color: var(--accent); }
+.ce-choice:active:not(:disabled) { transform: scale(.95); }
+.ce-choice:disabled { opacity: .45; cursor: default; }
+.ce-choice.is-picked { outline: 3px solid var(--accent); opacity: 1; }
+.ce-strip { min-height: 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 3px; }
+.ce-strip span { width: 8px; height: var(--h); border-radius: 3px; animation: fade .2s ease both; }
+.ce-strip .is-correct { background: var(--success); }
+.ce-strip .is-wrong { background: var(--danger); }
+.ce-hint { margin: 0; text-align: center; }
+/* Win: the field glows and light runs along the results. */
+.ce-board.is-won .ce-bg { stroke: var(--success); stroke-width: 1.2; }
+.ce-board.is-won .ce-field { animation: glow-board 1.4s ease 2; }
+.ce-board.is-won .ce-strip span { animation: win-light .6s ease both; animation-delay: calc(200ms + var(--i) * 30ms); }

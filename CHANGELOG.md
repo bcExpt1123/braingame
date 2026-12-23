@@ -211,6 +211,14 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: 30, 45 or 60 cards; rule changes often, sometimes or rarely; rules about color, color + shape, or color, shape + fill; slow, normal or fast cards.
   - Scored at 20 per right press + 10 per right hold − 20 per false press − 10 per miss, × a difficulty multiplier from the settings.
   - Win animation at the end: the stage glows and light runs along the strip of results.
+- **Center & Edge** (Speed): a vehicle flashes in the middle while a sign flashes near the edge; say which vehicle it was and where the sign was. Trains the useful field of view.
+  - The center is one of two very similar vehicles, a sedan and a hatchback: same body, wheels and nose, only the back differs. The sign is a yellow diamond at one of eight spots (corners and edge middles). A mask of short strokes follows each flash.
+  - The flash time is adaptive: a two-down, one-up staircase over 13 steps from 500 to 32 ms, so it settles near 71% fully right.
+  - With distractors on, grey signs join once the flash reaches 200 ms, two more at each shorter step (up to 12).
+  - Click or use the keys: 1 / ← for the sedan, 2 / → for the hatchback, then 1–8 for the sign spot.
+  - Settings: starting flash time 400, 250, 160 or 100 ms; distractors on or off; 20, 30 or 40 trials.
+  - Scored at 10 + 3000 ÷ flash ms per fully right trial, × 1.25 with distractors. The summary reports the final flash time and the threshold (median of the last turning points).
+  - Win animation at the end: the field glows and light runs along the results, drawn as bars that grow as the flash gets shorter.
 
 ## [1.32.0] - 2026-12-22
 
