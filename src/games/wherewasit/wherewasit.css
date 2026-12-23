@@ -1,0 +1,49 @@
+/* ---------- Where Was It? ---------- */
+.ww-board { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
+.ww-top { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.ww-field-wrap { width: 100%; }
+.ww-field-wrap.is-paused { filter: blur(10px); }
+.ww-field { display: block; width: 100%; height: auto; aspect-ratio: 100 / 70; user-select: none; -webkit-user-select: none; touch-action: none; }
+.ww-ground { fill: #f3ead7; stroke: #d8c8a6; stroke-width: .6; }
+@media (prefers-color-scheme: dark) {
+  .ww-ground { fill: #3a3529; stroke: #5b5240; }
+  .ww-cell { fill: rgb(255 255 255 / .06); }
+}
+.ww-cell { fill: rgb(255 255 255 / .45); stroke: rgb(140 120 80 / .25); stroke-width: .4; }
+.ww-field.is-armed { cursor: crosshair; }
+.ww-obj.is-in { animation: ww-in .35s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * 40ms); transform-box: fill-box; transform-origin: center; }
+.ww-obj.is-in > g, .ww-obj.is-leaving > g { transform-box: fill-box; }
+.ww-obj.is-leaving { animation: ww-leave .55s ease-in both; animation-delay: calc(var(--i) * 25ms); }
+@keyframes ww-in { from { opacity: 0; } }
+@keyframes ww-leave { to { opacity: 0; translate: 0 40px; } }
+.ww-placed { cursor: grab; }
+.ww-hit { fill: transparent; }
+.ww-placed.is-selected .ww-hit { fill: color-mix(in srgb, var(--accent) 25%, transparent); stroke: var(--accent); stroke-width: .7; }
+.ww-ring { fill: none; stroke-width: 1.1; }
+.ww-ring.is-ok { stroke: var(--success); }
+.ww-ring.is-bad { stroke: var(--danger); stroke-dasharray: 2 1.4; }
+.ww-miss-line { stroke: var(--danger); stroke-width: .7; stroke-dasharray: 1.6 1.2; }
+.ww-obj.is-ghost { opacity: .5; }
+.ww-cursor { fill: none; stroke: var(--accent); stroke-width: .9; stroke-dasharray: 2 1.2; }
+.ww-prompt { margin: 0; min-height: 1.5em; text-align: center; }
+.ww-ok { color: var(--match-text); font-weight: 800; margin: 0; }
+.ww-bad { color: var(--danger); font-weight: 800; }
+.ww-tray {
+  width: 100%; min-height: 66px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px;
+  border-radius: var(--radius); background: var(--bg-sunk); border: 1px dashed var(--border);
+}
+.ww-tray-item {
+  position: relative; width: 52px; height: 52px; padding: 6px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg-elev);
+  cursor: grab; touch-action: none; transition: transform .1s, border-color .15s; animation: target-in .3s ease both;
+}
+.ww-tray-item svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.ww-tray-item.is-selected { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ww-tray-item.is-dragging { opacity: .35; }
+.ww-tray-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ww-key { position: absolute; right: 3px; bottom: 1px; font: 700 .65rem var(--font); color: var(--muted); }
+.ww-ghost { position: fixed; width: 54px; height: 54px; margin: -27px 0 0 -27px; pointer-events: none; z-index: 50; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .25)); }
+.ww-hint { margin: 0; text-align: center; }
+/* Win: every object of the last round hops home in turn. */
+.ww-board.is-won .ww-field { animation: glow-board 1.4s ease 2; border-radius: 12px; }
+.ww-obj.is-home { animation: ww-hop .6s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(200ms + var(--i) * 110ms); }
+@keyframes ww-hop { 0% { opacity: 0; translate: 0 -14px; } 60% { opacity: 1; translate: 0 2px; } 100% { translate: 0 0; } }

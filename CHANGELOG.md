@@ -316,6 +316,15 @@ All notable changes to this project are documented here. The format follows [Kee
   - Settings: story length (short, medium or long: 4, 6 or 8 questions), delay (none, 30 s or 60 s), answer mode (pick or type), stories per game (1–3).
   - Scored at 10 per detail remembered × delay (none 1, 30 s 1.3, 60 s 1.6) × length (1, 1.1, 1.2).
   - Win animation at the end: the card glows and a bar for each kind of detail fills in.
+- **Where Was It?** (Memory): several different objects are placed around a board; after a short look they move to a tray, and you put each one back where it was. Trains memory for what was where.
+  - Different from Flash Grid, where all tiles are alike, and What's New, where you only spot an addition: here each object has to go back to its own spot.
+  - Fourteen objects of our own drawn from simple shapes (key, cup, star, leaf, bell, umbrella, fish, house, moon, mushroom, boat, tree, kite, apple). The tray is shuffled so it gives no hint.
+  - Grid placement: a 5 × 4 grid, and an object dropped on an occupied square sends the other one back to the tray. Free placement: anywhere on the board, with objects kept apart when dealt.
+  - Drag objects, or tap one and then its spot. Placed objects can be picked up and moved again before checking. Keyboard: 1–9 pick from the tray, arrows move a marker, Enter places or checks, Backspace takes one back.
+  - After Check, right objects get a green ring; wrong ones a red one, with a dashed line to a faint copy where they belonged.
+  - Settings: objects (3–12), grid or free placement, study time per object (0.6, 1 or 1.5 s, at least 2 s in all), rounds (3, 5 or 8), adaptive count (one more after a perfect round, one fewer after two or more misses). A pause during the look deals a new layout.
+  - Scored at 10 per object in its square (free placement: 10 within 6 units, falling to 0 at 25), × the count (0.85 for 3 up to 1.3 for 12).
+  - Win animation at the end: every object of the last round hops back home in turn.
 
 ## [1.32.0] - 2026-12-22
 
